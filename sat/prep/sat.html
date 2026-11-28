@@ -431,7 +431,7 @@ async function load(){
   if(p)p.skills.forEach(s=>{if(SK2[s.skill])SK2[s.skill].share=s.share});
   LOG=store.get('satbank_log',[]);LOG.forEach(x=>{if(x.sec!=null)x.sec=+x.sec||0});// seconds saved as text on some devices made times add up as text
   await unlockBP();
-  pullOnline();
+  await Promise.race([pullOnline(),new Promise(r=>setTimeout(r,5000))]);// wait for his saved answers so seen questions are known before a day is built (Allie, Nov 28: no repeats); offline: give up after 5s
 }
 let BPR=[];
 async function unlockBP(code){code=code||store.get('helm_code','');if(!code||!window.crypto||!crypto.subtle){await unlockCBM(code);return false}
@@ -480,7 +480,9 @@ async function pullOnline(){try{const r=await fetch(SB+'?select=question,part,co
 
   rows.forEach(w=>{const id=(w.question||'').split(' ')[0];if(!QBY[id])return;const t=Date.parse(w.created_at);if(near(id,t,w.attempt,w.picked))return;add++;const pm=/plan (\d{4}-\d\d-\d\d)/.exec(w.part||''),hm=/help ([a-z+]+)/.exec(w.part||'');LOG.push({id,ts:t,day:new Date(t).toLocaleDateString('en-CA'),ok:w.correct,first:w.first_try,attempt:w.attempt,sec:w.seconds==null?null:+w.seconds,picked:w.picked||'',plan:pm?pm[1]:undefined,help:hm?hm[1].split('+'):(/coached/.test(w.part||'')?['show']:[]),helpFirst:(w.attempt||1)===1?(hm?hm[1].split('+'):(/coached/.test(w.part||'')?['show']:[])):undefined});});
   resyncAns(rows);
-  if(add){LOG.sort((a,b)=>a.ts-b.ts);store.set('satbank_log',LOG.slice(-5000));if(!D)route();}}catch(e){}}
+  if(add){LOG.sort((a,b)=>a.ts-b.ts);store.set('satbank_log',LOG.slice(-5000));if(!D)route();else swapSeenInRun();}}catch(e){}}
+function swapSeenInRun(){if(!D||!D.date||D.view)return;const S=seenIds(),T=new Set(dayLog(D.date).map(x=>x.id)),inRun=new Set(D.qs.map(q=>q.id));let ch=0;
+  D.qs.forEach((q,k)=>{if(k===D.i||D.st[k].tried.length||!S.has(q.id)||T.has(q.id))return;const nx=order(BANK.qs.filter(x=>x.skill===q.skill&&!inRun.has(x.id)&&!S.has(x.id)))[0];if(nx){inRun.add(nx.id);D.qs[k]=nx;ch++}});if(ch)dayStore()}
 function save(row){if(D&&D.view)return;if(row.plan)lastPlan=row.plan;LOG.push(row);store.set('satbank_log',LOG.slice(-5000));clearTimeout(window._pubT);window._pubT=setTimeout(publishSat,1500);const q=QBY[row.id],s=SK2[q.skill];
   postAns(row);}
 // The answers table only accepts a label ("part") up to 60 characters. Long labels (help + prove-it together) were being
@@ -727,7 +729,7 @@ function startDay(date){const d=PLAN&&PLAN.days.find(x=>x.date===date);if(!d)ret
     secs=done.map(id=>`Done earlier: ${SK2[QBY[id].skill].name}`).concat(fresh.secs).slice(0,qs.length);
     st=qs.map(q=>{const l=dayLog(date).filter(x=>x.id===q.id);return {tried:l.map(x=>x.picked||'?'),ok:l.some(x=>x.ok),shown:0,t0:0,coached:false}})}
   {const S=seenIds(),T=new Set(dayLog(date).map(x=>x.id)),inRun=new Set(qs.map(q=>q.id));
-   qs.forEach((q,k)=>{if(st[k].tried.length||!S.has(q.id)||T.has(q.id))return;const nx=order(BANK.qs.filter(x=>x.skill===q.skill&&!inRun.has(x.id)))[0];
+   qs.forEach((q,k)=>{if(st[k].tried.length||!S.has(q.id)||T.has(q.id))return;const nx=order(BANK.qs.filter(x=>x.skill===q.skill&&!inRun.has(x.id)&&!S.has(x.id)))[0];
      if(nx){inRun.add(nx.id);qs[k]=nx;if(secs&&/^Redo/.test(secs[k]||''))secs[k]='Same kind as one you missed before'}})}
   i=at&&qs.findIndex(q=>q.id===at)>=0?qs.findIndex(q=>q.id===at):st.findIndex(t=>!t.ok);if(i<0)i=qs.length-1;
   if(!qs.length){app().innerHTML=topbar('')+`<div class="end"><h1 class="hd">${esc(KIND[d.kind]||'')}</h1><p>${esc(d.note||'Nothing to drill today.')}</p><button class="btn" data-go="#/">Home</button></div>`;return}

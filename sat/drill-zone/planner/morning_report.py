@@ -224,7 +224,7 @@ if n or bn or R:
              + (f" &nbsp;|&nbsp; <b>1500 Blueprint</b> {bn} questions · {bok} right first try ({round(100*bok/bn)}%)" if bn else " &nbsp;|&nbsp; <b>1500 Blueprint</b> none"))
     summary = (h2('Summary of the Day') + f"<div style='font-size:13px;color:#101C34;margin:-4px 0 7px'>All of his work: HELM + 1500 Blueprint</div>"
         f"<div style='background:#F0F3F9;border-radius:15px;padding:6px'>{TB}>"
-        f"<tr>{metric(len(Q) + bn,'Questions Done',ic='doc')}{metric(f'{acc}%','Right First Try', GRN if acc>=80 else OR, ic='target')}{metric(len(wrong) + bwrong,'Wrong', RD, ic='xcirc')}</tr>"
+        f"<tr>{metric(len(Q) + bn,'Questions Done', note=f'{tn} scored', ic='doc')}{metric(f'{acc}%','Right First Try', GRN if acc>=80 else OR, note=f'{tok} of {tn} scored', ic='target')}{metric(tn - tok,'Wrong', RD, note='scored', ic='xcirc')}</tr>"
         f"<tr>{metric(len(helped),'Used Help On', OR, note='HELM', ic='spark')}{metric(len(calc),'Used Calculator', note='HELM', ic='calc')}{metric(f'{secs}s','Time per Question', DK, note='HELM', ic='watch')}</tr></table></div>"
         f"<div style='font-size:13px;color:#101C34;margin-top:7px;line-height:19px'>{split}</div>"
         f"<div style='font-size:13px;color:{MUT};margin-top:4px'>{mins} minutes on HELM &nbsp;·&nbsp; {len(asks)} tutor question{'s' if len(asks)!=1 else ''} asked</div>")
@@ -438,7 +438,7 @@ if n or bn or R:
     if pd and not finished: takes.append(tk('Plan', f"{planned - done} of {planned} planned questions still left"))
     if calc: takes.append(tk('Calculator', 'Desmos on ' + bycount(calc)))
     if bn: takes.insert(0, tk('1500 Blueprint', f"{bn} questions, {bok} right first try ({round(100*bok/bn)}%)" + (': ' + ', '.join(f"{amp(sn(nm(k)))} {v[1]}/{v[0]}" for k, v in BPK.items()) if BPK else '')))
-    takes.insert(0, tk('All work', f"{len(Q) + bn} questions (HELM {len(Q)} + Blueprint {bn}), {acc}% right on first try"))
+    takes.insert(0, tk('All work', f"{len(Q) + bn} questions done (HELM {len(Q)} + Blueprint {bn}); {tn} scored under SAT rules (first try, new question, no help), {tok} of {tn} right ({acc}%)"))
     day_html = coach + plan + summary + bpanel + trend + catsec + (panels if Q else '') + follow + tutor + (skills if by else '')
 else:
     takes = [tk('No work', f"No HELM questions on {pretty(day)}")]
