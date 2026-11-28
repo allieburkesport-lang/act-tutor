@@ -9,6 +9,11 @@ function firstTries() {  // SAT rules: the first time he ever saw each question,
   LOG.forEach(x => { const q = QBY[x.id]; if (!q || !SK2[q.skill]) return; if (!isScored(x)) return; out.push(Object.assign({q, s: SK2[q.skill]}, x)) });
   return out.sort((a, b) => a.ts - b.ts)
 }
+function allAnswered() {  // every question he answered (first attempt per question per day), incl. help, coached and repeats (Allie, Nov 28)
+  const out = [], seen = new Set();
+  LOG.filter(x => (x.attempt || 1) === 1).sort((a, b) => a.ts - b.ts).forEach(x => { const q = QBY[x.id]; if (!q || !SK2[q.skill]) return; if (x.day < HELM_COUNT_FROM) return; const k = x.day + '|' + x.id; if (seen.has(k)) return; seen.add(k); out.push(Object.assign({q, s: SK2[q.skill]}, x)) });
+  return out
+}
 function rangeOf(per) {  // [fromKey, toKey] inclusive
   const t = new Date(); t.setHours(0, 0, 0, 0); const today = dkey(t);
   if (per === 'all') return ['0000', '9999'];
@@ -88,9 +93,9 @@ function drawStats() {
   app().innerHTML = topbar('stats') + `<div class="page" style="gap:18px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:flex-end"><div><h1 class="hd" style="margin:0;font-size:30px">Stats</h1><div style="color:var(--mute);font-size:14px">Scored like the SAT: one try, no help. Only the first time he ever answers a question counts, and only if he didn't open help first. Retries and help are tracked separately under “When he used help.” Click any category to see why.</div></div>${filters()}</div>
    ${scoresBlock()}
    <section class="stats" style="grid-template-columns:repeat(6,minmax(0,1fr))">
-    ${kpi('Questions', tot, [ST.site ? SITE_NAME + ' ' + rows.length : '', ST.bp ? 'Blueprint ' + bpTot : ''].filter(Boolean).join(' · '))}
+    ${(() => { let aa = ST.site ? inPeriod(allAnswered(), ST.period) : []; if (ST.sec !== 'all') aa = aa.filter(r => r.s.sec === ST.sec); return kpi('Questions', aa.length + bpTot, [ST.site ? SITE_NAME + ' ' + aa.length + ' (' + rows.length + ' scored)' : '', ST.bp ? 'Blueprint ' + bpTot : ''].filter(Boolean).join(' · ')) })()}
     ${kpi('Right on first try', tAcc == null ? '—' : tAcc + '%', ST.site && ST.bp ? 'combined' : ST.site ? SITE_NAME : 'Blueprint', ST.site && !ST.bp ? delta(acc, pacc) : '')}
-    ${kpi('Right / wrong', tot ? `${tOk} / ${tot - tOk}` : '—', '')}
+    ${kpi('Right / wrong (scored)', tot ? `${tOk} / ${tot - tOk}` : '—', '')}
     ${kpi('Avg time / question', mmss(avg), 'SAT pace ' + mmss(pace), avg && pace ? (avg <= pace ? '<span style="color:#15803d;font-weight:700">on pace</span>' : '<span style="color:#b91c1c;font-weight:700">slow</span>') : '')}
     ${kpi('Strong categories', strong + ' / ' + skills.length, '70%+ with 3+ questions')}
     ${kpi('By source', `<span style="font-size:20px">${ST.site ? SITE_NAME + ' ' + (acc == null ? '—' : acc + '%') : ''}${ST.site && ST.bp ? '<br>' : ''}${ST.bp ? 'Blueprint ' + (bpTot ? Math.round(100 * bpOk / bpTot) + '%' : '—') : ''}</span>`, '')}
