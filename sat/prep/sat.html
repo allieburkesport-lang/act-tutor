@@ -677,7 +677,8 @@ function tomorrowOf(t){const x=new Date(t+'T12:00');x.setDate(x.getDate()+1);ret
 // Default view: any earlier plan day he has not finished stays on top until it is done, then today and tomorrow. Later days stay hidden.
 // Allie, Nov 23: unfinished days before the focus plan no longer count as owed.
 const OWED_FROM='2026-11-23';
-function schedule(){if(!PLAN)return todayCard();if(window.HELM_ADMIN&&UI.allDays===undefined)UI.allDays=true;// admin view opens with every day to the testconst t=today(),tm=tomorrowOf(t);
+function schedule(){if(!PLAN)return todayCard();if(window.HELM_ADMIN&&UI.allDays===undefined)UI.allDays=true;// admin view opens with every day to the test
+  const t=today(),tm=tomorrowOf(t);
   const all=PLAN.days.filter(d=>d.date>=t&&d.date<=TEST);
   const st=helmStart(),sd=isFinite(st)&&st?new Date(st).toLocaleDateString('en-CA'):t;// only days since the site restart count
   // Allie, Nov 25: past days never stay open. The nightly plan update moves whatever he left unanswered into the next day's set.
