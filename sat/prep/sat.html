@@ -643,7 +643,9 @@ const mins=sec=>sec<60?sec+' s':Math.round(sec/60)+' min';
 function resetAt(date){const d=PLAN&&PLAN.days.find(x=>x.date===date);return d&&d.reset_at||0}
 function runKey(date){const r=resetAt(date);return 'dayrun_'+date+(r?'_'+r:'')}
 function dayHold(date){const d=PLAN&&PLAN.days.find(x=>x.date===date);return d&&d.hold}
-function dayLog(date){const r=resetAt(date);return LOG.filter(x=>QBY[x.id]&&(x.plan?x.plan===date:x.day===date)&&(!r||x.ts>=r))}
+// Reopened day (Allie, Nov 29): answers given ON that day count for it, even if they were saved under the next day's plan
+function planOf(x){const ro=PLAN&&PLAN.days.some(d=>d.reopen&&d.date===x.day);return x.plan&&!(ro&&x.plan>x.day)?x.plan:x.day}
+function dayLog(date){const r=resetAt(date);return LOG.filter(x=>QBY[x.id]&&planOf(x)===date&&(!r||x.ts>=r))}
 function dayFirst(date){const seen={};dayLog(date).forEach(x=>{if((x.attempt||1)===1&&!seen[x.id])seen[x.id]=x});return Object.values(seen)}
 function estSec(d){let t=0;const w=dayMix(d);Object.keys(w).forEach(s=>{t+=w[s]*PACE[SK2[s]&&SK2[s].sec||'Math']});return t}
 function revList(d,sec){const fo=d.focus||[];const xs=(d.review||[]).filter(([k])=>SK2[k]&&SK2[k].sec===sec);if(!xs.length)return '';
