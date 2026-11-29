@@ -483,7 +483,7 @@ async function pullOnline(){try{const r=await fetch(SB+'?select=question,part,co
   if(add){LOG.sort((a,b)=>a.ts-b.ts);store.set('satbank_log',LOG.slice(-5000));if(!D)route();else swapSeenInRun();}}catch(e){}}
 function swapSeenInRun(){if(!D||!D.date||D.view)return;const S=seenIds(),T=new Set(dayLog(D.date).map(x=>x.id)),inRun=new Set(D.qs.map(q=>q.id));let ch=0;
   D.qs.forEach((q,k)=>{if(k===D.i||D.st[k].tried.length||!S.has(q.id)||T.has(q.id))return;const nx=order(BANK.qs.filter(x=>x.skill===q.skill&&!inRun.has(x.id)&&!S.has(x.id)))[0];if(nx){inRun.add(nx.id);D.qs[k]=nx;ch++}});if(ch)dayStore()}
-function save(row){if(D&&D.view)return;if(row.plan)lastPlan=row.plan;LOG.push(row);store.set('satbank_log',LOG.slice(-5000));clearTimeout(window._pubT);window._pubT=setTimeout(publishSat,1500);const q=QBY[row.id],s=SK2[q.skill];
+function save(row){if(D&&D.view)return;if(window.HELM_ADMIN)return;// admin view: answers are checked on screen but never savedif(row.plan)lastPlan=row.plan;LOG.push(row);store.set('satbank_log',LOG.slice(-5000));clearTimeout(window._pubT);window._pubT=setTimeout(publishSat,1500);const q=QBY[row.id],s=SK2[q.skill];
   postAns(row);}
 // The answers table only accepts a label ("part") up to 60 characters. Long labels (help + prove-it together) were being
 // rejected without any error, so those answers never reached Supabase (found Nov 25). Keep the label short, and re-send
@@ -491,11 +491,11 @@ function save(row){if(D&&D.view)return;if(row.plan)lastPlan=row.plan;LOG.push(ro
 function ansPart(row,q,s){const help=[...new Set(row.help||[])];const mk=(h,c)=>`${c?q.diff:(s.sec==='Math'?'Math':'RW')+' · '+DIFF[q.diff]}${row.coached?' · coached':''}${row.plan?' · plan '+row.plan:''}${h.length?' · help '+h.join('+'):''}${row.chk?' · prove it '+row.chk:''}`;
   let h=help.filter(x=>!SAT_TOOLS.includes(x)).concat(help.filter(x=>SAT_TOOLS.includes(x)));let t=mk(h);while(t.length>60&&h.length>1){h=h.slice(0,-1);t=mk(h)}
   if(t.length>60)t=mk(h,1);if(t.length>60)t=mk(h.map(x=>x.slice(0,4)),1);return t.slice(0,60)}
-function postAns(row,at){const q=QBY[row.id];if(!q)return Promise.resolve(false);const s=SK2[q.skill];const body={student:WHO,kind:'bank',concept_id:q.skill,concept_no:BANK.skills.indexOf(s)+1,concept_title:s.name,
+function postAns(row,at){if(window.HELM_ADMIN)return Promise.resolve(false);const q=QBY[row.id];if(!q)return Promise.resolve(false);const s=SK2[q.skill];const body={student:WHO,kind:'bank',concept_id:q.skill,concept_no:BANK.skills.indexOf(s)+1,concept_title:s.name,
    part:ansPart(row,q,s),question_no:+row.id.split('-').pop()||null,question:(row.id+' '+plain(q.q)).slice(0,600),picked:String(row.picked??'').slice(0,300),correct:row.ok,first_try:row.first,attempt:row.attempt,seconds:row.sec};
   if(at)body.created_at=new Date(at).toISOString();
   return fetch(SB,{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify(body)}).then(r=>r.ok).catch(()=>false)}
-async function resyncAns(rows){const on=rows.map(w=>({id:(w.question||'').split(' ')[0],a:w.attempt||1,t:Date.parse(w.created_at)}));
+async function resyncAns(rows){if(window.HELM_ADMIN)return;const on=rows.map(w=>({id:(w.question||'').split(' ')[0],a:w.attempt||1,t:Date.parse(w.created_at)}));
   const miss=LOG.filter(x=>x.ts>=Date.parse('2026-11-22T05:00:00Z')&&QBY[x.id]&&!on.some(o=>o.id===x.id&&o.a===(x.attempt||1)&&Math.abs(o.t-x.ts)<120000));
   for(const x of miss.slice(0,300))await postAns(x,x.ts)}
 function stats(skill){// same blend as the nightly plan: earlier practice (Blueprint) + Drill Zone first tries counted double
@@ -553,7 +553,7 @@ async function dayCheckCompute(date,box,pool){let qs,allq;
   return {res,sum,qs,saved}}
 async function dayCheckAuto(){try{if(window.DCKAUTO)return;window.DCKAUTO=1;
   for(let k=0;k<80&&!(PLAN&&BANK&&BANK.qs.some(q=>/^cbm-/.test(q.id))&&window.HELM_SB);k++)await new Promise(r=>setTimeout(r,500));
-  if(!PLAN)return;const t=today(),dts=[t,PLAN.days.map(x=>x.date).filter(x=>x>t).sort()[0]].filter(Boolean);
+  if(!PLAN)return;const t=today(),dts=window.HELM_ADMIN?PLAN.days.filter(x=>(x.date>=t||(x.reopen&&!dayDone(x)))&&x.date<TEST&&hasDrill(x)).map(x=>x.date).sort():[t,PLAN.days.map(x=>x.date).filter(x=>x>t).sort()[0]].filter(Boolean);
   const sb=window.HELM_SB;await window.HELM_AUTH;
   for(const dt of dts){let fresh=false;try{const {data}=await sb.from('helm_progress').select('updated_at').eq('key','day_check:'+dt).limit(1);
       fresh=data&&data[0]&&(Date.now()-new Date(data[0].updated_at))<6*3600e3&&new Date(data[0].updated_at)>new Date((PLAN.updated||'2000-01-01')+'T00:00:00')}catch(e){}
@@ -657,7 +657,7 @@ function tomorrowOf(t){const x=new Date(t+'T12:00');x.setDate(x.getDate()+1);ret
 // Default view: any earlier plan day he has not finished stays on top until it is done, then today and tomorrow. Later days stay hidden.
 // Allie, Nov 23: unfinished days before the focus plan no longer count as owed.
 const OWED_FROM='2026-11-23';
-function schedule(){if(!PLAN)return todayCard();const t=today(),tm=tomorrowOf(t);
+function schedule(){if(!PLAN)return todayCard();if(window.HELM_ADMIN&&UI.allDays===undefined)UI.allDays=true;// admin view opens with every day to the testconst t=today(),tm=tomorrowOf(t);
   const all=PLAN.days.filter(d=>d.date>=t&&d.date<=TEST);
   const st=helmStart(),sd=isFinite(st)&&st?new Date(st).toLocaleDateString('en-CA'):t;// only days since the site restart count
   // Allie, Nov 25: past days never stay open. The nightly plan update moves whatever he left unanswered into the next day's set.

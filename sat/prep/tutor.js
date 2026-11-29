@@ -110,7 +110,7 @@
       const url = 'https://claude.ai/new?q=' + encodeURIComponent(prompt) + (TUTOR_PROJECT ? '&project=' + encodeURIComponent(TUTOR_PROJECT) : '');
       const w = window.open(url, '_blank');  // open first (inside the click) so the browser allows the new tab
       try { await navigator.clipboard.writeText(prompt) } catch (e) {}
-      if (sb && session) try { await sb.from('tutor_messages').insert({user_id: session.user.id, conversation_id: id, question_id: q.id, skill: (SK2[q.skill] || {}).name || q.skill, role: 'student', content: text.slice(0, 2000)}) } catch (e) {}
+      if (sb && session && !window.HELM_ADMIN) try { await sb.from('tutor_messages').insert({user_id: session.user.id, conversation_id: id, question_id: q.id, skill: (SK2[q.skill] || {}).name || q.skill, role: 'student', content: text.slice(0, 2000)}) } catch (e) {}
       prev.insertAdjacentHTML('beforeend', `<div class="tc-b s" style="margin-left:auto;margin-bottom:6px">${esc(text)}</div>`); ta.value = '';
       const m = p.querySelector('.tc-m'); m.insertAdjacentHTML('beforeend', `<div class="tc-b t">${w ? 'Your tutor opened in a new tab (Claude › Patrick SAT Tutor). Press Enter there to send. Keep chatting there as long as you want.' : 'Your browser blocked the new tab. Allow pop-ups for this site, then tap Open tutor again.'}<br><span style="font-size:12px;color:#64748b">The question is also copied, so you can paste it if the box is empty.</span></div>`); m.scrollTop = m.scrollHeight;
     };

@@ -22,9 +22,12 @@
     const u = s.user || {}, m = u.user_metadata || {}; let n = m.name || (u.email || '').split('@')[0].replace(/[^a-z]+.*$/i, ''); n = n ? n[0].toUpperCase() + n.slice(1) : '';
     const d = document.createElement('div'); d.className = 'helm-who';
     d.style.cssText = 'display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:4px 18px;background:#F1F5F9;border-bottom:1px solid #E2E8F0;font:600 13px Helvetica,Arial,sans-serif;color:#0f172a;position:relative;z-index:50';
-    d.innerHTML = `<span><span style="color:#047857">●</span> Signed in as ${n}</span><a href="#" style="color:#13315C">Sign out</a>`;
+    if (window.HELM_ADMIN) d.style.background = '#FFF4E5';
+    d.innerHTML = (window.HELM_ADMIN ? `<span style="color:#9a3412">ADMIN VIEW · Patrick's HELM · view only, nothing you do is saved</span>` : '') + `<span><span style="color:#047857">●</span> Signed in as ${n}</span><a href="#" style="color:#13315C">Sign out</a>`;
     d.querySelector('a').onclick = e => { e.preventDefault(); window.HELM_SIGNOUT() }; document.body.prepend(d) };
-  const unlock = s => { window.HELM_SESSION = s; window.HELM_TOKEN = s.access_token; setH(s.access_token); document.documentElement.classList.remove('helm-locked'); const w = document.querySelector('.tl-wrap'); if (w) w.remove(); resolve(s); const go = () => document.body ? pill(s) : setTimeout(go, 50); go() };
+  // Admin view (Allie, Nov 29): a helm_admins row makes this a view-only session of Patrick's HELM. Nothing is saved to his work.
+  const unlock = async s => { try { const r = await window.HELM_SB.from('helm_admins').select('student_id').maybeSingle(); window.HELM_ADMIN = !!(r && r.data) } catch (e) { window.HELM_ADMIN = false }
+    window.HELM_SESSION = s; window.HELM_TOKEN = s.access_token; setH(s.access_token); document.documentElement.classList.remove('helm-locked'); const w = document.querySelector('.tl-wrap'); if (w) w.remove(); resolve(s); const go = () => document.body ? pill(s) : setTimeout(go, 50); go() };
   function card(sb) {
     if (document.querySelector('.tl-wrap')) return;
     const w = document.createElement('div'); w.className = 'tl-wrap';

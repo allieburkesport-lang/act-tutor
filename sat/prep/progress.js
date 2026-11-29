@@ -31,6 +31,7 @@
       return local.get(k, null);
     },
     put(k, v) {
+      if (window.HELM_ADMIN) return v;   // admin view: never save, not even on this device
       local.set(k, v);
       clearTimeout(pending[k]);
       pending[k] = setTimeout(async () => {
