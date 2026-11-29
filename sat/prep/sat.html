@@ -558,12 +558,25 @@ async function dayCheckCompute(date,box,pool){let qs,allq;
   let saved='NOT saved';try{const sb=window.HELM_SB;await window.HELM_AUTH;const now=new Date().toISOString();
     const rows=pool?[{key:'day_check:'+date,value:sum,updated_at:now}]:[{key:'day_check',value:sum,updated_at:now},{key:'day_check:'+date,value:sum,updated_at:now}];const r1=await sb.from('helm_progress').upsert(rows,{onConflict:'user_id,key'});saved=r1.error?'NOT saved':'Saved ✓'}catch(e){}
   return {res,sum,qs,saved}}
+/* Figures for the audit (Allie, Nov 29): the official pictures can only be unlocked on Patrick's or Allie's device, so the nightly
+   Desmos audit could not see them. Save each upcoming math question's picture (private, his account only) as 'fig:<id>'. */
+async function figSave(qs){try{if(!CBFKEY||!window.HELM_SB)return 0;const sb=window.HELM_SB;await window.HELM_AUTH;const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const want=qs.filter(q=>q&&/data-f=/.test(q.q||'')&&SK2[q.skill]&&SK2[q.skill].sec==='Math');if(!want.length)return 0;
+  const {data}=await sb.from('helm_progress').select('key').like('key','fig:%');const have=new Set((data||[]).map(r=>r.key));let n=0;
+  for(const q of want){if(have.has('fig:'+q.id))continue;const fs=[...String(q.q).matchAll(/data-f=["']([^"']+)["']/g)].map(m=>m[1]);const imgs=[];
+    for(const f of fs){try{const e=await fetch('../drill-zone/cbfig/'+f+'.json').then(r=>r.json());const buf=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},CBFKEY,b(e.ct)));
+      let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode(...buf.subarray(i,i+8192));imgs.push({f,webp:btoa(bin)})}catch(x){}}
+    if(imgs.length){const r=await sb.from('helm_progress').upsert({key:'fig:'+q.id,value:{id:q.id,imgs},updated_at:new Date().toISOString()},{onConflict:'user_id,key'});if(!r.error)n++}}
+  return n}catch(e){console.warn('figsave',e);return 0}}
+function dayQs(date){const d=PLAN&&PLAN.days.find(x=>x.date===date);if(!d)return [];const planned=buildDay(d,true),done=[...new Set(dayLog(date).map(x=>x.id))],fresh=buildDay(d);
+  return [...new Map(done.map(id=>QBY[id]).filter(Boolean).concat(fresh.qs,planned.qs).map(q=>[q.id,q])).values()]}
 async function dayCheckAuto(){try{if(window.DCKAUTO)return;window.DCKAUTO=1;
   for(let k=0;k<80&&!(PLAN&&BANK&&BANK.qs.some(q=>/^cbm-/.test(q.id))&&window.HELM_SB);k++)await new Promise(r=>setTimeout(r,500));
   if(!PLAN)return;const t=today(),dts=window.HELM_ADMIN?PLAN.days.filter(x=>(x.date>=t||(x.reopen&&!dayDone(x)))&&x.date<TEST&&hasDrill(x)).map(x=>x.date).sort():[t,PLAN.days.map(x=>x.date).filter(x=>x>t).sort()[0]].filter(Boolean);
   const sb=window.HELM_SB;await window.HELM_AUTH;
   for(const dt of dts){let fresh=false;try{const {data}=await sb.from('helm_progress').select('updated_at').eq('key','day_check:'+dt).limit(1);
       fresh=data&&data[0]&&(Date.now()-new Date(data[0].updated_at))<6*3600e3&&new Date(data[0].updated_at)>new Date((PLAN.updated||'2000-01-01')+'T00:00:00')}catch(e){}
+    await figSave(dayQs(dt));
     if(fresh)continue;const box=document.createElement('div');box.style.cssText='width:900px;height:500px;position:fixed;left:-9999px;top:0';document.body.appendChild(box);
     await new Promise(r=>setTimeout(r,4000));await dayCheckCompute(dt,box);box.remove()}
   /* Allie, Nov 26: the planner adds missed questions to redo at 12:07 AM. Check every missed math question too,
@@ -571,7 +584,7 @@ async function dayCheckAuto(){try{if(window.DCKAUTO)return;window.DCKAUTO=1;
   const since=new Date('2026-11-22T00:00:00').getTime(),ids=new Set();
   LOG.forEach(x=>{if((x.attempt||1)===1&&!x.ok&&x.ts>=since)ids.add(x.id)});(typeof BPR!=='undefined'?BPR:[]).forEach(q=>ids.add(q.id));
   const pool=[...ids].map(id=>QBY[id]).filter(q=>q&&SK2[q.skill]&&SK2[q.skill].sec==='Math');
-  if(pool.length){const box=document.createElement('div');box.style.cssText='width:900px;height:500px;position:fixed;left:-9999px;top:0';document.body.appendChild(box);
+  if(pool.length){await figSave(pool);const box=document.createElement('div');box.style.cssText='width:900px;height:500px;position:fixed;left:-9999px;top:0';document.body.appendChild(box);
     await dayCheckCompute('missed',box,pool);box.remove()}}catch(e){console.warn('daycheck auto',e)}}
 async function dayCheckPage(date,pg){D=null;date=date||today();
   if(!window.DAYCK){app().innerHTML=topbar('')+`<div class="page"><h1 class="hd" style="font-size:26px;margin:0">Getting today's questions ready…</h1><div style="font-size:18px;margin:12px 0">Waiting for HELM to finish loading the official questions (up to 30 seconds).</div></div>`;
