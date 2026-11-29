@@ -3989,12 +3989,12 @@
 "id": "nleq-06",
 "skill": "nleq",
 "diff": "M",
-"q": "If x > 0, what is the solution to x² − 5x + 6 = 0?",
-"tool": "Desmos: graph it and click the x-intercept on the right of 0.",
+"q": "If x > 2, what is the solution to x² − 5x + 6 = 0?",
+"tool": "Desmos: graph it and click the x-intercept to the right of 2.",
 "steps": [
 "Factor: (x − 3)(x − 2) = 0",
 "x = 3 or x = 2",
-"x > 0, so x = 3"
+"x > 2, so x = 3"
 ],
 "trap": "Watch the signs when you set each factor to 0.",
 "ch": [
