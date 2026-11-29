@@ -104,7 +104,7 @@ def main():
     # first attempts per skill (dashboard drills, review, official warm-up)
     dz = collections.defaultdict(lambda: [0, 0]); byday = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
     # Restarted days (Allie, Nov 21): keep reset_at/hold from the current plan; answers before the restart stay in skill totals but not in that day's result
-    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold', 'reopen', 'done_earlier', 'pt') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
+    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold', 'reopen', 'done_earlier', 'pt', 'fix', 'fix_rw') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
     except Exception: KEEP = {}
     # SAT rules (Allie, Nov 23): only the FIRST time he ever answers a question counts, and only if he opened no help before answering.
     seen_q = set(); HELM_COUNT_FROM = '2026-11-22'
@@ -126,6 +126,8 @@ def main():
         byday[d][sk][0] += 1; byday[d][sk][1] += 1 if r.get('correct') else 0
     # every question he answered per day and skill (help or not; first attempt only) -> what he left unanswered that day
     answered = collections.defaultdict(lambda: collections.defaultdict(int)); seen_any = set()
+    # Blueprint look-alikes (Allie, Nov 29): plan days can list 'fix' question ids (same kind as a Blueprint miss, new numbers)
+    FIX_IDS = {q for v in KEEP.values() for q in v.get('fix', [])}; fix_done = set()
     for r in rows:
         if r.get('kind') not in ('bank', 'official') or (r.get('attempt') or 1) != 1: continue
         d = datetime.datetime.fromisoformat(r['created_at'].replace('Z', '+00:00')).astimezone(TZ).date().isoformat()
@@ -134,6 +136,7 @@ def main():
         seen_any.add((d, qid))
         ts = datetime.datetime.fromisoformat(r['created_at'].replace('Z', '+00:00')).timestamp() * 1000
         if ts < KEEP.get(d, {}).get('reset_at', 0): continue
+        if qid in FIX_IDS: fix_done.add(qid); continue   # Blueprint look-alikes are counted on their own (not in the mix roll-over)
         answered[d][r.get('concept_id')] += 1
     lessons_done = collections.defaultdict(int)
     for r in rows:
@@ -281,6 +284,11 @@ def main():
                         day['mix'] = merged
                         day['carried_q'] = dict(left); day['carried_from'] = pdate
                         changes.append(f"{sum(left.values())} unfinished questions from {pdate} moved to {d0}")
+            if dd == today and day.get('fix_rw'):   # Allie, Nov 29: extra R&W questions in the skills he missed on Blueprint, kept if re-planned today
+                for s2, n2 in day['fix_rw'].items():
+                    m_ = next((m for m in day['mix'] if m[0] == s2), None)
+                    if m_: m_[1] += n2
+                    else: day['mix'].append([s2, n2, 'core'])
             day['learn'], day['review'] = [], []
             day['concepts'] = [dict(skill=s2, name=names[s2], sec='Math' if s2 in MATH else 'English', share=SHARE[s2], acc=acc(s2)[0], tried=acc(s2)[1],
                                     lessons=[dict(id=l, title=LTITLE[l], url=NEW + '#/learn/' + s2) for l in LESSONS[s2]], drill=NEW + '#/drill/' + s2)
@@ -301,6 +309,14 @@ def main():
                 day['n_questions'] = sum(n2 for _, n2, _ in day['mix']) + len(day['redo'])
                 day['note'] += f" · {len(day['redo'])} new look-alikes for questions he missed (never the same question)"
                 if dd == today: changes.append(f"{len(day['redo'])} missed questions to redo today ({REDO_TOTAL} missed in all)")
+            if dd == today:   # look-alikes he has not answered on an earlier day roll into today, first in the set
+                owed_fix = [q for d1 in days if d1['date'] < d0 for q in d1.get('fix', []) if q not in fix_done]
+                if owed_fix:
+                    day['fix'] = list(dict.fromkeys(owed_fix + day.get('fix', [])))
+                    changes.append(f"{len(owed_fix)} unfinished Blueprint look-alikes moved to {d0}")
+            if day.get('fix'):
+                day['n_questions'] += len(day['fix'])
+                day['note'] += f" · {len(day['fix'])} look-alikes of his Blueprint misses first"
             if day.get('reopen'):   # reopened past day (Allie, Nov 29): what he already did that day counts toward it; never rolls forward
                 day['n_questions'] += day.get('done_earlier', 0)
                 day['note'] = f"Regular questions (no practice test) · the {day.get('done_earlier', 0)} he already did count"

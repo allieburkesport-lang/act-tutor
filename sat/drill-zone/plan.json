@@ -32,7 +32,8 @@
   "Form, structure and sense moved to 2026-12-03 (not practised on its day)",
   "Transitions moved to 2026-12-03 (not practised on its day)",
   "4 unfinished questions from 2026-11-27 moved to 2026-11-29",
-  "15 missed questions to redo today (91 missed in all)"
+  "15 missed questions to redo today (91 missed in all)",
+  "Added 18 math look-alikes of Blueprint misses and 26 R&W questions in the PT3-missed skills to 2026-11-29 (Allie, Nov 29)"
  ],
  "skills": [
   {
@@ -3559,7 +3560,7 @@
    "date": "2026-11-29",
    "kind": "learn",
    "learn": [],
-   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 includes 4 unfinished from Fri \u00b7 15 new look-alikes for questions he missed (never the same question)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 includes 4 unfinished from Fri \u00b7 15 new look-alikes for questions he missed (never the same question) \u00b7 18 look-alikes of his Blueprint misses (Practice Test 3 + Fri) first, + 26 Reading & Writing in the skills he missed on Practice Test 3",
    "focus": [
     "nlf",
     "linf",
@@ -3826,7 +3827,7 @@
     "Linear functions",
     "Words in context"
    ],
-   "n_questions": 75,
+   "n_questions": 119,
    "mix": [
     [
      "nlf",
@@ -3875,38 +3876,53 @@
     ],
     [
      "wic",
-     6,
+     11,
      "core"
     ],
     [
      "bound",
-     4,
+     6,
      "core"
     ],
     [
      "syn",
-     7,
+     9,
      "core"
     ],
     [
      "trans",
-     4,
+     7,
      "core"
     ],
     [
      "fss",
-     4,
+     7,
      "core"
     ],
     [
      "inf",
-     1,
+     4,
      "core"
     ],
     [
      "cid",
      1,
      "rotation"
+    ],
+    [
+     "coe",
+     5,
+     "core"
+    ],
+    [
+     "tsp",
+     2,
+     "core"
+    ],
+    [
+     "cross",
+     1,
+     "core"
     ]
    ],
    "carried_q": {
@@ -3972,37 +3988,37 @@
     ],
     [
      "Words in context",
-     6,
+     11,
      "English",
      "core"
     ],
     [
      "Boundaries (punctuation)",
-     4,
+     6,
      "English",
      "core"
     ],
     [
      "Rhetorical synthesis (notes)",
-     7,
+     9,
      "English",
      "core"
     ],
     [
      "Transitions",
-     4,
+     7,
      "English",
      "core"
     ],
     [
      "Form, structure and sense",
-     4,
+     7,
      "English",
      "core"
     ],
     [
      "Inferences",
-     1,
+     4,
      "English",
      "core"
     ],
@@ -4011,6 +4027,24 @@
      1,
      "English",
      "rotation"
+    ],
+    [
+     "Command of evidence (text and data)",
+     5,
+     "English",
+     "core"
+    ],
+    [
+     "Text structure and purpose",
+     2,
+     "English",
+     "core"
+    ],
+    [
+     "Cross-text connections",
+     1,
+     "English",
+     "core"
     ]
    ],
    "redo": [
@@ -4032,7 +4066,38 @@
    ],
    "result": null,
    "pt": "Practice Test 4 in Bluebook (full length, timed). Send the score report afterward.",
-   "reset_at": 1795956737468
+   "reset_at": 1795956737468,
+   "fix": [
+    "bpx-01",
+    "bpx-02",
+    "bpx-03",
+    "bpx-04",
+    "bpx-05",
+    "bpx-06",
+    "bpx-07",
+    "bpx-08",
+    "bpx-09",
+    "bpx-10",
+    "bpx-11",
+    "bpx-12",
+    "bpx-13",
+    "bpx-14",
+    "bpx-15",
+    "bpx-16",
+    "bpx-17",
+    "bpx-18"
+   ],
+   "fix_rw": {
+    "wic": 5,
+    "coe": 5,
+    "inf": 3,
+    "trans": 3,
+    "tsp": 2,
+    "cross": 1,
+    "fss": 3,
+    "bound": 2,
+    "syn": 2
+   }
   },
   {
    "date": "2026-11-30",

@@ -54178,6 +54178,511 @@
 "ans": 0,
 "diff_old": "H",
 "src": "helm"
+},
+{
+"id": "bpx-01",
+"skill": "lin2",
+"diff": "E",
+"q": "6x + 6y = 21<br>2x + 2y = 7<br>Given the system of equations, what is the value of 4x + 4y?",
+"tool": "By hand: 4x + 4y is 2 times (2x + 2y).",
+"steps": [
+"4x + 4y = 2(2x + 2y)",
+"2x + 2y = 7",
+"2 × 7 = 14"
+],
+"trap": "Find what you multiply by. 2x → 4x is times 2, not times 4.",
+"grid": [
+"14"
+],
+"show": "14",
+"find": {
+"opts": [
+"the value of x",
+"the value of 4x + 4y",
+"the value of 2x + 2y"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-02",
+"skill": "ineq",
+"diff": "E",
+"q": "y > 15<br>y < 3x − 20<br>Which of the following points is a solution to the system of inequalities?",
+"tool": "Desmos: type both inequalities. The answer is the point inside the overlap.",
+"steps": [
+"Check y > 15: (10, 12) is out.",
+"(10, 16): 3(10) − 20 = 10, and 16 is not less than 10. Out.",
+"(12, 18): 3(12) − 20 = 16, and 18 is not less than 16. Out.",
+"(15, 20): 3(15) − 20 = 25, and 20 < 25. In."
+],
+"trap": "A point must work in BOTH inequalities.",
+"ch": [
+"(10, 12)",
+"(10, 16)",
+"(12, 18)",
+"(15, 20)"
+],
+"ans": 3,
+"find": {
+"opts": [
+"a point that works in both",
+"a point that works in one",
+"the slope"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-03",
+"skill": "trig",
+"diff": "M",
+"q": "In a right triangle with x as the measure of one acute angle, sin x = 3/8. What is the value of 4 cos(90° − x)?",
+"tool": "Rule: cos(90° − x) = sin x. So 4 cos(90° − x) = 4 sin x.",
+"steps": [
+"cos(90° − x) is the same as sin x",
+"sin x = 3/8",
+"4 × 3/8 = 3/2"
+],
+"trap": "Don’t find cos x. The 90° − x turns cos into sin.",
+"ch": [
+"3/8",
+"3/2",
+"4/3",
+"5/8"
+],
+"ans": 1,
+"find": {
+"opts": [
+"the value of 4 cos(90° − x)",
+"the value of cos x",
+"the value of x"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-04",
+"skill": "nleq",
+"diff": "M",
+"q": "x² − 16 = 33<br>3x² − c = 0<br>The two equations above have the same solutions for x. What is the value of the constant c?",
+"tool": "Desmos: solve the first equation, then put that x into 3x² = c.",
+"steps": [
+"x² = 49, so x = 7 or −7",
+"3x² − c = 0 means c = 3x²",
+"c = 3(49) = 147"
+],
+"trap": "49 is x². The question wants c, which is 3 × 49.",
+"ch": [
+"49/3",
+"49",
+"98",
+"147"
+],
+"ans": 3,
+"find": {
+"opts": [
+"the value of x",
+"the value of x²",
+"the value of c"
+],
+"ok": 2
+},
+"src": "helm"
+},
+{
+"id": "bpx-05",
+"skill": "linf",
+"diff": "M",
+"q": "A drone flying at 480 feet descends at a constant rate and reaches the ground 12 minutes later. Which equation best models the drone’s altitude A, in feet, m minutes after it begins its descent?",
+"tool": "By hand: rate = 480 ÷ 12 = 40 feet per minute. Start at 480 and subtract.",
+"steps": [
+"Start: 480 feet",
+"Rate: 480 ÷ 12 = 40 feet per minute, going down",
+"A = 480 − 40m"
+],
+"trap": "12 is the minutes, not the rate. Divide to get feet per minute.",
+"ch": [
+"A = 480 − 40m",
+"A = 480 − 12m",
+"A = 40m − 480",
+"A = 12m − 480"
+],
+"ans": 0,
+"find": {
+"opts": [
+"the number of minutes",
+"an equation for the altitude",
+"the starting altitude"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-06",
+"skill": "ratio",
+"diff": "M",
+"q": "A cutting board has about 4 million bacteria per square inch. If one colony consists of about 20,000 bacteria, how many colonies are on a cutting board with an area of 30 square inches?",
+"tool": "By hand: bacteria per square inch × area, then ÷ bacteria per colony.",
+"steps": [
+"Total bacteria: 4,000,000 × 30 = 120,000,000",
+"Colonies: 120,000,000 ÷ 20,000 = 6,000"
+],
+"trap": "Multiply by the area first, then divide by the colony size.",
+"ch": [
+"200",
+"600",
+"6,000",
+"120,000"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the total bacteria",
+"the number of colonies",
+"the bacteria per square inch"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-07",
+"skill": "nlf",
+"diff": "M",
+"q": "The graph of y = 12(b)ˣ, where b > 0, passes through the points (0, 12) and (2, 27). What is the value of b?",
+"tool": "Desmos: put the points in a table, then type y₁ ~ 12(b)^x₁.",
+"steps": [
+"At x = 2: 12(b)² = 27",
+"b² = 27 ÷ 12 = 2.25",
+"b = 1.5"
+],
+"trap": "b is the growth number, not the starting value 12.",
+"grid": [
+"1.5",
+"3/2"
+],
+"show": "1.5 (or 3/2)",
+"find": {
+"opts": [
+"the starting value",
+"the value of b",
+"the value of y at x = 2"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-08",
+"skill": "pct",
+"diff": "H",
+"q": "Every year, the number of deer in a forest increases by 8 percent. There are currently 6,300 deer in the forest. What is the best estimate for the number of deer in the forest 3 years ago?",
+"tool": "By hand: going back in time, DIVIDE by 1.08 once for each year.",
+"steps": [
+"Each year: × 1.08",
+"3 years ago: 6,300 ÷ 1.08³",
+"= about 5,001"
+],
+"trap": "Going back is ÷ 1.08, not × 0.92. × 0.92³ gives 4,906, a trap answer.",
+"ch": [
+"4,788",
+"4,906",
+"5,001",
+"5,796"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the number 3 years from now",
+"the number 3 years ago",
+"the yearly increase"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-09",
+"skill": "ratio",
+"diff": "E",
+"q": "There are 100,000 centimeters in one kilometer. How many kilometers are equivalent to 2,500 centimeters?",
+"tool": "By hand: centimeters ÷ 100,000 = kilometers.",
+"steps": [
+"2,500 ÷ 100,000 = 0.025"
+],
+"trap": "Kilometers are big, so the number gets SMALLER.",
+"ch": [
+"0.0025",
+"0.025",
+"0.25",
+"2.5"
+],
+"ans": 1,
+"find": {
+"opts": [
+"kilometers",
+"centimeters",
+"meters"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-10",
+"skill": "linf",
+"diff": "E",
+"q": "What is the x-intercept of the line defined by y = 4x − 10?",
+"tool": "Desmos: graph the line and click where it crosses the x-axis.",
+"steps": [
+"Set y = 0: 0 = 4x − 10",
+"4x = 10",
+"x = 10/4 = 5/2"
+],
+"trap": "−10 is the y-intercept. The x-intercept is where y = 0.",
+"ch": [
+"−10",
+"−5/2",
+"5/2",
+"4"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the y-intercept",
+"the x-intercept",
+"the slope"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-11",
+"skill": "nleq",
+"diff": "E",
+"q": "y = x²<br>y = 2x<br>The equations intersect at two points when graphed in the xy-plane. What are the x-coordinates of the points of intersection?",
+"tool": "Desmos: type both equations and click the two crossings.",
+"steps": [
+"x² = 2x",
+"x² − 2x = 0, so x(x − 2) = 0",
+"x = 0 or x = 2"
+],
+"trap": "Don’t drop x = 0. Both crossings count.",
+"ch": [
+"0 and −2",
+"0 and 2",
+"2 and −2",
+"−1 and 2"
+],
+"ans": 1,
+"find": {
+"opts": [
+"the x-coordinates of both crossings",
+"the y-coordinates",
+"one crossing"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-12",
+"skill": "data2",
+"diff": "E",
+"q": "The points in the table can be modeled by an increasing exponential function.<table class='qt'><tr><th>x</th><th>y</th></tr><tr><td>1</td><td>60</td></tr><tr><td>2</td><td>90</td></tr><tr><td>3</td><td>135</td></tr><tr><td>4</td><td>202.5</td></tr></table>What is the best estimate for the y-intercept of this function?",
+"tool": "Desmos: table + y₁ ~ a·b^x₁. a is the y-intercept.",
+"steps": [
+"Each step × 1.5 (60 → 90 → 135)",
+"Go back one step to x = 0: 60 ÷ 1.5 = 40"
+],
+"trap": "The y-intercept is at x = 0, not at the first point in the table.",
+"ch": [
+"20",
+"40",
+"60",
+"90"
+],
+"ans": 1,
+"find": {
+"opts": [
+"the y-value at x = 0",
+"the first y-value in the table",
+"the growth factor"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-13",
+"skill": "nleq",
+"diff": "E",
+"q": "The parabola defined by y = x² − 2x + k, where k is a constant, passes through the point (4, 3) in the xy-plane. What is the value of k?",
+"tool": "Plug in the point: x = 4, y = 3. Desmos tilde finds k.",
+"steps": [
+"3 = 4² − 2(4) + k",
+"3 = 16 − 8 + k",
+"3 = 8 + k, so k = −5"
+],
+"trap": "Put x = 4 AND y = 3 in. Then solve for k.",
+"grid": [
+"-5"
+],
+"show": "−5",
+"find": {
+"opts": [
+"the value of k",
+"the value of y",
+"the vertex"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-14",
+"skill": "nlf",
+"diff": "E",
+"q": "What is one of the x-intercepts of the parabola defined by y = x² − 13x + 12?",
+"tool": "Desmos: graph it and click where the curve crosses the x-axis (not the bottom).",
+"steps": [
+"x² − 13x + 12 = (x − 1)(x − 12)",
+"x = 1 or x = 12"
+],
+"trap": "The bottom of the curve (6.5) is the vertex. An x-intercept is where the curve crosses the x-axis.",
+"grid": [
+"1",
+"12"
+],
+"show": "1 or 12",
+"find": {
+"opts": [
+"the vertex",
+"where the curve crosses the x-axis",
+"the y-intercept"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-15",
+"skill": "nleq",
+"diff": "M",
+"q": "y − 3 = x²<br>x² − x + 30 = y − 3<br>The system of equations has a solution at (a, b). What is the value of a + b?",
+"tool": "Desmos: type both equations, click the crossing, then add x and y.",
+"steps": [
+"Both equal y − 3, so x² = x² − x + 30",
+"0 = −x + 30, so x = 30",
+"y = 30² + 3 = 903",
+"a + b = 30 + 903 = 933"
+],
+"trap": "903 is only b. The question wants a + b.",
+"ch": [
+"30",
+"60",
+"903",
+"933"
+],
+"ans": 3,
+"find": {
+"opts": [
+"the value of a",
+"the value of a + b",
+"the value of b"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-16",
+"skill": "equiv",
+"diff": "M",
+"q": "5ab + 5ac = db − dc<br>In the given equation, a, b, c, and d are distinct nonzero integers. Which equation correctly expresses a in terms of b, c, and d?",
+"tool": "By hand: factor a out of the left side, then divide.",
+"steps": [
+"Left side: 5a(b + c)",
+"Right side: d(b − c)",
+"a = d(b − c) ÷ (5(b + c))"
+],
+"trap": "The right side has a MINUS: db − dc = d(b − c).",
+"ch": [
+"a = −d/5",
+"a = d/5",
+"a = d(b + c)/(5(b − c))",
+"a = d(b − c)/(5(b + c))"
+],
+"ans": 3,
+"find": {
+"opts": [
+"a by itself",
+"d by itself",
+"b + c"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-17",
+"skill": "sys",
+"diff": "H",
+"q": "f(x) = 3x − 12<br>g(x) = |−x + 4|<br>The functions above are graphed in the xy-plane. If c is a positive integer, what is one value of c for which f(c) < g(c)?",
+"tool": "Desmos: graph both. The answer is any whole number where the line is BELOW the V.",
+"steps": [
+"The graphs meet at x = 4",
+"Left of x = 4, the line is below the V",
+"Positive whole numbers below 4: 1, 2, 3"
+],
+"trap": "At x = 4 they are equal, and < means strictly less. So 4 does not work.",
+"grid": [
+"1",
+"2",
+"3"
+],
+"show": "1, 2 or 3",
+"find": {
+"opts": [
+"where f is below g",
+"where f equals g",
+"where f is above g"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-18",
+"skill": "nleq",
+"diff": "M",
+"q": "For which value of a does the equation (4x − 3)² + 7 = a have exactly one real solution?",
+"tool": "Desmos: graph y = (4x − 3)² + 7. A flat line y = a touches it once only at the bottom.",
+"steps": [
+"(4x − 3)² is never negative; its lowest value is 0",
+"So the lowest value of the left side is 0 + 7 = 7",
+"Exactly one solution when a = 7"
+],
+"trap": "a is the y of the bottom point (7), not the x (0.75).",
+"grid": [
+"7"
+],
+"show": "7",
+"find": {
+"opts": [
+"the x of the bottom point",
+"the y of the bottom point",
+"the y-intercept"
+],
+"ok": 1
+},
+"src": "helm"
 }
 ]
 }
