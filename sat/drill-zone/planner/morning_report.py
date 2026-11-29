@@ -385,7 +385,7 @@ if n or bn or R:
         base_r = round((bestp if bestp is not None else (bpp or 50)) / 100 * nq); goal_r = min(nq, -(-75 * nq // 100)); gain_q = max(0, goal_r - base_r); gain = round(gain_q * ppq)
         worth = (f"Keep going: getting to the 1300 level here (<b>{goal_r} of {nq}</b> right, up from about {base_r} at his best SAT) adds about <b style='color:{GRN}'>+{gain} points</b> to his {'Math' if N == 44 else 'R&amp;W'} score."
                  if gain else f"He is already at the 1300 level here ({base_r} of {nq}). Keep it there.")
-        WINS.append({'k': k, 'today': today, 'bp': bpp, 'hb': hb, 'gain': gain, 'goal_r': goal_r, 'nq': nq, 'sec': 'Math' if N == 44 else 'Reading & Writing', 'pf': pf, 'pu': pu})
+        WINS.append({'k': k, 'today': today, 'bp': bpp, 'hb': hb, 'gain': gain, 'goal_r': goal_r, 'nq': nq, 'sec': 'Math' if N == 44 else 'Reading & Writing', 'pf': pf, 'pu': pu, 'bpn': bp[0] if bp else 0, 'tn': len(fk) + (bpt[0] if bpt else 0), 'tbp': bool(bpt)})
         cards += (f"<div style='margin-top:12px;border:1px solid #D9E1EE;border-radius:14px;padding:11px 12px;background:#FFFFFF'>"
                   f"<div style='font-size:16px;font-weight:800;color:#101C34'>{amp(nm(k))}</div>"
                   f"<div style='font-size:12px;color:{MUT};margin:2px 0 6px'>{html.escape(dom)} · about <b>{share:g}%</b> of the {'Math' if N == 44 else 'Reading &amp; Writing'} section ≈ <b>{nq} of {N}</b> questions on the test</div>"
@@ -418,8 +418,11 @@ if n or bn or R:
         lines.append("Tough questions yesterday, and you kept working through them. That is exactly how scores go up. <b>Keep going!</b>")
     if tr_up: lines.append(f"You got <b>{tps[-1]}%</b> right on the first try, up <b>{tps[-1]-tps[-2]} points</b> from your last practice day.")
     for w in up[:2]:
-        frm = f"{w['bp']}% on Blueprint" if w['bp'] is not None and w['today'] > w['bp'] else f"{w['pf']}% on your first pass"
-        to = f"{w['today']}% yesterday" if w['bp'] is not None and w['today'] > w['bp'] else f"{w['pu']}% on the follow-ups"
+        # Allie, Nov 29: say plainly that the Blueprint number is his average BEFORE the report day, and show how many questions each number is based on
+        frm = (f"his Blueprint average before yesterday ({w['bp']}%, {w['bpn']} questions)" if w['bp'] is not None and w['today'] > w['bp']
+               else f"{w['pf']}% on your first pass")
+        to = (f"{w['today']}% yesterday on {'HELM + Blueprint' if w['tbp'] else 'HELM'} ({w['tn']} question{'' if w['tn'] == 1 else 's'})" if w['bp'] is not None and w['today'] > w['bp']
+              else f"{w['pu']}% on the follow-ups")
         lines.append(f"<b>{amp(nm(w['k']))}</b>: from {frm} to <b>{to}</b>.")
     tot = sum(w['gain'] for w in WINS)
     gw = [w for w in WINS if w['gain']]
