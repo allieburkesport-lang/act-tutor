@@ -36,7 +36,7 @@ BASE = [
  ('2026-11-25','learn',['linf','fss','trans'],"Focus plan to 1300 · round 1"),
  ('2026-11-26','learn',[],"Full day (Allie, Nov 26): 2-2.5 hours"),
  ('2026-11-27','learn',[],"Full day (Allie, Nov 26): 2-2.5 hours"),
- ('2026-11-28','test',[],"Practice Test 4 in Bluebook (full test, timed). Send the score report afterward."),
+ ('2026-11-28','learn',[],"Regular questions (no practice test)."),  # Allie, Nov 28-29: no practice test Saturday; regular set, reopened Sunday
  ('2026-11-29','learn',['nleq','lin2','bound','syn'],"Focus plan to 1300 · round 2"),
  ('2026-11-30','learn',['nlf','linf','fss','trans'],"Focus plan to 1300 · round 2"),
  ('2026-12-01','weak',[],"Focus skills he is weakest in right now · Also: download the exam in Bluebook and charge the laptop"),
@@ -104,7 +104,7 @@ def main():
     # first attempts per skill (dashboard drills, review, official warm-up)
     dz = collections.defaultdict(lambda: [0, 0]); byday = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
     # Restarted days (Allie, Nov 21): keep reset_at/hold from the current plan; answers before the restart stay in skill totals but not in that day's result
-    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
+    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold', 'reopen', 'done_earlier') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
     except Exception: KEEP = {}
     # SAT rules (Allie, Nov 23): only the FIRST time he ever answers a question counts, and only if he opened no help before answering.
     seen_q = set(); HELM_COUNT_FROM = '2026-11-22'
@@ -301,7 +301,10 @@ def main():
                 day['n_questions'] = sum(n2 for _, n2, _ in day['mix']) + len(day['redo'])
                 day['note'] += f" · {len(day['redo'])} new look-alikes for questions he missed (never the same question)"
                 if dd == today: changes.append(f"{len(day['redo'])} missed questions to redo today ({REDO_TOTAL} missed in all)")
-            if dd < today: prev_mix = (d0, day['mix'])
+            if day.get('reopen'):   # reopened past day (Allie, Nov 29): what he already did that day counts toward it; never rolls forward
+                day['n_questions'] += day.get('done_earlier', 0)
+                day['note'] = f"Regular questions (no practice test) · the {day.get('done_earlier', 0)} he already did count"
+            elif dd < today: prev_mix = (d0, day['mix'])
         res = byday.get(d0, {})
         q = sum(v[0] for v in res.values()); ok = sum(v[1] for v in res.values())
         day['result'] = dict(questions=q, first_try=ok, pct=round(100 * ok / q) if q else None, lessons=lessons_done.get(d0, 0),

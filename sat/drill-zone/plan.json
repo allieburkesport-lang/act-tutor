@@ -3343,12 +3343,16 @@
   },
   {
    "date": "2026-11-28",
-   "kind": "test",
+   "kind": "learn",
    "learn": [],
-   "note": "Practice Test 4 in Bluebook (full test, timed). Send the score report afterward.",
+   "note": "Regular questions (no practice test) \u00b7 the 34 he did Saturday count \u00b7 41 left",
    "review": [],
    "math_share": null,
-   "focus": [],
+   "focus": [
+    "nlf",
+    "linf",
+    "wic"
+   ],
    "label": "Sat Nov 28",
    "concepts": [],
    "review_url": "",
@@ -3356,7 +3360,7 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-28",
    "review_names": [],
    "focus_names": [],
-   "n_questions": 0,
+   "n_questions": 75,
    "result": {
     "questions": 30,
     "first_try": 17,
@@ -3400,7 +3404,156 @@
       2
      ]
     }
-   }
+   },
+   "mix": [
+    [
+     "nlf",
+     4,
+     "core"
+    ],
+    [
+     "linf",
+     5,
+     "core"
+    ],
+    [
+     "nleq",
+     5,
+     "core"
+    ],
+    [
+     "sys",
+     3,
+     "core"
+    ],
+    [
+     "lin1",
+     3,
+     "core"
+    ],
+    [
+     "lin2",
+     1,
+     "core"
+    ],
+    [
+     "equiv",
+     1,
+     "rotation"
+    ],
+    [
+     "ineq",
+     1,
+     "rotation"
+    ],
+    [
+     "wic",
+     4,
+     "core"
+    ],
+    [
+     "bound",
+     3,
+     "core"
+    ],
+    [
+     "syn",
+     5,
+     "core"
+    ],
+    [
+     "trans",
+     3,
+     "core"
+    ],
+    [
+     "fss",
+     3,
+     "core"
+    ]
+   ],
+   "reopen": true,
+   "done_earlier": 34,
+   "mix_names": [
+    [
+     "Nonlinear functions",
+     4,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear functions",
+     5,
+     "Math",
+     "core"
+    ],
+    [
+     "Nonlinear equations and systems",
+     5,
+     "Math",
+     "core"
+    ],
+    [
+     "Systems of two linear equations",
+     3,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear equations in one variable",
+     3,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear equations in two variables",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Equivalent expressions",
+     1,
+     "Math",
+     "rotation"
+    ],
+    [
+     "Linear inequalities",
+     1,
+     "Math",
+     "rotation"
+    ],
+    [
+     "Words in context",
+     4,
+     "English",
+     "core"
+    ],
+    [
+     "Boundaries (punctuation)",
+     3,
+     "English",
+     "core"
+    ],
+    [
+     "Rhetorical synthesis (notes)",
+     5,
+     "English",
+     "core"
+    ],
+    [
+     "Transitions",
+     3,
+     "English",
+     "core"
+    ],
+    [
+     "Form, structure and sense",
+     3,
+     "English",
+     "core"
+    ]
+   ]
   },
   {
    "date": "2026-11-29",

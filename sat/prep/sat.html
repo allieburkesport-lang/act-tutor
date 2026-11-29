@@ -659,7 +659,7 @@ function schedule(){if(!PLAN)return todayCard();const t=today(),tm=tomorrowOf(t)
   const all=PLAN.days.filter(d=>d.date>=t&&d.date<=TEST);
   const st=helmStart(),sd=isFinite(st)&&st?new Date(st).toLocaleDateString('en-CA'):t;// only days since the site restart count
   // Allie, Nov 25: past days never stay open. The nightly plan update moves whatever he left unanswered into the next day's set.
-  const owed=[];
+  const owed=PLAN.days.filter(d=>d.reopen&&d.date<t&&hasDrill(d)&&!dayDone(d));// reopened days (Allie, Nov 29) stay on top until finished
   const days=UI.allDays?owed.concat(all):owed.concat(all.filter(d=>d.date<=tm));
   const rows=days.map(d=>{const run=store.get(runKey(d.date),null),f=dayFirst(d.date),ok=f.filter(x=>x.ok).length,spent=f.reduce((a,x)=>a+(x.sec||0),0);
     const drill=hasDrill(d);const isNow=d.date===t,isOwed=d.date<t,isTm=d.date===tm;
@@ -683,6 +683,8 @@ let TF={items:[]};
 function tfAdd(){(TF.items||[]).forEach(it=>(it.qs||[]).forEach(q=>{if(!QBY[q.id]){q.src=q.src||'helm';BANK.qs.push(q);QBY[q.id]=q}}))}
 function tfFor(qid){const it=(TF.items||[]).find(i=>i.question_id===qid||(i.same_type||[]).includes(qid));return it&&it.another_way?it:null}
 function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):order;const used=new Set(),qs=[],secs=[];const add=(list,label)=>list.forEach(q=>{if(q&&!used.has(q.id)){used.add(q.id);qs.push(q);secs.push(label)}});
+  // Reopened past day (Allie, Nov 29): the questions he already answered that day count toward it; only the rest are new.
+  if(d.reopen)add(dayFirst(d.date).map(x=>QBY[x.id]),'Done earlier');
   // Focus set (Allie, Nov 23): plan.json 'mix' = [[skill, n, core|rotation], ...] in serving order. Each category is ONE block, all in a row,
   // official College Board questions first inside the block. Biggest point-losers first: Math block, then Reading & Writing.
   // Redo (Allie, Nov 26): questions he missed before come back first, then the fresh focus set
@@ -725,8 +727,8 @@ function startDay(date){const d=PLAN&&PLAN.days.find(x=>x.date===date);if(!d)ret
     // anything answered on another device since this run was saved counts too
     dayLog(date).forEach(x=>{const k=run.ids.indexOf(x.id);if(k>=0){if(!st[k].tried.length)st[k].tried.push(x.picked||'?');if(x.ok)st[k].ok=true}})}
   else{const planned=buildDay(d,true),done=[...new Set(dayLog(date).map(x=>x.id))];   // rebuild from saved answers so he never starts over
-    const fresh=buildDay(d);qs=done.map(id=>QBY[id]).concat(fresh.qs).slice(0,Math.max(planned.qs.length,done.length));
-    secs=done.map(id=>`Done earlier: ${SK2[QBY[id].skill].name}`).concat(fresh.secs).slice(0,qs.length);
+    const fresh=buildDay(d),dset=new Set(done),fk=fresh.qs.map((q,k)=>dset.has(q.id)?-1:k).filter(k=>k>=0);qs=done.map(id=>QBY[id]).concat(fk.map(k=>fresh.qs[k])).slice(0,Math.max(planned.qs.length,done.length));
+    secs=done.map(id=>`Done earlier: ${SK2[QBY[id].skill].name}`).concat(fk.map(k=>fresh.secs[k])).slice(0,qs.length);
     st=qs.map(q=>{const l=dayLog(date).filter(x=>x.id===q.id);return {tried:l.map(x=>x.picked||'?'),ok:l.some(x=>x.ok),shown:0,t0:0,coached:false}})}
   {const S=seenIds(),T=new Set(dayLog(date).map(x=>x.id)),inRun=new Set(qs.map(q=>q.id));
    qs.forEach((q,k)=>{if(st[k].tried.length||!S.has(q.id)||T.has(q.id))return;const nx=order(BANK.qs.filter(x=>x.skill===q.skill&&!inRun.has(x.id)&&!S.has(x.id)))[0];
