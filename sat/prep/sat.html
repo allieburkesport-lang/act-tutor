@@ -442,7 +442,7 @@ async function unlockBP(code){code=code||store.get('helm_code','');if(!code||!wi
     let buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},key,b(e.ct));
     if(e.gz)buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     return JSON.parse(new TextDecoder().decode(buf))};
-  const add=qs=>qs.forEach(q=>{if(!QBY[q.id]){BANK.qs.push(q);QBY[q.id]=q}});
+  const add=qs=>{qs.forEach(q=>{if(!QBY[q.id]){BANK.qs.push(q);QBY[q.id]=q}});rePull()};
   try{const qs=await open('bpretry.enc.json');store.set('helm_code',code);BPR=qs;add(qs)}catch(x){return await unlockCBM(code)}
   // newer missed Blueprint questions (Allie, Nov 25), kept in his signed-in account instead of the locked file
   try{const more=window.HELM_PROGRESS&&await HELM_PROGRESS.pull('bp_missed');if(Array.isArray(more)){add(more);BPR=BPR.concat(more.filter(q=>!BPR.some(b=>b.id===q.id)))}}catch(x){}
@@ -472,9 +472,11 @@ async function unlockCBM(code){if(!window.crypto||!crypto.subtle)return false;co
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(e.salt),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
     let buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},key,b(e.ct));
     if(e.gz)buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    CBM=JSON.parse(new TextDecoder().decode(buf));store.set('cbm_code',c);CBM.forEach(q=>{if(!QBY[q.id]){BANK.qs.push(q);QBY[q.id]=q}});return true}catch(x){}}
+    CBM=JSON.parse(new TextDecoder().decode(buf));store.set('cbm_code',c);CBM.forEach(q=>{if(!QBY[q.id]){BANK.qs.push(q);QBY[q.id]=q}});rePull();return true}catch(x){}}
   return false}
 let CBQ=[];
+// Official questions unlock after sign-in. Answers to them that came down before they unlocked were skipped, so pull again (fresh device / admin view, Nov 29).
+function rePull(){clearTimeout(window._rpT);window._rpT=setTimeout(()=>{try{pullOnline()}catch(e){}},1200)}
 async function pullOnline(){try{const r=await fetch(SB+'?select=question,part,correct,first_try,attempt,seconds,created_at,picked&kind=eq.bank&student=eq.'+WHO+'&order=created_at.asc&limit=10000',{headers:H});const rows=await r.json();if(!Array.isArray(rows))return;
   const near=(id,t,a,pk)=>{const x=LOG.find(x=>x.id===id&&(x.attempt||1)===(a||1)&&Math.abs(x.ts-t)<120000);if(x&&!x.picked&&pk)x.picked=pk;return !!x};let add=0;// near = same question AND same attempt, so quick retries are kept
 
