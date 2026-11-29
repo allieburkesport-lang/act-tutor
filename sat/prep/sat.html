@@ -733,12 +733,18 @@ function dayMix(d){if(d&&d.date>=MIRROR_FROM)return satMirror();const w={},sum={
 // Refresh never starts him over (Allie, Nov 27): drills save their place too, not just plan days
 const drillKey=a=>'helm_drill_'+a;
 function dayStore(done){if(!D)return;if(!D.date){if(D.arg&&!D.view)store.set(drillKey(D.arg),{day:today(),ids:D.qs.map(q=>q.id),secs:D.secs,i:D.i,st:D.st.map(t=>({tried:t.tried,ok:t.ok,coached:t.coached,hb:t.hb,ha:t.ha,chk:t.chk,chkMsg:t.chkMsg,qt:t.qt||0})),done:!!done});return}store.set(runKey(D.date),{ids:D.qs.map(q=>q.id),secs:D.secs,i:D.i,st:D.st.map(t=>({tried:t.tried,ok:t.ok,coached:t.coached,hb:t.hb,ha:t.ha,chk:t.chk,chkMsg:t.chkMsg,qt:t.qt||0})),done:!!done})}
+function D_keepAt(q,st,qs){const k=qs.indexOf(q);return k>=0&&st[k]&&st[k].tried.length&&!st[k].ok}
 function startDay(date){const d=PLAN&&PLAN.days.find(x=>x.date===date);if(!d)return home();
   if(dayHold(date)){app().innerHTML=topbar('')+`<div class="end"><h1 class="hd">Almost ready</h1><p>${esc(dayHold(date))}</p><button class="btn" data-go="#/">Home</button></div>`;return}
   const run=store.get(runKey(date),null);let qs,secs,st,i=0;
   let at=null;if(run&&!run.done&&run.ids.some(id=>QBY[id])){const keep=run.ids.map((id,k)=>QBY[id]?k:-1).filter(k=>k>=0);at=run.ids[run.i];qs=keep.map(k=>QBY[run.ids[k]]);secs=keep.map(k=>(run.secs||[])[k]);st=keep.map(k=>({...run.st[k],shown:0,t0:0}));run.ids=keep.map(k=>run.ids[k]);
     // anything answered on another device since this run was saved counts too
-    dayLog(date).forEach(x=>{const k=run.ids.indexOf(x.id);if(k>=0){if(!st[k].tried.length)st[k].tried.push(x.picked||'?');if(x.ok)st[k].ok=true}})}
+    dayLog(date).forEach(x=>{const k=run.ids.indexOf(x.id);if(k>=0){if(!st[k].tried.length)st[k].tried.push(x.picked||'?');if(x.ok)st[k].ok=true}})
+    // Questions added to the plan after he started (Allie, Nov 29: Blueprint look-alikes + extra R&W): look-alikes go next, the rest at the end
+    {const fr=buildDay(d),have=new Set(qs.map(q=>q.id)),pos=Math.max(0,run.i||0),add=fr.qs.map((q,k)=>[q,fr.secs[k]]).filter(([q])=>!have.has(q.id));
+     const fx=add.filter(([q,l])=>/missed on Blueprint/.test(l||'')),need=Math.max(0,buildDay(d,true).qs.length-qs.length-fx.length),rest=add.filter(x=>!fx.includes(x)).slice(0,need);
+     const ins=(list,at)=>{qs.splice(at,0,...list.map(x=>x[0]));secs.splice(at,0,...list.map(x=>x[1]));st.splice(at,0,...list.map(()=>({tried:[],ok:false,shown:0,t0:0,coached:false})))};
+     const cur0=qs[pos];ins(fx,st[pos]&&st[pos].tried.length?pos+1:pos);ins(rest,qs.length);if(fx.length&&!(cur0&&D_keepAt(cur0,st,qs)))at=fx[0][0].id}}
   else{const planned=buildDay(d,true),done=[...new Set(dayLog(date).map(x=>x.id))];   // rebuild from saved answers so he never starts over
     const fresh=buildDay(d),dset=new Set(done),fk=fresh.qs.map((q,k)=>dset.has(q.id)?-1:k).filter(k=>k>=0);qs=done.map(id=>QBY[id]).concat(fk.map(k=>fresh.qs[k])).slice(0,Math.max(planned.qs.length,done.length));
     secs=done.map(id=>`Done earlier: ${SK2[QBY[id].skill].name}`).concat(fk.map(k=>fresh.secs[k])).slice(0,qs.length);
