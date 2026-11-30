@@ -707,7 +707,9 @@ function tfAdd(){(TF.items||[]).forEach(it=>(it.qs||[]).forEach(q=>{if(!QBY[q.id
 function tfFor(qid){const it=(TF.items||[]).find(i=>i.question_id===qid||(i.same_type||[]).includes(qid));return it&&it.another_way?it:null}
 function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):order;const used=new Set(),qs=[],secs=[];const add=(list,label)=>list.forEach(q=>{if(q&&!used.has(q.id)){used.add(q.id);qs.push(q);secs.push(label)}});
   // Reopened past day (Allie, Nov 29): the questions he already answered that day count toward it; only the rest are new.
-  if(d.reopen)add(dayFirst(d.date).map(x=>QBY[x.id]),'Done earlier');
+  // Only the answers from BEFORE the reopen count as 'Done earlier' (plan.json done_earlier = how many); answers he gives after the
+  // reopen are part of the reopened set, so the day's total stays at the planned size (fix Nov 30: Sat showed 111 of 152).
+  if(d.reopen){const fe=dayFirst(d.date).sort((a,b)=>(a.ts||0)-(b.ts||0));add(fe.slice(0,d.done_earlier!=null?d.done_earlier:fe.length).map(x=>QBY[x.id]),'Done earlier')}
   // Blueprint look-alikes (Allie, Nov 29): new questions of the same kind as the ones he missed on Blueprint, served first.
   // Never the same question; one he already answered on an earlier day is skipped.
   if(d.fix&&d.fix.length){const before=new Set(LOG.filter(x=>planOf(x)!==d.date).map(x=>x.id));

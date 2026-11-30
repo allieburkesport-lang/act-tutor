@@ -165,7 +165,8 @@ def main():
         ts = datetime.datetime.fromisoformat(r['created_at'].replace('Z', '+00:00')).timestamp() * 1000
         if ts < KEEP.get(d, {}).get('reset_at', 0): continue
         if qid in FIX_IDS: fix_done.add(qid); continue   # Blueprint look-alikes are counted on their own (not in the mix roll-over)
-        answered[d][r.get('concept_id')] += 1
+        _pm = re.search(r'plan (\d{4}-\d\d-\d\d)', r.get('part') or '')   # Nov 30: count it for the plan day it belongs to, not the day he answered it
+        answered[_pm.group(1) if _pm else d][r.get('concept_id')] += 1
     lessons_done = collections.defaultdict(int)
     for r in rows:
         if r.get('kind') in ('drill', 'lesson'):
