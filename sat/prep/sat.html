@@ -940,6 +940,7 @@ function cur(){return D.qs[D.i]} function sec(q){return SK2[q.skill].sec}
 const REMIND=true;
 const REM_RULES=[
  // Nov 30 (Allie): traps from his 144 misses since Nov 22
+ [/by what percent did|percent (increase|decrease) (from|in|of)|what percent (increase|decrease)|is what percent (increase|decrease)/i,'Percent change: new − old, then divide by the OLD number, then × 100. Back-to-back changes: multiply first (1.10 × 0.60 = 0.66 → 34% decrease).'],
  [/\b(each|per|every) (mile|second|minute|hour|day|week|month|year|foot|attendee|unit|person|item)\b[^.?]*\?|how many [a-z]+ (are|is) used (to|for) (drive|make|each)/i,'TRAP: "each / per" asks for the RATE, the number next to x. The number by itself is the STARTING amount. Don\'t pick it.'],
  [/f\(\d+\)\s*(is approximately equal to|is approximately|≈|=)\s*[\d,.]+/i,'f(5) = 243 means: when x = 5, the VALUE is 243. It is NOT a change, NOT an increase, NOT a total.'],
  [/interpretation of the [a-z]-intercept|y-intercept[^.?]*in this context|best interpretation of the y-intercept/i,'y-intercept = the value at the START (x = 0, e.g. the first year). Not a total, not a later year.'],
