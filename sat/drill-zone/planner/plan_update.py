@@ -82,6 +82,34 @@ def gap_mix(accp, dd, light=False):
             out += [[s, 1, 'rotation'] for s in (rest[st:] + rest[:st])[:rot_n]]
     return out
 
+# Allie, Nov 30: every study day must cover his biggest point-losers (minimums) and spend little on topics he already
+# does fine in (caps). Total stays the same: extra questions come from capped topics, then rotation topics, then the
+# biggest other topic in the same section that is above its minimum.
+MIX_MIN = {'nlf': 6, 'linf': 5, 'nleq': 5, 'wic': 5, 'bound': 5, 'syn': 4, 'fss': 4, 'coe': 4, 'inf': 4, 'trans': 4}
+MIX_CAP = {'lin1': 2, 'sys': 2, 'lat': 1}
+def rebalance(mix):
+    n = collections.OrderedDict((s, c) for s, c, _ in mix); typ = {s: t for s, _, t in mix}
+    need = [(s, MIX_MIN[s] - n.get(s, 0)) for s in MIX_MIN if n.get(s, 0) < MIX_MIN[s]]
+    def take():
+        for s in list(n):
+            if s in MIX_CAP and n[s] > MIX_CAP[s]: n[s] -= 1; return True
+        for s in list(n):
+            if typ.get(s) == 'rotation' and n[s] > 0: n[s] -= 1; return True
+        cand = [s for s in n if n[s] > max(MIX_MIN.get(s, 0), 2)]
+        if not cand: return False
+        n[max(cand, key=lambda s: n[s] - MIX_MIN.get(s, 0))] -= 1; return True
+    for s, k in need:
+        for _ in range(k):
+            if not take(): break
+            if s not in n: typ[s] = 'core'
+            n[s] = n.get(s, 0) + 1
+    for s, c in MIX_CAP.items():   # caps hold even when nothing needed the room: spare questions go to the weakest big topics
+        while n.get(s, 0) > c:
+            n[s] -= 1; tgt = min(MIX_MIN, key=lambda x: n.get(x, 0) - MIX_MIN[x])
+            typ.setdefault(tgt, 'core'); n[tgt] = n.get(tgt, 0) + 1
+    out = [[s, c, typ[s]] for s, c in n.items() if c > 0]
+    return [m for m in out if m[0] in MATH] + [m for m in out if m[0] not in MATH]   # Math block first, then R&W
+
 def get_rows():
     rows, off = [], 0
     while True:
@@ -241,6 +269,18 @@ def main():
         if d < '2026-11-22': continue
         last[qid] = (d, sk, bool(r.get('correct')))
     REDO = [(q, v[1]) for q, v in sorted(last.items(), key=lambda kv: kv[1][0]) if not v[2]]
+    # Allie, Nov 30: look-alikes go to his biggest point-losers first (not oldest-first), one topic at a time so
+    # the 15 are spread out; topics under 4% of the test are skipped.
+    def _w(sk):
+        p_, _ = acc(sk); p_ = 50 if p_ is None else p_
+        return (100 - p_) * SHARE[sk]
+    _by = collections.OrderedDict()
+    for q, sk in REDO:
+        if SHARE.get(sk, 0) >= 4: _by.setdefault(sk, []).append((q, sk))
+    _order = sorted(_by, key=_w, reverse=True); REDO = []
+    while any(_by.values()):
+        for sk in _order:
+            if _by[sk]: REDO.append(_by[sk].pop(0))
     REDO_TOTAL = len(REDO)
     # --- what to click
     prev_mix = None   # (date, mix) of the latest past study day; its unanswered questions roll into today
@@ -289,6 +329,7 @@ def main():
                     m_ = next((m for m in day['mix'] if m[0] == s2), None)
                     if m_: m_[1] += n2
                     else: day['mix'].append([s2, n2, 'core'])
+            if dd >= today: day['mix'] = rebalance(day['mix'])
             day['learn'], day['review'] = [], []
             day['concepts'] = [dict(skill=s2, name=names[s2], sec='Math' if s2 in MATH else 'English', share=SHARE[s2], acc=acc(s2)[0], tried=acc(s2)[1],
                                     lessons=[dict(id=l, title=LTITLE[l], url=NEW + '#/learn/' + s2) for l in LESSONS[s2]], drill=NEW + '#/drill/' + s2)

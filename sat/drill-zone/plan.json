@@ -21,6 +21,7 @@
  "math": 19,
  "english": 10,
  "changes": [
+  "Rebalanced Mon\u2013Fri (Allie, Nov 30): Boundaries, Rhetorical synthesis and Form/structure added; fewer questions on topics he does fine in; look-alikes now from his biggest-topic misses",
   "Transitions moved to 2026-12-01 (not practised on its day)",
   "Nonlinear equations and systems moved to 2026-12-01 (not practised on its day)",
   "Linear functions moved to 2026-12-01 (not practised on its day)",
@@ -4445,7 +4446,7 @@
    "date": "2026-11-30",
    "kind": "learn",
    "learn": [],
-   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 includes 26 unfinished from Sun \u00b7 15 new look-alikes for questions he missed (never the same question)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 includes 26 unfinished from Sun \u00b7 15 look-alikes of his biggest-topic misses (never the same question)",
    "focus": [
     "nleq",
     "wic"
@@ -4690,6 +4691,48 @@
       }
      ],
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/tsp"
+    },
+    {
+     "skill": "bound",
+     "name": "Boundaries (punctuation)",
+     "sec": "English",
+     "share": 12.4,
+     "acc": 45,
+     "tried": 89,
+     "lessons": [
+      {
+       "id": "s1",
+       "title": "Sentences",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/bound"
+      },
+      {
+       "id": "s2",
+       "title": "No wall",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/bound"
+      },
+      {
+       "id": "s4",
+       "title": "Pairs",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/bound"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/bound"
+    },
+    {
+     "skill": "syn",
+     "name": "Rhetorical synthesis (notes)",
+     "sec": "English",
+     "share": 13.1,
+     "acc": 68,
+     "tried": 32,
+     "lessons": [
+      {
+       "id": "r6",
+       "title": "Notes questions",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/syn"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
     }
    ],
    "review_url": "",
@@ -4719,33 +4762,18 @@
     ],
     [
      "lin1",
-     4,
+     2,
      "core"
     ],
     [
      "sys",
-     4,
+     2,
      "core"
     ],
     [
      "lat",
-     3,
+     1,
      "core"
-    ],
-    [
-     "equiv",
-     1,
-     "rotation"
-    ],
-    [
-     "ineq",
-     1,
-     "rotation"
-    ],
-    [
-     "data1",
-     1,
-     "rotation"
     ],
     [
      "wic",
@@ -4768,23 +4796,23 @@
      "core"
     ],
     [
-     "cross",
-     1,
-     "rotation"
-    ],
-    [
      "fss",
-     2,
+     4,
      "core"
-    ],
-    [
-     "cid",
-     1,
-     "rotation"
     ],
     [
      "tsp",
      2,
+     "core"
+    ],
+    [
+     "bound",
+     5,
+     "core"
+    ],
+    [
+     "syn",
+     4,
      "core"
     ]
    ],
@@ -4821,39 +4849,21 @@
     ],
     [
      "Linear equations in one variable",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Systems of two linear equations",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Lines, angles and triangles",
-     3,
+     1,
      "Math",
      "core"
-    ],
-    [
-     "Equivalent expressions",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
-     "Linear inequalities",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
-     "One-variable data: center and spread",
-     1,
-     "Math",
-     "rotation"
     ],
     [
      "Words in context",
@@ -4880,45 +4890,45 @@
      "core"
     ],
     [
-     "Cross-text connections",
-     1,
-     "English",
-     "rotation"
-    ],
-    [
      "Form, structure and sense",
-     2,
+     4,
      "English",
      "core"
-    ],
-    [
-     "Central ideas and details",
-     1,
-     "English",
-     "rotation"
     ],
     [
      "Text structure and purpose",
      2,
      "English",
      "core"
+    ],
+    [
+     "Boundaries (punctuation)",
+     5,
+     "English",
+     "core"
+    ],
+    [
+     "Rhetorical synthesis (notes)",
+     4,
+     "English",
+     "core"
     ]
    ],
    "redo": [
+    "cbm-512bd5b4",
+    "cb-9b2fbb2e",
+    "bound-02",
+    "cb-ab94d40a",
+    "cbm-e9908930",
     "fss-10",
+    "nleq-94",
+    "cb-56b000d0",
+    "bpx-17",
     "lin2-30",
-    "lin2-37",
-    "ratio-36",
-    "pct-94",
-    "data2-07",
-    "circ-76",
-    "circ-71",
-    "cbm-568d66a7",
-    "cbm-d6456c7a",
-    "ratio-20",
-    "cbm-40e7a1a9",
-    "cbm-e9fb7774",
-    "pt7-rw2-21",
+    "cbm-74c98c82",
+    "cbm-a520ba07",
+    "cbm-45df91ee",
+    "pt8-rw1-2",
     "cb-7ce4ee13"
    ],
    "result": null
@@ -4927,7 +4937,7 @@
    "date": "2026-12-01",
    "kind": "weak",
    "learn": [],
-   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 new look-alikes for questions he missed (never the same question)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 look-alikes of his biggest-topic misses (never the same question)",
    "carried": [
     "trans",
     "nleq",
@@ -5197,42 +5207,27 @@
     ],
     [
      "lin1",
-     4,
+     2,
      "core"
     ],
     [
      "sys",
-     4,
+     2,
      "core"
     ],
     [
      "lat",
-     3,
+     1,
      "core"
     ],
     [
-     "lin2",
-     1,
-     "rotation"
-    ],
-    [
-     "data2",
-     1,
-     "rotation"
-    ],
-    [
-     "area",
-     1,
-     "rotation"
-    ],
-    [
      "wic",
-     4,
+     5,
      "core"
     ],
     [
      "bound",
-     1,
+     5,
      "core"
     ],
     [
@@ -5247,7 +5242,7 @@
     ],
     [
      "coe",
-     1,
+     4,
      "core"
     ],
     [
@@ -5257,7 +5252,7 @@
     ],
     [
      "fss",
-     1,
+     2,
      "rotation"
     ]
    ],
@@ -5282,49 +5277,31 @@
     ],
     [
      "Linear equations in one variable",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Systems of two linear equations",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Lines, angles and triangles",
-     3,
+     1,
      "Math",
      "core"
     ],
     [
-     "Linear equations in two variables",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
-     "Two-variable data: models and scatterplots",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
-     "Area and volume",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
      "Words in context",
-     4,
+     5,
      "English",
      "core"
     ],
     [
      "Boundaries (punctuation)",
-     1,
+     5,
      "English",
      "core"
     ],
@@ -5342,7 +5319,7 @@
     ],
     [
      "Command of evidence (text and data)",
-     1,
+     4,
      "English",
      "core"
     ],
@@ -5354,27 +5331,27 @@
     ],
     [
      "Form, structure and sense",
-     1,
+     2,
      "English",
      "rotation"
     ]
    ],
    "redo": [
-    "bound-05",
-    "bpr-18",
-    "cb-59094d87",
-    "bound-02",
-    "cb-6e071432",
-    "cbm-95d1c344",
-    "cbm-45df91ee",
-    "cbm-512bd5b4",
-    "cbm-dcf63c94",
-    "pt8-rw1-2",
-    "cb-0e033f9b",
-    "cb-9b2fbb2e",
     "pt8-rw2-16",
+    "cbm-11e1ab81",
+    "cb-75f49353",
+    "nleq-95",
+    "cb-5b8b69a2",
+    "cbm-e77a76ce",
+    "lin2-37",
+    "cbm-b78cd5df",
+    "cbm-dcf63c94",
+    "cb-0e033f9b",
+    "cb-6e071432",
     "cb-d696eafa",
-    "cb-ab94d40a"
+    "cbm-2b15d65f",
+    "nleq-98",
+    "bpr-44"
    ],
    "result": null
   },
@@ -5382,7 +5359,7 @@
    "date": "2026-12-02",
    "kind": "weak",
    "learn": [],
-   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 new look-alikes for questions he missed (never the same question)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 look-alikes of his biggest-topic misses (never the same question)",
    "carried": [
     "wic",
     "bound",
@@ -5624,6 +5601,42 @@
       }
      ],
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
+    },
+    {
+     "skill": "fss",
+     "name": "Form, structure and sense",
+     "sec": "English",
+     "share": 9.4,
+     "acc": 50,
+     "tried": 78,
+     "lessons": [
+      {
+       "id": "s3",
+       "title": "Apostrophes",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "s5",
+       "title": "Subject X-ray",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g1",
+       "title": "Modifiers",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g2",
+       "title": "Lists",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g3",
+       "title": "Verb tense",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/fss"
     }
    ],
    "review_url": "",
@@ -5639,7 +5652,7 @@
    "mix": [
     [
      "nlf",
-     3,
+     6,
      "core"
     ],
     [
@@ -5654,28 +5667,18 @@
     ],
     [
      "lin1",
-     4,
+     2,
      "core"
     ],
     [
      "sys",
-     4,
+     2,
      "core"
     ],
     [
      "lat",
-     3,
+     1,
      "core"
-    ],
-    [
-     "equiv",
-     1,
-     "rotation"
-    ],
-    [
-     "ineq",
-     1,
-     "rotation"
     ],
     [
      "ratio",
@@ -5709,19 +5712,24 @@
     ],
     [
      "syn",
-     3,
+     4,
      "core"
     ],
     [
      "tsp",
      1,
      "rotation"
+    ],
+    [
+     "fss",
+     4,
+     "core"
     ]
    ],
    "mix_names": [
     [
      "Nonlinear functions",
-     3,
+     6,
      "Math",
      "core"
     ],
@@ -5739,33 +5747,21 @@
     ],
     [
      "Linear equations in one variable",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Systems of two linear equations",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Lines, angles and triangles",
-     3,
+     1,
      "Math",
      "core"
-    ],
-    [
-     "Equivalent expressions",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
-     "Linear inequalities",
-     1,
-     "Math",
-     "rotation"
     ],
     [
      "Ratios, rates, proportions and units",
@@ -5805,7 +5801,7 @@
     ],
     [
      "Rhetorical synthesis (notes)",
-     3,
+     4,
      "English",
      "core"
     ],
@@ -5814,24 +5810,30 @@
      1,
      "English",
      "rotation"
+    ],
+    [
+     "Form, structure and sense",
+     4,
+     "English",
+     "core"
     ]
    ],
    "redo": [
-    "cb-56b000d0",
-    "cbm-55c5d3c2",
-    "cbm-301faf80",
-    "nlf-130",
-    "cbm-cbc4c163",
-    "cbm-2992ac30",
-    "cbm-4a0d0399",
-    "cbm-ebed7dc6",
-    "cbm-2c6f214f",
-    "tf-20261123-28",
-    "cbm-a9084ca4",
-    "cbm-781c2f6e",
-    "cbm-e9908930",
+    "bpx-01",
+    "cbm-95d1c344",
+    "cb-81a3a607",
+    "pt7-rw2-21",
     "cbm-8c5e6702",
-    "cbm-2b15d65f"
+    "nleq-93",
+    "tf-20261123-28",
+    "bound-05",
+    "linf-20",
+    "nleq-100",
+    "cbm-2992ac30",
+    "cb-59094d87",
+    "linf-69",
+    "nleq-14",
+    "cbm-2c6f214f"
    ],
    "result": null
   },
@@ -5839,7 +5841,7 @@
    "date": "2026-12-03",
    "kind": "weak",
    "learn": [],
-   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 new look-alikes for questions he missed (never the same question)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 look-alikes of his biggest-topic misses (never the same question)",
    "carried": [
     "fss",
     "trans"
@@ -6077,6 +6079,42 @@
       }
      ],
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
+    },
+    {
+     "skill": "fss",
+     "name": "Form, structure and sense",
+     "sec": "English",
+     "share": 9.4,
+     "acc": 50,
+     "tried": 78,
+     "lessons": [
+      {
+       "id": "s3",
+       "title": "Apostrophes",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "s5",
+       "title": "Subject X-ray",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g1",
+       "title": "Modifiers",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g2",
+       "title": "Lists",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g3",
+       "title": "Verb tense",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/fss"
     }
    ],
    "review_url": "",
@@ -6090,7 +6128,7 @@
    "mix": [
     [
      "nlf",
-     1,
+     6,
      "core"
     ],
     [
@@ -6105,33 +6143,18 @@
     ],
     [
      "lin1",
-     4,
+     2,
      "core"
     ],
     [
      "sys",
-     4,
+     2,
      "core"
     ],
     [
      "lat",
-     3,
+     1,
      "core"
-    ],
-    [
-     "lin2",
-     1,
-     "rotation"
-    ],
-    [
-     "data2",
-     1,
-     "rotation"
-    ],
-    [
-     "area",
-     1,
-     "rotation"
     ],
     [
      "wic",
@@ -6167,12 +6190,17 @@
      "cid",
      1,
      "rotation"
+    ],
+    [
+     "fss",
+     4,
+     "core"
     ]
    ],
    "mix_names": [
     [
      "Nonlinear functions",
-     1,
+     6,
      "Math",
      "core"
     ],
@@ -6190,39 +6218,21 @@
     ],
     [
      "Linear equations in one variable",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Systems of two linear equations",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Lines, angles and triangles",
-     3,
+     1,
      "Math",
      "core"
-    ],
-    [
-     "Linear equations in two variables",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
-     "Two-variable data: models and scatterplots",
-     1,
-     "Math",
-     "rotation"
-    ],
-    [
-     "Area and volume",
-     1,
-     "Math",
-     "rotation"
     ],
     [
      "Words in context",
@@ -6265,24 +6275,30 @@
      1,
      "English",
      "rotation"
+    ],
+    [
+     "Form, structure and sense",
+     4,
+     "English",
+     "core"
     ]
    ],
    "redo": [
-    "cbm-11e1ab81",
-    "cbm-5acbdc30",
-    "cbm-44076c7d",
-    "cbm-281a4f3b",
-    "cbm-4209aefe",
-    "cbm-be0c419e",
-    "cbm-270cf326",
-    "cbm-db888cd6",
-    "cbm-1f353a9e",
-    "cbm-981aca65",
-    "cbm-821e724e",
-    "nleq-98",
-    "cbm-9654add7",
-    "cbm-b3b07f0c",
-    "cbm-1178f2df"
+    "bpr-18",
+    "cbm-41fdc0b8",
+    "cbm-40f2e601",
+    "cbm-301faf80",
+    "bound-07",
+    "cbm-b51c173d",
+    "bpx-18",
+    "cbm-4a0d0399",
+    "bpr-40",
+    "cbm-e86a06fe",
+    "cbm-95ed0b69",
+    "cbm-55c5d3c2",
+    "cb-a8fa749a",
+    "cbm-c8fb6bcb",
+    "nleq-30"
    ],
    "result": null
   },
@@ -6290,7 +6306,7 @@
    "date": "2026-12-04",
    "kind": "learn",
    "learn": [],
-   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 new look-alikes for questions he missed (never the same question)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 15 look-alikes of his biggest-topic misses (never the same question)",
    "focus": [
     "nlf",
     "linf",
@@ -6527,6 +6543,42 @@
       }
      ],
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
+    },
+    {
+     "skill": "fss",
+     "name": "Form, structure and sense",
+     "sec": "English",
+     "share": 9.4,
+     "acc": 50,
+     "tried": 78,
+     "lessons": [
+      {
+       "id": "s3",
+       "title": "Apostrophes",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "s5",
+       "title": "Subject X-ray",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g1",
+       "title": "Modifiers",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g2",
+       "title": "Lists",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      },
+      {
+       "id": "g3",
+       "title": "Verb tense",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/fss"
     }
    ],
    "review_url": "",
@@ -6548,7 +6600,7 @@
     ],
     [
      "linf",
-     3,
+     5,
      "core"
     ],
     [
@@ -6558,23 +6610,18 @@
     ],
     [
      "lin1",
-     4,
+     2,
      "core"
     ],
     [
      "sys",
-     4,
+     2,
      "core"
     ],
     [
      "lat",
-     3,
-     "core"
-    ],
-    [
-     "equiv",
      1,
-     "rotation"
+     "core"
     ],
     [
      "ineq",
@@ -6593,7 +6640,7 @@
     ],
     [
      "bound",
-     4,
+     5,
      "core"
     ],
     [
@@ -6620,6 +6667,11 @@
      "cross",
      1,
      "rotation"
+    ],
+    [
+     "fss",
+     4,
+     "core"
     ]
    ],
    "mix_names": [
@@ -6631,7 +6683,7 @@
     ],
     [
      "Linear functions",
-     3,
+     5,
      "Math",
      "core"
     ],
@@ -6643,27 +6695,21 @@
     ],
     [
      "Linear equations in one variable",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Systems of two linear equations",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Lines, angles and triangles",
-     3,
-     "Math",
-     "core"
-    ],
-    [
-     "Equivalent expressions",
      1,
      "Math",
-     "rotation"
+     "core"
     ],
     [
      "Linear inequalities",
@@ -6685,7 +6731,7 @@
     ],
     [
      "Boundaries (punctuation)",
-     4,
+     5,
      "English",
      "core"
     ],
@@ -6718,24 +6764,30 @@
      1,
      "English",
      "rotation"
+    ],
+    [
+     "Form, structure and sense",
+     4,
+     "English",
+     "core"
     ]
    ],
    "redo": [
-    "nleq-94",
-    "nleq-95",
-    "nleq-93",
-    "nlf-97",
-    "bound-07",
-    "linf-20",
-    "bpr-40",
-    "cbm-f678483b",
-    "cbm-18e35375",
-    "cbm-8462b105",
-    "cbm-41fdc0b8",
+    "cbm-781c2f6e",
+    "cb-960dec02",
+    "cbm-a5834ea4",
+    "cbm-a9084ca4",
+    "pt9-rw2-22",
     "cbm-c01f4a95",
-    "cbm-e86a06fe",
-    "cbm-c8fb6bcb",
-    "cbm-17d80dc3"
+    "cbm-cbc4c163",
+    "pt9-rw1-23",
+    "cbm-17d80dc3",
+    "cbm-ebed7dc6",
+    "cb-c49e946e",
+    "cbm-56dc8045",
+    "nlf-130",
+    "bound-01",
+    "cbm-1bc11c4e"
    ],
    "result": null
   },
