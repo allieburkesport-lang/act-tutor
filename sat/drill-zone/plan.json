@@ -21,6 +21,7 @@
  "math": 19,
  "english": 10,
  "changes": [
+  "Mon Nov 30 (Allie): +2 Inferences (from Words in context); +18 Sunday questions the planner had missed (Linear functions 4, Nonlinear equations 4, Boundaries 4, Rhetorical synthesis 4, Words in context 2)",
   "Rebalanced Mon\u2013Fri (Allie, Nov 30): Boundaries, Rhetorical synthesis and Form/structure added; fewer questions on topics he does fine in; look-alikes now from his biggest-topic misses",
   "Transitions moved to 2026-12-01 (not practised on its day)",
   "Nonlinear equations and systems moved to 2026-12-01 (not practised on its day)",
@@ -4446,7 +4447,7 @@
    "date": "2026-11-30",
    "kind": "learn",
    "learn": [],
-   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 includes 26 unfinished from Sun \u00b7 15 look-alikes of his biggest-topic misses (never the same question)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 includes 44 unfinished from Sun \u00b7 15 look-alikes of his biggest-topic misses (never the same question)",
    "focus": [
     "nleq",
     "wic"
@@ -4743,7 +4744,7 @@
     "Nonlinear equations and systems",
     "Words in context"
    ],
-   "n_questions": 75,
+   "n_questions": 93,
    "mix": [
     [
      "nlf",
@@ -4752,12 +4753,12 @@
     ],
     [
      "linf",
-     7,
+     11,
      "core"
     ],
     [
      "nleq",
-     7,
+     11,
      "core"
     ],
     [
@@ -4787,7 +4788,7 @@
     ],
     [
      "inf",
-     4,
+     6,
      "core"
     ],
     [
@@ -4807,25 +4808,29 @@
     ],
     [
      "bound",
-     5,
+     9,
      "core"
     ],
     [
      "syn",
-     4,
+     8,
      "core"
     ]
    ],
    "carried_q": {
     "data1": 1,
-    "wic": 5,
+    "wic": 7,
     "trans": 4,
     "fss": 3,
     "inf": 4,
     "cid": 1,
     "coe": 5,
     "tsp": 2,
-    "cross": 1
+    "cross": 1,
+    "linf": 4,
+    "nleq": 4,
+    "bound": 4,
+    "syn": 4
    },
    "carried_from": "2026-11-29",
    "mix_names": [
@@ -4837,13 +4842,13 @@
     ],
     [
      "Linear functions",
-     7,
+     11,
      "Math",
      "core"
     ],
     [
      "Nonlinear equations and systems",
-     7,
+     11,
      "Math",
      "core"
     ],
@@ -4879,7 +4884,7 @@
     ],
     [
      "Inferences",
-     4,
+     6,
      "English",
      "core"
     ],
@@ -4903,13 +4908,13 @@
     ],
     [
      "Boundaries (punctuation)",
-     5,
+     9,
      "English",
      "core"
     ],
     [
      "Rhetorical synthesis (notes)",
-     4,
+     8,
      "English",
      "core"
     ]
