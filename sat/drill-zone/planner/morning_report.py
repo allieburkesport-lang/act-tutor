@@ -447,6 +447,22 @@ else:
     takes = [tk('No work', f"No HELM questions on {pretty(day)}")]
     day_html = plan
 
+# ---- Marked for review (Allie, Nov 30): every question he marked, by day; each one brings 2 new same-kind questions into the next day ----
+try: MK = [m for m in (rpc('planner_marked') or {}).values() if m and not m.get('off')]
+except Exception: MK = []
+MK.sort(key=lambda m: (m.get('date', ''), m.get('ts', 0)))
+mk_day = [m for m in MK if m.get('date') == day]
+if MK:
+    def mrow(i, m):
+        qid = m['id']; lab = short_q(qid) if qid in QI else sn(nm(m.get('skill', '')))
+        sub = snip(qid)
+        left = (f"<a href='{SITE}#/look/{qid}' style='color:#101C34;text-decoration:none;font-weight:700'>{html.escape(lab)}</a>"
+                + (f"<div style='font-size:12px;line-height:16px;color:#5B6C80;margin-top:2px'>{html.escape(sub)}</div>" if sub else ''))
+        return item(left, html.escape(pretty(m['date'])) if m.get('date') else '', '#5B6C80', i == 0)
+    day_html += (f"<div style='margin-top:12px'>{panel(f'Marked for Review ({len(MK)})', 'check', '#FFF8DB', '#A16207', TB + '>' + ''.join(mrow(i, m) for i, m in enumerate(MK)) + '</table>')}</div>"
+                 "<div style='font-size:12px;color:#5B6C80;margin:4px 2px 0'>Each marked question adds 2 new questions of the same kind to his next practice day.</div>")
+    takes.append(tk('Marked for review', (f"{len(mk_day)} marked yesterday" + (': ' + ', '.join(html.escape(sn(nm(m.get('skill','')))) for m in mk_day) if mk_day else '') + f" · {len(MK)} marked in all")))
+
 # overall + tomorrow inside takeaways
 AF = SC
 hacc = round(100*sum(a['correct'] for a in AF)/len(AF)) if AF else 0

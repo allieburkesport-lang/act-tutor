@@ -431,7 +431,7 @@ async function load(){
   const [b,p,l,bpj,qh,vj,qf,qt,tf]=await Promise.all([fetch('../drill-zone/bank.json?'+Date.now()).then(r=>r.json()),fetch('../drill-zone/plan.json?'+Date.now()).then(r=>r.json()).catch(()=>null),fetch('lessons.json?'+Date.now()).then(r=>r.json()),fetch('../drill-zone/blueprint.json?'+Date.now()).then(r=>r.json()).catch(()=>({skills:{}})),fetch('qhelp.json?'+Date.now()).then(r=>r.json()).catch(()=>({})),fetch('videos/videos.json?'+Date.now()).then(r=>r.json()).catch(()=>({})),fetch('qform.json?'+Date.now()).then(r=>r.json()).catch(()=>({})),fetch('qtpl.json?'+Date.now()).then(r=>r.json()).catch(()=>({})),fetch('../drill-zone/tutorfocus.json?'+Date.now()).then(r=>r.json()).catch(()=>({items:[]}))]);QF=qf||{};QT=qt||{};TF=tf||{items:[]};VIDEOS=vj||{};BPS=bpj.skills||{};BPH=bpj.skills_hist||{};BPI=bpj.items||[];BPREC=bpj.recent||[];BPD=bpj.daily||[];QH=qh||{};
   BANK=b;PLAN=p;LES=l;b.skills.forEach(s=>SK2[s.id]=s);b.qs.forEach(q=>QBY[q.id]=q);
   if(p)p.skills.forEach(s=>{if(SK2[s.skill])SK2[s.skill].share=s.share});
-  LOG=store.get('satbank_log',[]);LOG.forEach(x=>{if(x.sec!=null)x.sec=+x.sec||0});// seconds saved as text on some devices made times add up as text
+  LOG=store.get('satbank_log',[]);marksLoad();LOG.forEach(x=>{if(x.sec!=null)x.sec=+x.sec||0});// seconds saved as text on some devices made times add up as text
   await unlockBP();
   await Promise.race([pullOnline(),new Promise(r=>setTimeout(r,5000))]);// wait for his saved answers so seen questions are known before a day is built (Allie, Nov 28: no repeats); offline: give up after 5s
 }
@@ -714,6 +714,10 @@ function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):order;const used=new Set
   // Never the same question; one he already answered on an earlier day is skipped.
   if(d.fix&&d.fix.length){const before=new Set(LOG.filter(x=>planOf(x)!==d.date).map(x=>x.id));
     add(d.fix.map(id=>QBY[id]).filter(q=>q&&(all||!before.has(q.id))),'Same kind as one you missed on Blueprint')}
+  // Marked for review (Allie, Nov 30): each question he marked on an earlier day brings 2 NEW questions of the same kind
+  // into the next plan day, served right after the Blueprint look-alikes. Never the marked question itself.
+  Object.values(MARKS).filter(m=>m&&!m.off&&QBY[m.id]&&markTarget(m.date)===d.date).sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(m=>{
+    for(let k=0;k<2;k++){const nx=kindPick(QBY[m.id],used,d.date);if(nx)add([nx],'Same kind as one you marked for review')}});
   // Focus set (Allie, Nov 23): plan.json 'mix' = [[skill, n, core|rotation], ...] in serving order. Each category is ONE block, all in a row,
   // official College Board questions first inside the block. Biggest point-losers first: Math block, then Reading & Writing.
   // Redo (Allie, Nov 26): questions he missed before come back first, then the fresh focus set
@@ -906,6 +910,24 @@ function pickQs(arg){let pool=[];
   if(arg.startsWith('ids:')){pool=arg.slice(4).split(',').map(i=>QBY[i]).filter(Boolean);return {qs:pool,title:'Redo my misses',skill:null}}
   if(arg.startsWith('review:')){arg.slice(7).split(',').forEach(x=>{const [sk,n]=x.split('.');pool=pool.concat(order(BANK.qs.filter(q=>q.skill===sk)).slice(0,+n||2))});return {qs:pool,title:'Review',skill:null}}
   const qs=BANK.qs.filter(q=>q.skill===arg);return {qs:order(qs).slice(0,SET),title:SK2[arg].name,skill:arg};}
+// Mark for review (Allie, Nov 30): every mark is saved to his account (helm_progress "sat_marked", keyed by question id) so it
+// survives refresh and other devices. The next plan day after the mark gets 2 NEW questions of the same kind (never the same one),
+// and the 6am email lists every marked question. Un-marking keeps a record with off:true so devices merge by newest time.
+let MARKS={};
+function marksMerge(a,b){const o=Object.assign({},a||{});Object.entries(b||{}).forEach(([k,v])=>{if(v&&(!o[k]||(v.ts||0)>(o[k].ts||0)))o[k]=v});return o}
+function marksLoad(){try{MARKS=window.HELM_PROGRESS?HELM_PROGRESS.get('sat_marked',{})||{}:{};
+  if(window.HELM_PROGRESS)HELM_PROGRESS.pull('sat_marked').then(m=>{const local=MARKS;MARKS=marksMerge(m,local);if(JSON.stringify(MARKS)!==JSON.stringify(m||{}))HELM_PROGRESS.put('sat_marked',MARKS);if(D)drawDrill()}).catch(()=>{})}catch(e){}}
+function isMarked(id){return !!(MARKS[id]&&!MARKS[id].off)}
+function toggleMark(q){if(!q||window.HELM_ADMIN)return;const on=!isMarked(q.id);
+  MARKS[q.id]={id:q.id,skill:q.skill,date:(D&&D.date)||today(),ts:Date.now(),off:!on};if(window.HELM_PROGRESS)HELM_PROGRESS.put('sat_marked',MARKS)}
+function markTarget(dt){const n=PLAN&&PLAN.days.filter(x=>x.date>dt&&hasDrill(x)).map(x=>x.date).sort()[0];return n||null}
+// a NEW question of the same kind (same template when known, else closest match), not seen before, not already in the day.
+// Questions he already answered ON this day still count, so the day's list stays the same after he does them.
+function kindPick(q,used,dayDate){const S=seenIds(),T=new Set(dayDate?dayLog(dayDate).map(x=>x.id):[]);
+  const c=BANK.qs.filter(x=>x.skill===q.skill&&x.id!==q.id&&!used.has(x.id)&&(!S.has(x.id)||T.has(x.id)));if(!c.length)return null;
+  const done=c.filter(x=>T.has(x.id)),pool=done.length?done:c;
+  const same=x=>QT[x.id]!=null&&QT[x.id]===QT[q.id];const st=pool.filter(same);if(st.length)return st.find(x=>x.diff===q.diff)||st[0];
+  let best=null,bs=-1e9;pool.forEach(x=>{const v=kSim(q,x)+(x.diff===q.diff?0.15:0);if(v>bs){bs=v;best=x}});return best}
 function seenIds(){const S=new Set(LOG.map(x=>x.id));store.get('shown_ex',[]).forEach(i=>S.add(i));return S}
 function fresh(qs,keep){const S=seenIds();return qs.filter(q=>!S.has(q.id)||(keep&&keep.has(q.id)))}
 function lowStock(){const S=seenIds(),o={};BANK.qs.forEach(q=>{if(!S.has(q.id))o[q.skill]=(o[q.skill]||0)+1});return o}
@@ -1009,7 +1031,7 @@ function drawDrill(){if(D.done)return drawEnd();const q=cur(),st=D.st[D.i],s=SK2
    <div style="display:flex;align-items:center;gap:10px"><div id="qtmr" aria-label="Time left for this question">${qtHTML()}</div><button class="btn g sm" data-pause="1" title="Pause the clock (bathroom, break)">⏸ Pause</button></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">${eng?'':`<button class="btn ${UI.lpad!==false?'':'g'} sm" data-lpad="1" title="Show or hide Desmos on the left">${UI.lpad!==false?'Hide Desmos':'Desmos'}</button><button class="btn g sm" data-pan="ref">Reference</button>`}</div></div>
    <div class="body">${!eng&&UI.lpad!==false?`<aside class="lpad">${dwLive0({pad:q.id},'Desmos · same calculator as the test')}</aside>`:''}<main><div class="qcol">
-    <div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">${D.i+1}</span><button class="mark" data-mark="1">${st.mark?'☑':'☐'} Mark for review</button></div><span style="font-size:13px;color:var(--mute)">${DIFF[q.diff]}</span></div>
+    <div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">${D.i+1}</span><button class="mark" data-mark="1">${isMarked(q.id)?'☑':'☐'} Mark for review</button></div><span style="font-size:13px;color:var(--mute)">${DIFF[q.diff]}</span></div>
     ${chkTag}    <div class="help"><span style="font-size:14px;color:var(--mute);margin-right:4px">Need help?</span>${help}</div>
     ${passage?`<div class="passage">${passage}</div>`:''}
     <div class="qtext">${stem}</div>${remNote(q)}${chs}${fb}
@@ -1617,7 +1639,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]
   if(d.dtab){UI.dtab=d.dtab;return drawDrill()}
   if(d.next){st.shown=(st.shown||1)+1;return drawDrill()}
   if(d.seek){UI.seek=+d.seek;const v=document.querySelector('video');if(v){v.currentTime=+d.seek;v.play().catch(()=>{})}return}
-  if(d.mark){st.mark=!st.mark;return drawDrill()}
+  if(d.mark){toggleMark(cur());return drawDrill()}
   if(d.navg){UI.nav=!UI.nav;return drawDrill()}
   if(d.jump!==undefined){if(+d.jump>D.i&&st&&st.tried.length&&!st.ok)return;D.i=+d.jump;dayStore();UI.nav=false;UI.dtab=null;return showQ()}
   if(d.mv){if(+d.mv>0&&st&&st.tried.length&&!st.ok)return;const n=D.i+(+d.mv);if(n>=D.qs.length&&D.more){const nx=moreQs(D.more,D.qs);if(nx.length){D.qs=D.qs.concat(nx);D.st=D.st.concat(nx.map(()=>({tried:[],ok:false,shown:0,t0:0,coached:false})))}}
