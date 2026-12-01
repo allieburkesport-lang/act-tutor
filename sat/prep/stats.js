@@ -171,7 +171,7 @@ function skillStats(id) {
   if (avg && avg < PACE[s.sec] * .4 && acc != null && acc < 60) why.push(`He answers in ${mmss(avg)} on average, very fast for this many misses: he may be rushing.`);
   if (kl.length > 1 && kl[0].a != null && kl[0].a < 50) why.push(`Weakest kind: “${kl[0].nm}” at ${kl[0].a}% (${kl[0].ok}/${kl[0].n}).`);
   if (tl.length) why.push(`Most common trap: “${tl[0][0]}” (${tl[0][1]}×).`);
-  const lv = level(acc, rows.length);
+  const lv = (() => { const bn = ST.bp ? (b.n || 0) : 0, bo = ST.bp ? (b.ok || 0) : 0, n = rows.length + bn; return level(n ? Math.round(100 * (rows.filter(r => r.ok).length + bo) / n) : null, n) })();   // status on ALL data, HELM + Blueprint (Allie, Dec 1)
   app().innerHTML = topbar('stats') + `<div class="page" style="gap:18px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:flex-end"><div><a href="#/stats">← All stats</a><h1 class="hd" style="margin:4px 0 0;font-size:30px">${esc(s.name)}</h1><div style="color:var(--mute);font-size:14px">${s.sec === 'Math' ? 'Math' : 'Reading & Writing'} · about ${Math.round(s.share || 0)}% of the section (est.)</div></div>${filters()}</div>
    <section class="stats" style="grid-template-columns:repeat(5,minmax(0,1fr))">
     ${(() => { const sn = rows.length, so = rows.filter(r => r.ok).length, bn = ST.bp ? b.n : 0, bo = ST.bp ? b.ok : 0, n = sn + bn, c = n ? Math.round(100 * (so + bo) / n) : null, l2 = level(c, n); return kpi(ST.site && ST.bp ? 'Combined score' : ST.site ? SITE_NAME + ' score' : 'Blueprint score', c == null ? '—' : `<span style="color:${l2[1]}">${c}%</span>`, `${so + bo} right of ${n}`) })()}
