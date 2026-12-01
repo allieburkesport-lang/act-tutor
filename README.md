@@ -5,7 +5,8 @@
 - Every Desmos line is explained, and the Desmos help must end on the answer, not an in-between number.
 - Never repeat a question he has already seen; a missed question is replaced by a new one of the same kind.
 - Refresh must reopen the exact question he was on (plan days, drills, Keep drilling).
-- Practice has no overall clock, only a per-question timer at SAT pace (Math 1:35, Reading & Writing 1:11); it turns red when time is up (Allie, Nov 29).
+- Practice has no overall clock, only a per-question timer that counts UP and shows time used / time allowed, e.g. "0:42 / 1:35" (Allie, Dec 1). Allowed: Math Easy 1:00, Medium 1:35, Hard 2:00; R&W punctuation/grammar/transitions/notes 0:45, Words in context 1:00, reading questions 1:30 (fits the real Module 1 with ~3 min to re-check). Amber in the last 15 s, red with "guess and move on" when over.
+- Module 1 days (Allie, Dec 1): plan.json `m1` adds a Reading & Writing Module 1 run (27) and a Math Module 1 run (22) with the real Module 1 topic and difficulty mix (sat.html `M1`), unseen official questions first; `em` = drills Easy/Medium only; `no_redo` = no redo block. The planner keeps these (KEEP list).
 - Blueprint misses come back as look-alikes (new numbers, same kind) listed in a plan day's `fix`; unanswered ones roll to the next day (Allie, Nov 29).
 
 ## HELM data rules (Allie, Dec 1 2026) — every stat on HELM, the daily email and any report must follow these

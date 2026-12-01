@@ -706,11 +706,25 @@ function schedule(){if(!PLAN)return todayCard();if(window.HELM_ADMIN&&UI.allDays
 let TF={items:[]};
 function tfAdd(){(TF.items||[]).forEach(it=>(it.qs||[]).forEach(q=>{if(!QBY[q.id]){q.src=q.src||'helm';BANK.qs.push(q);QBY[q.id]=q}}))}
 function tfFor(qid){const it=(TF.items||[]).find(i=>i.question_id===qid||(i.same_type||[]).includes(qid));return it&&it.another_way?it:null}
-function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):order;const used=new Set(),qs=[],secs=[];const add=(list,label)=>list.forEach(q=>{if(q&&!used.has(q.id)){used.add(q.id);qs.push(q);secs.push(label)}});
+// Module 1 runs (Allie, Dec 1): goal = reach the HARD Module 2 in both sections. A run copies the real Module 1: same topic mix and
+// difficulty mix as his Nov 29 practice test (Math 22 = 8 Easy, 11 Medium, 3 Hard; R&W 27 = 2 Easy, 22 Medium, 3 Hard, in SAT order),
+// official College Board questions he has never seen first. No overall clock: the per-question timer paces him.
+const M1={Math:[['lin1','E'],['lin2','E'],['linf','E'],['pct','E'],['ratio','E'],['area','E'],['nlf','E'],['data1','E'],['lin1','M'],['lin2','M'],['linf','M'],['sys','M'],['ineq','M'],['nlf','M'],['nlf','M'],['nleq','M'],['equiv','M'],['data2','M'],['lat','M'],['nlf','H'],['nleq','H'],['circ','H']],
+ English:[['wic','E'],['wic','M'],['wic','M'],['wic','M'],['tsp','M'],['tsp','M'],['cross','H'],['cid','M'],['cid','M'],['inf','M'],['inf','M'],['coe','M'],['coe','M'],['coe','H'],['bound','E'],['bound','M'],['bound','M'],['bound','M'],['fss','M'],['fss','M'],['fss','M'],['trans','M'],['trans','M'],['trans','M'],['syn','M'],['syn','M'],['syn','H']]};
+function m1Run(sec,date,used){const S=seenIds(),out=[],near={E:['E','M','H'],M:['M','E','H'],H:['H','M','E']};
+  const h=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),rk=(q,t)=>((Math.sin(h(date+t)+h(q.id))*1e4)%1+1)%1;
+  const ok=q=>!used.has(q.id)&&!S.has(q.id)&&!out.includes(q),pickOne=(c,t)=>{const cb=c.filter(x=>x.src==='cb'),pool=cb.length?cb:c;return pool.length?pool.sort((a,b)=>rk(a,t)-rk(b,t))[0]:null};
+  (M1[sec]||[]).forEach(([sk,df],k)=>{let q=null;for(const d2 of near[df]){q=pickOne(BANK.qs.filter(x=>x.skill===sk&&x.diff===d2&&ok(x)),sk+k);if(q)break}
+    if(!q)q=pickOne(BANK.qs.filter(x=>SK2[x.skill]&&SK2[x.skill].sec===sec&&x.diff===df&&ok(x)),sk+k);if(q)out.push(q)});
+  return out}
+const EMP=['M','E','M','M','E','M'];   // Easy/Medium days (Allie, Dec 1): drills that build Module 1 accuracy, no Hard
+function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):(qs=>order(qs,d.em?EMP:null));const used=new Set(),qs=[],secs=[];const add=(list,label)=>list.forEach(q=>{if(q&&!used.has(q.id)){used.add(q.id);qs.push(q);secs.push(label)}});
   // Reopened past day (Allie, Nov 29): the questions he already answered that day count toward it; only the rest are new.
   // Only the answers from BEFORE the reopen count as 'Done earlier' (plan.json done_earlier = how many); answers he gives after the
   // reopen are part of the reopened set, so the day's total stays at the planned size (fix Nov 30: Sat showed 111 of 152).
   if(d.reopen){const fe=dayFirst(d.date).sort((a,b)=>(a.ts||0)-(b.ts||0));add(fe.slice(0,d.done_earlier!=null?d.done_earlier:fe.length).map(x=>QBY[x.id]),'Done earlier')}
+  if(d.m1&&d.m1.length)d.m1.forEach(r=>{const run=m1Run(r.sec,d.date,used),nm=r.sec==='Math'?'Math':'Reading & Writing',mins=r.sec==='Math'?35:32;
+    run.forEach((q,k)=>add([q],`Module 1 run · ${nm} · ${k+1} of ${run.length} · real test: ${mins} min. Use leftover time to re-check Easy and Medium`))});
   // Blueprint look-alikes (Allie, Nov 29): new questions of the same kind as the ones he missed on Blueprint, served first.
   // Never the same question; one he already answered on an earlier day is skipped.
   if(d.fix&&d.fix.length){const before=new Set(LOG.filter(x=>planOf(x)!==d.date).map(x=>x.id));
@@ -723,7 +737,7 @@ function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):order;const used=new Set
   // official College Board questions first inside the block. Biggest point-losers first: Math block, then Reading & Writing.
   // Redo (Allie, Nov 26): questions he missed before come back first, then the fresh focus set
   // No repeats (Allie, Nov 27): a missed question never comes back. Its slot gets a NEW question of the same kind he hasn't seen.
-  if(d.redo&&d.redo.length)d.redo.map(id=>QBY[id]).filter(Boolean).forEach(m=>{const nx=all?m:ord(BANK.qs.filter(q=>q.skill===m.skill&&!used.has(q.id)))[0];if(nx)add([nx],'Same kind as one you missed before')});
+  if(d.redo&&d.redo.length&&!d.no_redo)d.redo.map(id=>QBY[id]).filter(Boolean).forEach(m=>{const nx=all?m:ord(BANK.qs.filter(q=>q.skill===m.skill&&!used.has(q.id)))[0];if(nx)add([nx],'Same kind as one you missed before')});
   if(d.mix&&d.mix.length){const isOff=q=>/^(cb|pt|bpr)/.test(q.id);
     d.mix.forEach(([s,n,t])=>{if(!SK2[s])return;const pick=ord(BANK.qs.filter(q=>q.skill===s&&!used.has(q.id))).slice(0,n);
       const offF=all?pick:pick.filter(isOff).concat(pick.filter(q=>!isOff(q)));
@@ -964,8 +978,8 @@ function lowStock(){const S=seenIds(),o={};BANK.qs.forEach(q=>{if(!S.has(q.id))o
 // Mix (Allie, Nov 21): 40% official College Board, 40% Helm practice written like them, 20% Blueprint questions he missed.
 // Difficulty is College Board's own rating, mixed by how he is doing on the skill (weak: more Medium; strong: more Hard). Unseen questions only.
 function srcOf(q){return q.src==='cb'?'cb':BPR.some(b=>b.id===q.id)?'bp':'helm'}
-function order(qs){qs=fresh(qs);if(!qs.length)return qs;const sk=qs[0].skill,a=skAcc(sk,today());
-  const dpat=a==null||a<.5?['M','E','H','M','M','H']:a<.75?['M','H','E','H','M','H']:['H','M','H','H','E','H'];
+function order(qs,pat){qs=fresh(qs);if(!qs.length)return qs;const sk=qs[0].skill,a=skAcc(sk,today());
+  const dpat=pat||(a==null||a<.5?['M','E','H','M','M','H']:a<.75?['M','H','E','H','M','H']:['H','M','H','H','E','H']);
   const spat=['cb','helm','cb','helm','bp','cb','helm','cb','helm','bp'];
   const seed=[...(today()+sk)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7),rnd=i=>((Math.sin(seed+i*97.13)*1e4)%1+1)%1;
   const P={cb:{E:[],M:[],H:[]},helm:{E:[],M:[],H:[]},bp:{E:[],M:[],H:[]}};
@@ -1056,7 +1070,7 @@ function drawDrill(){if(D.done)return drawEnd();const q=cur(),st=D.st[D.i],s=SK2
   const help=(eng?[['show','Show me how'],['learn','Learn it'],['video','Video']]:[['show','Show me how'],['desm','Desmos / calculator'],['form','Formula'],['learn','Learn it'],['video','Video']]).map(([k,t])=>`<button class="b ${UI.panel===k?'on':''}" data-pan="${k}">${t}</button>`).join('');
   const left=Math.max(0,D.qs.length*PACE[s.sec]-Math.round((Date.now()-D.t0)/1000));
   app().innerHTML=`<div class="dr"><div class="bar1"><div><div style="font-weight:700;font-size:17px">${esc(s.sec==='English'?'Reading and Writing':'Math')} · ${esc(D.secs?D.secs[D.i]:D.title)}${D.more?(()=>{const f=D.st.filter(t=>t.tried.length),r=f.filter(t=>t.ok&&t.tried.length===1&&!t.coached).length;return ` · this run ${r}/${f.length} right first try · goal 80%`})():''}</div><a href="#/" style="font-size:14px">← Home</a></div>
-   <div style="display:flex;align-items:center;gap:10px"><div id="qtmr" aria-label="Time left for this question">${qtHTML()}</div><button class="btn g sm" data-pause="1" title="Pause the clock (bathroom, break)">⏸ Pause</button></div>
+   <div style="display:flex;align-items:center;gap:10px"><div id="qtmr" aria-label="Time on this question / time allowed">${qtHTML()}</div><button class="btn g sm" data-pause="1" title="Pause the clock (bathroom, break)">⏸ Pause</button></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">${eng?'':`<button class="btn ${UI.lpad!==false?'':'g'} sm" data-lpad="1" title="Show or hide Desmos on the left">${UI.lpad!==false?'Hide Desmos':'Desmos'}</button><button class="btn g sm" data-pan="ref">Reference</button>`}</div></div>
    <div class="body">${!eng&&UI.lpad!==false?`<aside class="lpad">${dwLive0({pad:q.id},'Desmos · same calculator as the test')}</aside>`:''}<main><div class="qcol">
     <div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">${D.i+1}</span><button class="mark" data-mark="1">${isMarked(q.id)?'☑':'☐'} Mark for review</button></div><span style="font-size:13px;color:var(--mute)">${DIFF[q.diff]}</span></div>
@@ -1079,9 +1093,14 @@ function pauseOff(){if(!D||!D.paused){const o=$('#pauseov');if(o)o.remove();retu
 setInterval(()=>{const pt=$('#pausetm');if(pt&&D&&D.paused)pt.textContent='Paused '+fmt(Math.round((Date.now()-D.paused)/1000))},1000);
 // Per-question timer (Allie, Nov 29): each question gets SAT pace (Math 1:35, Reading & Writing 1:11) on top of the section clock.
 // Counts only while that question is on screen; stops on Pause and once he has it right. Over time = turns red: guess and move on.
-function qtHTML(){if(!D||D.done)return '';const st=D.st[D.i],s=SK2[cur().skill],max=PACE[s.sec],used=Math.round((st.qt||0)/1000),left=max-used;
-  if(st.ok)return `<span class="qtm done">This question: ${fmt(Math.min(used,5999))}</span>`;
-  return left>=0?`<span class="qtm ${left<=15?'warn':''}">This question: ${fmt(left)} left</span>`:`<span class="qtm over">Time's up · ${fmt(-left)} over · guess and move on</span>`}
+// Timer v2 (Allie, Dec 1): counts UP from 0:00 to the time allowed for THIS question, shown as "0:42 / 1:35".
+// Allowed time = fits the real Module 1 (Math 35 min, R&W 32 min) with ~3 min left to re-check:
+// Math Easy 1:00 · Medium 1:35 · Hard 2:00 (then guess and move on). R&W punctuation/grammar/transitions/notes 0:45 · Words in context 1:00 · reading questions 1:30.
+const RW_FAST=new Set(['bound','fss','trans','syn']);
+function allowSec(q){const s=q&&SK2[q.skill];if(!s)return 95;if(s.sec==='Math')return q.diff==='E'?60:q.diff==='H'?120:95;return RW_FAST.has(q.skill)?45:q.skill==='wic'?60:90}
+function qtHTML(){if(!D||D.done)return '';const st=D.st[D.i],max=allowSec(cur()),used=Math.round((st.qt||0)/1000),lab=`${fmt(Math.min(used,5999))} / ${fmt(max)}`;
+  if(st.ok)return `<span class="qtm done">${lab}</span>`;
+  return used<=max?`<span class="qtm ${max-used<=15?'warn':''}">${lab}</span>`:`<span class="qtm over">${lab} · guess and move on</span>`}
 setInterval(()=>{if(D&&!D.done&&!D.paused&&D.qs&&D.st[D.i]&&!D.st[D.i].ok&&!D.view&&document.visibilityState==='visible'){const st=D.st[D.i];st.qt=(st.qt||0)+1000;const e=$('#qtmr');if(e)e.innerHTML=qtHTML()}},1000);
 setInterval(()=>{const t=$('#tmr');if(t&&D&&!D.done&&!D.paused){const s=SK2[cur().skill];t.textContent=fmt(Math.max(0,D.qs.length*PACE[s.sec]-Math.round((Date.now()-D.t0)/1000)))}},1000);
 /* ---------- Prove it (Allie, Nov 23): after he gets a question right only with help (or after a miss), the next 1–3 questions are
