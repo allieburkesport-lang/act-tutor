@@ -549,7 +549,7 @@ function renderCanvas() {
     const qz = quiz && quiz.rel <= 1 ? quiz : null;
     const order = ['gov'];   // SAT has its own card on the right (Allie, Nov 23)
     const note = { gov: qz ? `<b style="color:#B91C1C">Quiz ${qz.rel === 0 ? 'today' : 'tomorrow'}</b> · ${esc(qz.title.replace(/^AP Gov quiz — /, ''))} · finish the reading, then study for it` : 'Today’s reading and notes',
-                   sat: pd && pd.mix ? `Today’s focus set: <b>${mixN('M')} Math</b> + <b>${mixN('E')} Reading &amp; Writing</b> · about 85 min · biggest point-losers first` : 'Today’s SAT practice' };
+                   sat: pd && (pd.mix || pd.m1) ? `Today’s plan: <b>${(pd.m1 || []).reduce((a, x) => a + (x.n || 0), 0) + (pd.fix || []).length + (pd.redo || []).length + (pd.mix || []).reduce((a, x) => a + x[1], 0)} questions</b>${pd.m1 ? ' · Module 1 runs first' : ''} · biggest point-losers first` : 'Today’s SAT practice' };
     const grp = (k) => { const L = today.filter((t) => t.mod === k); if (!L.length) return ''; const left = L.filter((t) => !t.done).length;
       return `<div class="dn-grp">
         <p style="margin:0 0 8px;font-size:16px">${note[k] || ''}</p>
@@ -567,12 +567,16 @@ function renderCanvas() {
     const pd = (window.PLANDAYS || []).find((d) => d.date === TODAY), E = ['wic','tsp','cross','cid','coe','inf','bound','fss','trans','syn'];
     const L = today.filter((t) => t.mod === 'sat'), left = L.filter((t) => !t.done).length;
     const NM = {nlf:'Nonlinear functions',linf:'Linear functions',nleq:'Nonlinear equations',lin2:'Linear eq. (2 var)',lin1:'Linear eq. (1 var)',lat:'Lines, angles, triangles',sys:'Systems',ratio:'Ratios & units',area:'Area & volume',pct:'Percents',equiv:'Equivalent expressions',ineq:'Inequalities',data1:'One-variable data',data2:'Two-variable data',trig:'Right triangles & trig',circ:'Circles',bound:'Boundaries',wic:'Words in context',syn:'Notes questions',fss:'Form, structure, sense',trans:'Transitions',inf:'Inferences',tsp:'Text structure',coe:'Command of evidence',cid:'Central ideas',cross:'Cross-text'};
+    // Allie, Dec 1: show EVERYTHING planned today (Module 1 runs, targeted look-alikes, redo look-alikes, then the blocks), not only the blocks
+    const m1 = pd && pd.m1 ? pd.m1 : [], fixN = pd && pd.fix ? pd.fix.length : 0, redoN = pd && pd.redo ? pd.redo.length : 0, mixT = pd && pd.mix ? pd.mix.reduce((a, x) => a + x[1], 0) : 0;
+    const planN = m1.reduce((a, x) => a + (x.n || 0), 0) + fixN + redoN + mixT, sumDay = SUM.sat && SUM.sat.days ? SUM.sat.days.find((d) => d.date === TODAY) : null;
+    const firstSec = m1.length || fixN || redoN ? `<div class="sd-sec"><div class="sd-h">First <b>${m1.reduce((a, x) => a + (x.n || 0), 0) + fixN + redoN}</b></div><ul>${m1.map((x) => `<li><span>${x.sec === 'Math' ? 'Math' : 'Reading &amp; Writing'} Module 1 run</span><b class="tnum">${x.n}</b></li>`).join('')}${fixN ? `<li><span>Targeted: same kind as his misses</span><b class="tnum">${fixN}</b></li>` : ''}${redoN ? `<li><span>Redo look-alikes</span><b class="tnum">${redoN}</b></li>` : ''}</ul></div>` : '';
     const sec = (isE) => { const m = pd && pd.mix ? pd.mix.filter((x) => E.includes(x[0]) === isE) : []; if (!m.length) return '';
       return `<div class="sd-sec"><div class="sd-h">${isE ? 'Reading &amp; Writing' : 'Math'} <b>${m.reduce((a, x) => a + x[1], 0)}</b></div><ul>${m.map((x) => `<li><span>${esc(NM[x[0]] || x[0])}</span><b class="tnum">${x[1]}</b></li>`).join('')}</ul></div>`; };
-    return `<div class="sxh"><h2>SAT PREP · TODAY</h2><span class="tnum">${L.length - left}/${L.length} done</span></div><div class="sxb">
-      <h3 id="satday-h" style="margin:0;font-size:24px">${pd && pd.mix ? `Focus set · ${pd.mix.reduce((a, x) => a + x[1], 0)} questions` : 'SAT Helm'}</h3>
-      <p class="muted" style="margin:0;font-size:14px">Each category in a row · biggest point-losers first · about 85 min</p>
-      ${pd && pd.mix ? `<div class="sd">${sec(false)}${sec(true)}</div>` : ''}
+    return `<div class="sxh"><h2>SAT PREP · TODAY</h2><span class="tnum">${sumDay ? `${sumDay.answered}/${sumDay.total} answered` : `${L.length - left}/${L.length} done`}</span></div><div class="sxb">
+      <h3 id="satday-h" style="margin:0;font-size:24px">${planN ? `Today's plan · ${planN} questions` : 'SAT Helm'}</h3>
+      <p class="muted" style="margin:0;font-size:14px">${pd && pd.m1 ? 'Module 1 runs first (goal: reach the Hard second module), then targeted questions, then the blocks' : 'Each category in a row · biggest point-losers first'}</p>
+      ${planN ? `<div class="sd">${firstSec}${sec(false)}${sec(true)}</div>` : ''}
       <ul class="checklist">${L.map((t) => `<li class="item${t.done ? ' is-done' : ''}">${checkBtn(t)}<button class="linkbtn ttl" type="button" data-action="open" data-id="${t.id}" style="flex:1">${esc(t.title === 'SAT Helm' ? 'SAT Helm focus set' : t.title)}</button>${pill(t)}</li>`).join('')}</ul>
       <a class="btn btn-primary" href="${esc(MOD.sat.href)}" style="align-self:flex-start">Start SAT Helm${ICON.arrow}</a></div>`;
   })();
