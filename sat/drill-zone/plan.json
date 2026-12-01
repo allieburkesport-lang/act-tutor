@@ -13,7 +13,7 @@
   ],
   "start": "2026-11-24"
  },
- "updated": "Tue Dec 1, 8:50 AM ET (Allie: Module 1 plan)",
+ "updated": "Tue Dec 1, 9:10 AM ET (Allie: Wednesday follow-up set, coverage rule)",
  "online": true,
  "today": "2026-12-01",
  "test": "2026-12-05",
@@ -5602,9 +5602,9 @@
   },
   {
    "date": "2026-12-02",
-   "kind": "test",
+   "kind": "weak",
    "learn": [],
-   "note": "Bluebook Practice Test 4: full test, timed, in the Bluebook app (the one official test he has never seen). Upload the score report and a follow-up set is added the same day.",
+   "note": "Test day (Allie, Dec 1): FIRST Bluebook Practice Test 4, full and timed in the Bluebook app. THEN these 24 Easy/Medium questions on his biggest point-losers (share of the test \u00d7 what he still misses). Upload the score report: this set is re-targeted from the test audit the same day.",
    "focus": [],
    "math_share": null,
    "review": [],
@@ -5615,18 +5615,170 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-12-02",
    "review_names": [],
    "focus_names": [],
-   "n_questions": 0,
-   "mix": [],
-   "mix_names": [],
+   "n_questions": 24,
+   "mix": [
+    [
+     "nlf",
+     4,
+     "core"
+    ],
+    [
+     "linf",
+     3,
+     "core"
+    ],
+    [
+     "nleq",
+     2,
+     "core"
+    ],
+    [
+     "data2",
+     2,
+     "core"
+    ],
+    [
+     "bound",
+     3,
+     "core"
+    ],
+    [
+     "wic",
+     3,
+     "core"
+    ],
+    [
+     "coe",
+     3,
+     "core"
+    ],
+    [
+     "fss",
+     2,
+     "core"
+    ],
+    [
+     "trans",
+     2,
+     "core"
+    ]
+   ],
+   "mix_names": [
+    [
+     "Nonlinear functions",
+     4,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear functions",
+     3,
+     "Math",
+     "core"
+    ],
+    [
+     "Nonlinear equations and systems",
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Two-variable data: models and scatterplots",
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Boundaries (punctuation)",
+     3,
+     "English",
+     "core"
+    ],
+    [
+     "Words in context",
+     3,
+     "English",
+     "core"
+    ],
+    [
+     "Command of evidence (text and data)",
+     3,
+     "English",
+     "core"
+    ],
+    [
+     "Form, structure and sense",
+     2,
+     "English",
+     "core"
+    ],
+    [
+     "Transitions",
+     2,
+     "English",
+     "core"
+    ]
+   ],
    "redo": [],
    "result": null,
-   "pt": "Bluebook Practice Test 4 (full test, timed, in the Bluebook app)"
+   "pt": "Bluebook Practice Test 4 (full test, timed, in the Bluebook app)",
+   "m1": [],
+   "em": true,
+   "no_redo": true,
+   "mix_override": [
+    [
+     "nlf",
+     4,
+     "core"
+    ],
+    [
+     "linf",
+     3,
+     "core"
+    ],
+    [
+     "nleq",
+     2,
+     "core"
+    ],
+    [
+     "data2",
+     2,
+     "core"
+    ],
+    [
+     "bound",
+     3,
+     "core"
+    ],
+    [
+     "wic",
+     3,
+     "core"
+    ],
+    [
+     "coe",
+     3,
+     "core"
+    ],
+    [
+     "fss",
+     2,
+     "core"
+    ],
+    [
+     "trans",
+     2,
+     "core"
+    ]
+   ],
+   "override_note": "Test day (Allie, Dec 1): FIRST Bluebook Practice Test 4, full and timed in the Bluebook app. THEN these 24 Easy/Medium questions on his biggest point-losers (share of the test \u00d7 what he still misses). Upload the score report: this set is re-targeted from the test audit the same day."
   },
   {
    "date": "2026-12-03",
    "kind": "weak",
    "learn": [],
-   "note": "Module 1 day (Allie, Dec 1): a Reading & Writing Module 1 run (27) and a Math Module 1 run (22), then Easy/Medium drills on his weakest Module 1 categories. Will be re-targeted from his Practice Test 4 results on Wednesday.",
+   "note": "Module 1 day (Allie, Dec 1): a Reading & Writing Module 1 run (27) and a Math Module 1 run (22), then 30 Easy/Medium drills: every category under 70% gets at least 2 for the day, the rest go to his biggest point-losers (share of the test \u00d7 what he still misses). Re-targeted from Wednesday's Practice Test 4 audit.",
    "carried": [
     "fss",
     "trans"
@@ -5905,106 +6057,216 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-12-03",
    "review_names": [],
    "focus_names": [],
-   "n_questions": 79,
+   "n_questions": 78,
    "mix": [
     [
-     "data2",
-     4,
-     "core"
-    ],
-    [
-     "ineq",
-     3,
-     "core"
-    ],
-    [
-     "circ",
-     3,
-     "core"
-    ],
-    [
-     "ratio",
+     "nlf",
      3,
      "core"
     ],
     [
      "linf",
-     3,
+     2,
      "core"
     ],
     [
-     "coe",
-     4,
+     "nleq",
+     1,
      "core"
     ],
     [
-     "inf",
-     3,
+     "pct",
+     1,
      "core"
     ],
     [
-     "trans",
-     3,
+     "ratio",
+     1,
+     "core"
+    ],
+    [
+     "area",
+     1,
+     "core"
+    ],
+    [
+     "ineq",
+     1,
+     "core"
+    ],
+    [
+     "equiv",
+     1,
+     "core"
+    ],
+    [
+     "data2",
+     1,
+     "core"
+    ],
+    [
+     "lat",
+     1,
+     "core"
+    ],
+    [
+     "circ",
+     1,
      "core"
     ],
     [
      "bound",
-     4,
+     3,
+     "core"
+    ],
+    [
+     "wic",
+     2,
+     "core"
+    ],
+    [
+     "coe",
+     2,
+     "core"
+    ],
+    [
+     "fss",
+     2,
+     "core"
+    ],
+    [
+     "trans",
+     2,
+     "core"
+    ],
+    [
+     "inf",
+     2,
+     "core"
+    ],
+    [
+     "tsp",
+     1,
+     "core"
+    ],
+    [
+     "cross",
+     1,
      "core"
     ]
    ],
    "mix_names": [
     [
-     "Two-variable data: models and scatterplots",
-     4,
-     "Math",
-     "core"
-    ],
-    [
-     "Linear inequalities",
-     3,
-     "Math",
-     "core"
-    ],
-    [
-     "Circles",
-     3,
-     "Math",
-     "core"
-    ],
-    [
-     "Ratios, rates, proportions and units",
+     "Nonlinear functions",
      3,
      "Math",
      "core"
     ],
     [
      "Linear functions",
-     3,
+     2,
      "Math",
      "core"
     ],
     [
-     "Command of evidence (text and data)",
-     4,
+     "Nonlinear equations and systems",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Percentages",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Ratios, rates, proportions and units",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Area and volume",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear inequalities",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Equivalent expressions",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Two-variable data: models and scatterplots",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Lines, angles and triangles",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Circles",
+     1,
+     "Math",
+     "core"
+    ],
+    [
+     "Boundaries (punctuation)",
+     3,
      "English",
      "core"
     ],
     [
-     "Inferences",
-     3,
+     "Words in context",
+     2,
+     "English",
+     "core"
+    ],
+    [
+     "Command of evidence (text and data)",
+     2,
+     "English",
+     "core"
+    ],
+    [
+     "Form, structure and sense",
+     2,
      "English",
      "core"
     ],
     [
      "Transitions",
-     3,
+     2,
      "English",
      "core"
     ],
     [
-     "Boundaries (punctuation)",
-     4,
+     "Inferences",
+     2,
+     "English",
+     "core"
+    ],
+    [
+     "Text structure and purpose",
+     1,
+     "English",
+     "core"
+    ],
+    [
+     "Cross-text connections",
+     1,
      "English",
      "core"
     ]
@@ -6025,52 +6287,102 @@
    "no_redo": true,
    "mix_override": [
     [
-     "data2",
-     4,
-     "core"
-    ],
-    [
-     "ineq",
-     3,
-     "core"
-    ],
-    [
-     "circ",
-     3,
-     "core"
-    ],
-    [
-     "ratio",
+     "nlf",
      3,
      "core"
     ],
     [
      "linf",
-     3,
+     2,
      "core"
     ],
     [
-     "coe",
-     4,
+     "nleq",
+     1,
      "core"
     ],
     [
-     "inf",
-     3,
+     "pct",
+     1,
      "core"
     ],
     [
-     "trans",
-     3,
+     "ratio",
+     1,
+     "core"
+    ],
+    [
+     "area",
+     1,
+     "core"
+    ],
+    [
+     "ineq",
+     1,
+     "core"
+    ],
+    [
+     "equiv",
+     1,
+     "core"
+    ],
+    [
+     "data2",
+     1,
+     "core"
+    ],
+    [
+     "lat",
+     1,
+     "core"
+    ],
+    [
+     "circ",
+     1,
      "core"
     ],
     [
      "bound",
-     4,
+     3,
+     "core"
+    ],
+    [
+     "wic",
+     2,
+     "core"
+    ],
+    [
+     "coe",
+     2,
+     "core"
+    ],
+    [
+     "fss",
+     2,
+     "core"
+    ],
+    [
+     "trans",
+     2,
+     "core"
+    ],
+    [
+     "inf",
+     2,
+     "core"
+    ],
+    [
+     "tsp",
+     1,
+     "core"
+    ],
+    [
+     "cross",
+     1,
      "core"
     ]
    ],
-   "override_note": "Module 1 day (Allie, Dec 1): a Reading & Writing Module 1 run (27) and a Math Module 1 run (22), then Easy/Medium drills on his weakest Module 1 categories. Will be re-targeted from his Practice Test 4 results on Wednesday."
+   "override_note": "Module 1 day (Allie, Dec 1): a Reading & Writing Module 1 run (27) and a Math Module 1 run (22), then 30 Easy/Medium drills: every category under 70% gets at least 2 for the day, the rest go to his biggest point-losers (share of the test \u00d7 what he still misses). Re-targeted from Wednesday's Practice Test 4 audit."
   },
   {
    "date": "2026-12-04",
