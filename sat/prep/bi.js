@@ -207,10 +207,16 @@ function biRecords() {
     R.push({src: 'HELM', date: r.day, sec: BI_SEC[s.sec], dom: s.dom || '—', skill: s.name, skillId: s.id, diff: BI_DIFF[q.diff] || '—', n: 1, ok: r.ok ? 1 : 0, secs: r.sec > 0 && r.sec < 1800 ? r.sec : null,
       pace: PACE[s.sec], qid: q.id, question: plain(q.q), picked: r.picked || '', answer: q.ch ? q.ch[q.ans] : (q.show || (q.grid || [])[0] || ''), trap: q.trap || '', share: s.share || 0}) });
   if (BI.src.bp) {
+    // Data rule (Allie, Dec 1): every Blueprint question is counted exactly once. Itemized questions (BPI) are dated records with skill and
+    // difficulty; a day's summary row keeps only what was NOT itemized; the undated skill totals keep only the history before itemizing.
+    const itD = {}, itS = {};
+    (typeof BPI !== 'undefined' ? BPI : []).forEach(i => { const s = SK2[i.skill]; if (!s) return; const sec = BI_SEC[s.sec], k = i.day + '|' + sec;
+      itD[k] = itD[k] || [0, 0]; itD[k][0]++; itD[k][1] += i.ok ? 1 : 0; itS[i.skill] = itS[i.skill] || [0, 0]; itS[i.skill][0]++; itS[i.skill][1] += i.ok ? 1 : 0;
+      R.push({src: 'Blueprint', date: i.day, sec, dom: s.dom || '—', skill: s.name, skillId: s.id, diff: BI_DIFF[i.diff] || '—', n: 1, ok: i.ok ? 1 : 0, secs: null, kind: 'item', share: s.share || 0}) });
     (BPD || []).forEach(d => { const parts = [['Math', d.math], ['Reading & Writing', d.rw]]; let used = 0, usedOk = 0;
-      parts.forEach(([sec, p]) => { if (p && p.n) { const ok = Math.round(p.n * p.acc / 100); used += p.n; usedOk += ok; R.push({src: 'Blueprint', date: d.day, sec, dom: 'Blueprint (not itemized)', skill: 'Blueprint daily work', diff: '—', n: p.n, ok, secs: null, kind: 'daily', week: !!d.week}) } });
+      parts.forEach(([sec, p]) => { const it = itD[d.day + '|' + sec] || [0, 0]; used += it[0]; usedOk += it[1]; if (p && p.n > it[0]) p = {n: p.n - it[0], acc: Math.max(0, Math.min(100, (p.n * p.acc / 100 - it[1]) / (p.n - it[0]) * 100))}; else p = null; if (p && p.n) { const ok = Math.round(p.n * p.acc / 100); used += p.n; usedOk += ok; R.push({src: 'Blueprint', date: d.day, sec, dom: 'Blueprint (not itemized)', skill: 'Blueprint daily work', diff: '—', n: p.n, ok, secs: null, kind: 'daily', week: !!d.week}) } });
       const rest = (d.n || 0) - used; if (rest > 0) R.push({src: 'Blueprint', date: d.day, sec: 'Mixed', dom: 'Blueprint course quizzes', skill: 'Blueprint course quizzes', diff: '—', n: rest, ok: Math.max(0, Math.round(d.n * d.acc / 100) - usedOk), secs: null, kind: 'daily', week: !!d.week}) });
-    Object.entries(BPS || {}).forEach(([id, b]) => { const s = SK2[id]; if (!s || !b.n) return;
+    Object.entries(BPS || {}).forEach(([id, b0]) => { const s = SK2[id], it = itS[id] || [0, 0], b = {n: Math.max(0, (b0.n || 0) - it[0]), ok: Math.max(0, (b0.ok || 0) - it[1])}; if (!s || !b.n) return;
       R.push({src: 'Blueprint', date: null, sec: BI_SEC[s.sec], dom: s.dom || '—', skill: s.name, skillId: id, diff: '—', n: b.n, ok: b.ok, secs: null, kind: 'skill', share: s.share || 0}) });
   }
   return R
@@ -286,7 +292,8 @@ function drawStats() {
    ${pills.length ? `<div class="pills">${pills.map(([k, t], i) => `${i ? '<span style="color:var(--mu)">›</span>' : ''}<span class="pill2">${esc(t)}<button data-bi="unf:${k}" aria-label="Remove filter">✕</button></span>`).join('')}<button class="xbtn" data-bi="reset" style="padding:3px 8px;font-size:12px">Clear all</button></div>` : ''}
    <div class="kpis">
     ${kpi('acc', 'Right on first try', A.acc == null ? '—' : A.acc + '%', pill(A.acc, P && P.acc, ' pts'), P && P.acc != null && BI.cmp ? `vs. ${P.acc}%` : `${A.ok} of ${A.n}`, perDay.map(x => x.acc), '#2563EB', ['Math', (x => x.acc == null ? '—' : x.acc + '%')(secA('Math'))], ['R&W', (x => x.acc == null ? '—' : x.acc + '%')(secA('Reading & Writing'))])}
-    ${kpi('n', 'Questions answered', A.n.toLocaleString(), pill(A.n, P && P.n), P && BI.cmp ? `vs. ${P.n.toLocaleString()}` : 'this range', perDay.map(x => x.n), '#7C3AED', ['HELM', hA.n.toLocaleString()], ['Blueprint', bA.n.toLocaleString()])}
+    ${(() => { /* Data rule (Allie, Nov 28 + Dec 1): Questions answered counts EVERY question he answered, help or not; accuracy stays first try with no help */ const [ra, rb] = biRange(), hAll = BI.src.helm && typeof allAnswered === 'function' ? allAnswered().filter(x => x.day >= ra && x.day <= rb && (!BI.f.sec || BI_SEC[x.s.sec] === BI.f.sec)).length : hA.n, tot = hAll + bA.n, helped = Math.max(0, hAll - hA.n);
+      return kpi('n', 'Questions answered', tot.toLocaleString(), pill(tot, P && P.n), helped ? `${helped} with help (not in accuracy)` : P && BI.cmp ? `vs. ${P.n.toLocaleString()}` : 'this range', perDay.map(x => x.n), '#7C3AED', ['HELM', hAll.toLocaleString()], ['Blueprint', bA.n.toLocaleString()]) })()}
     ${kpi('time', 'Avg time per question', mmss(A.secs), pill(A.secs, P && P.secs, 's', true), A.pace ? `SAT pace ${mmss(A.pace)}` : 'HELM only', perDay.map(x => x.secs), '#0D9488', ['Math', mmss(secT('Math'))], ['R&W', mmss(secT('Reading & Writing'))])}
     ${kpi('proj', 'Projected SAT', pjNow.total, pill(pjNow.total, SS.total, '*'), `vs. best ${SS.total}`, pjSpark, '#10B981', ['Math', pjNow.Math], ['R&W', pjNow['R&W']])}
    </div>
@@ -308,7 +315,7 @@ function drawStats() {
    <div class="stitle">Day by day</div>
    <section class="bc" style="padding:16px 18px"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><div class="ch"><b>Day by day: Blueprint and HELM</b></div>
      <div style="font-size:13px;color:var(--mu)">First tries only · click a day to filter the whole page</div></div><div style="overflow:auto;margin-top:8px" id="bi-days"></div></section>
-   <div class="stitle">Scores and projection</div>${scoresBlock()}
+   <div class="stitle">Scores and projection</div>${scoresBlock()}${typeof testsBlock === 'function' ? testsBlock() : ''}
   </div></main></div><div id="bi-drw"></div></div>`;
   biTrend(rows); biRank(rows, lv); biDaysTable(R); biPivot(R, rg); if (BI.drawer) biOpen(BI.drawer, true);
   scoresChart(); biTutor(rg)
@@ -448,7 +455,7 @@ function biPivot(R, rg) {
   rows.forEach(r => { (g[r.skill] = g[r.skill] || []).push(r) });
   const list = Object.keys(g).map(k => { const a = biAgg(g[k]), h = biAgg(g[k].filter(r => r.src === 'HELM')), b = biAgg(g[k].filter(r => r.src === 'Blueprint')), r0 = g[k][0], pa = biAgg(prev.filter(r => r.skill === k));
     const dm = ['Easy', 'Medium', 'Hard'].map(d => { const x = g[k].filter(r => r.diff === d); return [d, x.length, x.filter(r => r.ok).length] });
-    return {dm, hn: h.n, hok: h.ok, skill: k, sec: r0.sec, dom: r0.dom, share: r0.share || 0, n: a.n, ok: a.ok, wrong: a.wrong, acc: a.acc, helm: h.acc, bp: b.acc, secs: a.secs, pace: a.pace, chg: pa.acc != null && a.acc != null ? a.acc - pa.acc : null, lost: (() => { const s = SK2[r0.skillId], N = r0.sec === 'Math' ? 44 : 54, nq = Math.max(1, Math.round((r0.share || 0) / 100 * N)); const B = s ? satCatEst({s, nq}, 'best') : null; if (B) return Math.round((nq - B.n) * 600 / N); return a.acc == null ? 0 : Math.round(600 * (r0.share || 0) / 100 * (100 - a.acc) / 100) })(), ...(t => ({trend: t.chg, tsp: spark(t.all, (t.chg ?? 0) >= 0 ? HC.green : HC.rose)}))(biSkillTrend(R, k)), ...(id => ({bp: BI.src.bp && id && BPS[id] && BPS[id].n ? Math.round(100 * BPS[id].ok / BPS[id].n) : null, bpn: id && BPS[id] ? BPS[id].n : 0, bpok: id && BPS[id] ? BPS[id].ok : 0}))(r0.skillId)} }).map(x => { const bn = BI.src.bp ? x.bpn : 0, bo = BI.src.bp ? x.bpok : 0, n = (x.hn || 0) + bn; return Object.assign(x, {acc: n ? Math.round(100 * ((x.hok || 0) + bo) / n) : x.acc, allN: n, allOk: (x.hok || 0) + bo}) });   // Status = ALL data, HELM + Blueprint (Allie, Dec 1)
+    return {dm, hn: h.n, hok: h.ok, skill: k, sec: r0.sec, dom: r0.dom, share: r0.share || 0, n: a.n, ok: a.ok, wrong: a.wrong, acc: a.acc, helm: h.acc, bp: b.acc, secs: a.secs, pace: a.pace, chg: pa.acc != null && a.acc != null ? a.acc - pa.acc : null, lost: (() => { const s = SK2[r0.skillId], N = r0.sec === 'Math' ? 44 : 54, nq = Math.max(1, Math.round((r0.share || 0) / 100 * N)); const B = s ? satCatEst({s, nq}, 'best') : null; if (B) return Math.round((nq - B.n) * 600 / N); return a.acc == null ? 0 : Math.round(600 * (r0.share || 0) / 100 * (100 - a.acc) / 100) })(), ...(t => ({trend: t.chg, tsp: spark(t.all, (t.chg ?? 0) >= 0 ? HC.green : HC.rose)}))(biSkillTrend(R, k)), bpn: b.n, bpok: b.ok} }).map(x => { const bn = BI.src.bp ? x.bpn : 0, bo = BI.src.bp ? x.bpok : 0, n = (x.hn || 0) + bn; return Object.assign(x, {acc: n ? Math.round(100 * ((x.hok || 0) + bo) / n) : x.acc, allN: n, allOk: (x.hok || 0) + bo}) });   // Status = ALL data, HELM + Blueprint (Allie, Dec 1)
   const S = BI.sort; list.sort((a, b) => { const x = a[S.k], y = b[S.k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * S.d });
   const maxLost = Math.max(1, ...list.map(x => x.lost));
   const el = document.getElementById('bi-pv'); if (!el) return;

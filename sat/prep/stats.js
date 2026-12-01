@@ -561,3 +561,37 @@ function mixHTML(d) { const box = sec => { const L = d.mix.filter(m => SK2[m[0]]
       return t === 'rotation' ? `<tr class="rot"><td>${nm}</td><td><b>${k}</b></td><td>Keep it: ${g.base} of ${g.nq}</td><td>Review · ${g.share}% of ${sec === 'Math' ? 'Math' : 'R&amp;W'}</td></tr>`
         : `<tr><td><b>${nm}</b></td><td><b>${k}</b></td><td>${g.base} &rarr; <b>${g.goal} of ${g.nq}</b> right</td><td><b style="color:#047857">+${g.pts} pts</b> · ${g.share}% of ${sec === 'Math' ? 'Math' : 'R&amp;W'}</td></tr>` }).join('')}</tbody></table></div>` };
   return `<div class="mxg">${box('Math')}${box('English')}</div>` }
+
+// ---------- Practice-test readiness (Allie, Dec 1): velocity, consistency, Module 1 routing, end-of-module accuracy,
+// time on right vs wrong, error types, official vs Blueprint split. Built from blueprint.json "tests" + itemized PT questions.
+function testsBlock() {
+  const T = (typeof BPT !== 'undefined' ? BPT : []), off = SAT_OFFICIAL.map(o => ({date: o.date, label: 'Official SAT ' + o.label, total: o.total, rw: o['R&W'], math: o.Math, official: true}));
+  if (!T.length) return '';
+  const adj = t => t.official ? t.total : Math.round((t.total + (typeof ptOffset === 'function' ? ptOffset('Math') + ptOffset('R&W') : 0)) / 10) * 10;
+  const all = off.concat(T.map(t => Object.assign({}, t))).sort((a, b) => a.date.localeCompare(b.date));
+  const bpT = T.slice().sort((a, b) => a.date.localeCompare(b.date)), f = bpT[0], l = bpT[bpT.length - 1], wks = Math.max(1, (new Date(l.date) - new Date(f.date)) / 6048e5);
+  const rec = all.slice(-3).map(adj), spread = Math.max(...rec) - Math.min(...rec);
+  const rows = all.map((t, i) => { const prev = all.slice(0, i).filter(x => !!x.official === !!t.official).pop(), d = prev ? t.total - prev.total : null;
+    return `<tr><td><b>${esc(t.label)}</b><div style="font-size:12px;color:var(--mute)">${t.official ? 'College Board (official)' : 'Blueprint (third-party)'}</div></td><td>${esc(t.date)}</td><td><b>${t.total}</b>${d != null ? ` <span style="font-size:12px;color:${d >= 0 ? '#047857' : '#b91c1c'}">${d >= 0 ? '+' : ''}${d}</span>` : ''}</td><td>${t.math}</td><td>${t.rw}</td><td>${t.official ? '—' : '≈ ' + adj(t)}</td><td style="font-size:13px">${t.m1 ? `Math M1 ${t.m1.math[0]}/${t.m1.math[1]} → <b>${t.route.math}</b> · R&W M1 ${t.m1.rw[0]}/${t.m1.rw[1]} → <b>${t.route.rw}</b>` : '—'}</td></tr>` }).join('');
+  const it = (typeof BPI !== 'undefined' ? BPI : []).filter(i => i.mod), last = l.date, P = it.filter(i => i.day === last), pct = xs => xs.length ? Math.round(100 * xs.filter(i => i.ok).length / xs.length) : null;
+  const mods = ['RW1', 'RW2H', 'M1', 'M2E'].filter(m => P.some(i => i.mod === m)), ML = {RW1: 'R&W Module 1', RW2H: 'R&W Module 2 (Hard)', M1: 'Math Module 1', M2E: 'Math Module 2 (Easy)', RW2E: 'R&W Module 2 (Easy)', M2H: 'Math Module 2 (Hard)'};
+  const endRows = mods.map(m => { const xs = P.filter(i => i.mod === m), tail = xs.slice(-5), head = xs.slice(0, -5); return `<tr><td>${ML[m]}</td><td>${xs.filter(i => i.ok).length}/${xs.length}</td><td>${pct(head)}%</td><td><b>${pct(tail)}%</b></td></tr>` }).join('');
+  const tm = xs => { const t = xs.filter(i => i.secs != null); return t.length ? Math.round(t.reduce((a, i) => a + i.secs, 0) / t.length) : null }, mmss2 = s => s == null ? '—' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const isM = i => i.mod && i.mod[0] === 'M', miss = P.filter(i => !i.ok), rushed = miss.filter(i => i.rushed), easy = miss.filter(i => !i.rushed && i.diff === 'E'), concept = miss.filter(i => !i.rushed && i.diff !== 'E');
+  const errRow = (lab, xs, note) => `<tr><td><b>${lab}</b><div style="font-size:12px;color:var(--mute)">${note}</div></td><td>${xs.filter(isM).length}</td><td>${xs.filter(i => !isM(i)).length}</td><td><b>${xs.length}</b></td></tr>`;
+  return `<div class="blks"><section class="card blk"><div class="blkh"><h2 class="hd">Practice tests and readiness</h2><span>official College Board tests and Blueprint tests kept apart · Blueprint converted to real-SAT terms with his own PT 1 → Nov 7 match</span></div>
+   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px">
+    <div class="card" style="padding:12px 14px"><div style="font-size:13px;color:var(--mute);font-weight:600">SCORE VELOCITY (BLUEPRINT)</div><div class="hd" style="font-size:30px;font-weight:800">+${l.total - f.total}</div><div style="font-size:13px">${f.total} → ${l.total} in ${Math.round(wks * 7)} days · about +${Math.round((l.total - f.total) / wks)} a week</div></div>
+    <div class="card" style="padding:12px 14px"><div style="font-size:13px;color:var(--mute);font-weight:600">CONSISTENCY (LAST 3 TESTS)</div><div class="hd" style="font-size:30px;font-weight:800">${spread} pts</div><div style="font-size:13px">${(() => { const up = rec[rec.length - 1] - rec[0]; return up >= spread * .75 && up > 0 ? `Mostly a rise (+${up}), not random swings` : spread <= 40 ? 'Stable' : spread <= 80 ? 'Some swing' : 'Big swing: check pacing' })()} · real-SAT terms</div></div>
+    <div class="card" style="padding:12px 14px"><div style="font-size:13px;color:var(--mute);font-weight:600">MODULE 1 → HARD MODULE 2</div><div class="hd" style="font-size:30px;font-weight:800">${l.m1 ? `${Math.round(100 * l.m1.math[0] / l.m1.math[1])}% / ${Math.round(100 * l.m1.rw[0] / l.m1.rw[1])}%` : '—'}</div><div style="font-size:13px">Math / R&W Module 1 on ${esc(l.label)} · needs about 15/22 Math (68%) and 18/27 R&W (67%)${l.route ? ` · routed Math <b>${l.route.math}</b>, R&W <b>${l.route.rw}</b>` : ''}</div></div></div>
+   <div style="overflow-x:auto"><table class="rep" style="width:100%"><thead><tr><th>Test</th><th>Date</th><th>Total (change)</th><th>Math</th><th>R&W</th><th>In real-SAT terms</th><th>Module 1 and routing</th></tr></thead><tbody>${rows}</tbody></table></div>
+   ${P.length ? `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px">
+    <div><div style="font-weight:700;margin-bottom:6px">End of module (last 5 questions), ${esc(l.label)}</div><table class="rep" style="width:100%"><thead><tr><th>Module</th><th>Right</th><th>First Qs</th><th>Last 5</th></tr></thead><tbody>${endRows}</tbody></table></div>
+    <div><div style="font-weight:700;margin-bottom:6px">Time on right vs. wrong answers</div><table class="rep" style="width:100%"><thead><tr><th>Section</th><th>Right</th><th>Wrong</th><th>SAT pace</th></tr></thead><tbody>
+     <tr><td>Math</td><td>${mmss2(tm(P.filter(i => isM(i) && i.ok)))}</td><td>${mmss2(tm(P.filter(i => isM(i) && !i.ok)))}</td><td>1:35</td></tr>
+     <tr><td>R&W</td><td>${mmss2(tm(P.filter(i => !isM(i) && i.ok)))}</td><td>${mmss2(tm(P.filter(i => !isM(i) && !i.ok)))}</td><td>1:11</td></tr></tbody></table>
+     <div style="font-size:12px;color:var(--mute);margin-top:4px">Faster on wrong answers = rushing; much slower = getting stuck.</div></div>
+    <div><div style="font-weight:700;margin-bottom:6px">Why he missed (${miss.length} misses)</div><table class="rep" style="width:100%"><thead><tr><th>Error type</th><th>Math</th><th>R&W</th><th>All</th></tr></thead><tbody>
+     ${errRow('Time pressure', rushed, 'answered in under half the SAT pace')}${errRow('Careless / misread', easy, 'Easy question, normal pace')}${errRow('Concept gap', concept, 'Medium or Hard, normal pace')}</tbody></table></div></div>` : ''}
+  </section></div>`
+}
