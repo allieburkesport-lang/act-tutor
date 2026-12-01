@@ -172,6 +172,14 @@ const HC = {navy: '#4F46E5', navyL: '#A5B4FC', gold: '#0D9488', goldL: '#99F6E4'
   .bi table.pv2 th .so{color:#A1A1AA;margin-left:4px;font-size:11px}
   .bi table.pv2 td{padding:13px 10px;border-bottom:1px solid var(--bd);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--tx)}
   .bi table.pv2 tr:hover td{background:#FAFAFA;cursor:pointer}
+  /* Fit the skill tables on the page (Allie, Dec 1): headers wrap, tighter cells, slimmer bars; scrolls sideways inside its box only if still too wide */
+  .bi .pvbox{max-width:100%;overflow-x:auto}
+  .bi table.pv2{table-layout:auto}
+  .bi table.pv2 th{white-space:normal;vertical-align:bottom;line-height:1.25;padding:9px 6px}
+  .bi table.pv2 td{white-space:normal;padding:11px 6px}
+  .bi table.pv2 td:first-child{min-width:180px}
+  .bi table.pv2 td .ub,.bi table.pv2 td .st2{white-space:nowrap}
+  .bi table.pv2 .ub{gap:6px}.bi table.pv2 .ub .tr{width:44px}
   .bi .sk{display:flex;align-items:center;gap:12px}.bi .sk .lg{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:none}
   .bi .ub{display:flex;align-items:center;gap:10px}.bi .ub .tr{width:80px;height:8px;border-radius:999px;background:#EEF0F3;overflow:hidden}.bi .ub .tr i{display:block;height:100%;border-radius:999px}
   .bi .st2{display:inline-flex;align-items:center;gap:8px;font-weight:500}.bi .st2 i{width:9px;height:9px;border-radius:50%}
