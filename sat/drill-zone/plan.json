@@ -35,7 +35,8 @@
   "Transitions moved to 2026-12-04 (not practised on its day)",
   "18 unfinished questions from 2026-11-30 moved to 2026-12-01",
   "15 missed questions to redo today (133 missed in all)",
-  "Dec 1 (Allie): today's set tuned from Monday's results \u2014 21 targeted questions first (linear change \u00d7 slope, graph shifts, exponent units, square-root and length/width traps, ratios, inequalities, subtracting groups); Nonlinear functions and equations cut to 3\u20134 each (85% on Monday); Boundaries raised to 8"
+  "Dec 1 (Allie): today's set tuned from Monday's results \u2014 21 targeted questions first (linear change \u00d7 slope, graph shifts, exponent units, square-root and length/width traps, ratios, inequalities, subtracting groups); Nonlinear functions and equations cut to 3\u20134 each (85% on Monday); Boundaries raised to 8",
+  "Dec 1 (Allie): coverage rule \u2014 every category under 70% on all data (HELM + Blueprint) gets at least 2 questions a day; today adds Lines/angles/triangles, Two-variable data, Area and volume, Circles, Linear equations (1 and 2 variables), Central ideas, Cross-text (2 each)"
  ],
  "skills": [
   {
@@ -4978,7 +4979,7 @@
    "date": "2026-12-01",
    "kind": "weak",
    "learn": [],
-   "note": "Tuned Dec 1 from Monday's results (Allie): his leaks first (change = slope \u00d7 change in x, graph shifts f(x) \u00b1 k, units in exponents, square-root and length/width traps, ratios, inequality word problems, subtracting groups), then a short Math block and a Boundaries-heavy Reading & Writing block \u00b7 15 new look-alikes for questions he missed \u00b7 21 targeted questions first",
+   "note": "Tuned Dec 1 from Monday's results (Allie): his leaks first (change = slope \u00d7 change in x, graph shifts f(x) \u00b1 k, units in exponents, square-root and length/width traps, ratios, inequality word problems, subtracting groups), then a short Math block and a Boundaries-heavy Reading & Writing block; every category under 70% on all data gets at least 2 questions (Dec 1 rule) \u00b7 15 new look-alikes for questions he missed \u00b7 21 targeted questions first",
    "carried": [
     "trans",
     "nleq",
@@ -5282,6 +5283,144 @@
       }
      ],
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/inf"
+    },
+    {
+     "skill": "lin1",
+     "name": "Linear equations in one variable",
+     "sec": "Math",
+     "share": 6.1,
+     "acc": 61,
+     "tried": 96,
+     "lessons": [
+      {
+       "id": "m1",
+       "title": "Define FIND",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin1"
+      },
+      {
+       "id": "m4",
+       "title": "Verify",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin1"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin1"
+    },
+    {
+     "skill": "lin2",
+     "name": "Linear equations in two variables",
+     "sec": "Math",
+     "share": 7.0,
+     "acc": 69,
+     "tried": 54,
+     "lessons": [
+      {
+       "id": "t1",
+       "title": "Lines and slope",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin2"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin2"
+    },
+    {
+     "skill": "lat",
+     "name": "Lines, angles and triangles",
+     "sec": "Math",
+     "share": 5.0,
+     "acc": 59,
+     "tried": 22,
+     "lessons": [
+      {
+       "id": "e2",
+       "title": "Angles",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lat"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lat"
+    },
+    {
+     "skill": "data2",
+     "name": "Two-variable data: models and scatterplots",
+     "sec": "Math",
+     "share": 3.6,
+     "acc": 39,
+     "tried": 22,
+     "lessons": [
+      {
+       "id": "d3",
+       "title": "Scatterplots",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/data2"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/data2"
+    },
+    {
+     "skill": "area",
+     "name": "Area and volume",
+     "sec": "Math",
+     "share": 4.1,
+     "acc": 50,
+     "tried": 16,
+     "lessons": [
+      {
+       "id": "t3",
+       "title": "Circles, volume, trig",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/area"
+      },
+      {
+       "id": "e1",
+       "title": "Similar shapes",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/area"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/area"
+    },
+    {
+     "skill": "circ",
+     "name": "Circles",
+     "sec": "Math",
+     "share": 3.4,
+     "acc": 64,
+     "tried": 15,
+     "lessons": [
+      {
+       "id": "t3",
+       "title": "Circles, volume, trig",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/circ"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/circ"
+    },
+    {
+     "skill": "cid",
+     "name": "Central ideas and details",
+     "sec": "English",
+     "share": 4.3,
+     "acc": 64,
+     "tried": 25,
+     "lessons": [
+      {
+       "id": "r2",
+       "title": "Main idea",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/cid"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/cid"
+    },
+    {
+     "skill": "cross",
+     "name": "Cross-text connections",
+     "sec": "English",
+     "share": 2.0,
+     "acc": 43,
+     "tried": 7,
+     "lessons": [
+      {
+       "id": "r5",
+       "title": "Purpose + two texts",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/cross"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/cross"
     }
    ],
    "review_url": "",
@@ -5292,11 +5431,11 @@
     "Linear functions",
     "Boundaries (punctuation)"
    ],
-   "n_questions": 73,
+   "n_questions": 84,
    "mix": [
     [
      "linf",
-     4,
+     2,
      "core"
     ],
     [
@@ -5306,22 +5445,52 @@
     ],
     [
      "nleq",
-     4,
+     2,
      "core"
     ],
     [
      "sys",
-     1,
+     2,
+     "core"
+    ],
+    [
+     "lin1",
+     2,
+     "core"
+    ],
+    [
+     "lin2",
+     2,
+     "core"
+    ],
+    [
+     "lat",
+     2,
+     "core"
+    ],
+    [
+     "data2",
+     2,
+     "core"
+    ],
+    [
+     "area",
+     2,
+     "core"
+    ],
+    [
+     "circ",
+     2,
      "core"
     ],
     [
      "bound",
-     8,
+     6,
      "core"
     ],
     [
      "coe",
-     4,
+     3,
      "core"
     ],
     [
@@ -5351,7 +5520,17 @@
     ],
     [
      "inf",
-     1,
+     2,
+     "core"
+    ],
+    [
+     "cid",
+     2,
+     "core"
+    ],
+    [
+     "cross",
+     2,
      "core"
     ]
    ],
@@ -5367,7 +5546,7 @@
    "mix_names": [
     [
      "Linear functions",
-     4,
+     2,
      "Math",
      "core"
     ],
@@ -5379,25 +5558,61 @@
     ],
     [
      "Nonlinear equations and systems",
-     4,
+     2,
      "Math",
      "core"
     ],
     [
      "Systems of two linear equations",
-     1,
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear equations in one variable",
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear equations in two variables",
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Lines, angles and triangles",
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Two-variable data: models and scatterplots",
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Area and volume",
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Circles",
+     2,
      "Math",
      "core"
     ],
     [
      "Boundaries (punctuation)",
-     8,
+     6,
      "English",
      "core"
     ],
     [
      "Command of evidence (text and data)",
-     4,
+     3,
      "English",
      "core"
     ],
@@ -5433,7 +5648,19 @@
     ],
     [
      "Inferences",
-     1,
+     2,
+     "English",
+     "core"
+    ],
+    [
+     "Central ideas and details",
+     2,
+     "English",
+     "core"
+    ],
+    [
+     "Cross-text connections",
+     2,
      "English",
      "core"
     ]
@@ -5482,7 +5709,7 @@
    "mix_override": [
     [
      "linf",
-     4,
+     2,
      "core"
     ],
     [
@@ -5492,22 +5719,52 @@
     ],
     [
      "nleq",
-     4,
+     2,
      "core"
     ],
     [
      "sys",
-     1,
+     2,
+     "core"
+    ],
+    [
+     "lin1",
+     2,
+     "core"
+    ],
+    [
+     "lin2",
+     2,
+     "core"
+    ],
+    [
+     "lat",
+     2,
+     "core"
+    ],
+    [
+     "data2",
+     2,
+     "core"
+    ],
+    [
+     "area",
+     2,
+     "core"
+    ],
+    [
+     "circ",
+     2,
      "core"
     ],
     [
      "bound",
-     8,
+     6,
      "core"
     ],
     [
      "coe",
-     4,
+     3,
      "core"
     ],
     [
@@ -5537,11 +5794,21 @@
     ],
     [
      "inf",
-     1,
+     2,
+     "core"
+    ],
+    [
+     "cid",
+     2,
+     "core"
+    ],
+    [
+     "cross",
+     2,
      "core"
     ]
    ],
-   "override_note": "Tuned Dec 1 from Monday's results (Allie): his leaks first (change = slope \u00d7 change in x, graph shifts f(x) \u00b1 k, units in exponents, square-root and length/width traps, ratios, inequality word problems, subtracting groups), then a short Math block and a Boundaries-heavy Reading & Writing block"
+   "override_note": "Tuned Dec 1 from Monday's results (Allie): his leaks first (change = slope \u00d7 change in x, graph shifts f(x) \u00b1 k, units in exponents, square-root and length/width traps, ratios, inequality word problems, subtracting groups), then a short Math block and a Boundaries-heavy Reading & Writing block; every category under 70% on all data gets at least 2 questions (Dec 1 rule)"
   },
   {
    "date": "2026-12-02",

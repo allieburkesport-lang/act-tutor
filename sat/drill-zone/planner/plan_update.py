@@ -87,24 +87,32 @@ def gap_mix(accp, dd, light=False):
 # biggest other topic in the same section that is above its minimum.
 MIX_MIN = {'nlf': 6, 'linf': 5, 'nleq': 5, 'wic': 5, 'bound': 5, 'syn': 4, 'fss': 4, 'coe': 4, 'inf': 4, 'trans': 4}
 MIX_CAP = {'lin1': 2, 'sys': 2, 'lat': 1}
-def rebalance(mix):
+# Allie, Dec 1: every category that is not "Strong" on ALL data (HELM + Blueprint, under 70%) gets at least 2 questions a day,
+# so no weak category goes a day with nothing planned (e.g. Lines, angles and triangles at 67%).
+COVER_MIN, COVER_BELOW = 2, 0.70
+def rebalance(mix, accp=None):
     n = collections.OrderedDict((s, c) for s, c, _ in mix); typ = {s: t for s, _, t in mix}
-    need = [(s, MIX_MIN[s] - n.get(s, 0)) for s in MIX_MIN if n.get(s, 0) < MIX_MIN[s]]
+    mins = dict(MIX_MIN)
+    if accp:
+        for s in SHARE:
+            a = accp(s)
+            if a is not None and a < COVER_BELOW and SHARE[s] >= 2 and mins.get(s, 0) < COVER_MIN: mins[s] = COVER_MIN   # tiny categories (under 2% of the test) excluded
+    need = [(s, mins[s] - n.get(s, 0)) for s in mins if n.get(s, 0) < mins[s]]
     def take():
         for s in list(n):
-            if s in MIX_CAP and n[s] > MIX_CAP[s]: n[s] -= 1; return True
+            if s in MIX_CAP and n[s] > max(MIX_CAP[s], mins.get(s, 0)): n[s] -= 1; return True
         for s in list(n):
             if typ.get(s) == 'rotation' and n[s] > 0: n[s] -= 1; return True
-        cand = [s for s in n if n[s] > max(MIX_MIN.get(s, 0), 2)]
+        cand = [s for s in n if n[s] > max(mins.get(s, 0), 2)]
         if not cand: return False
-        n[max(cand, key=lambda s: n[s] - MIX_MIN.get(s, 0))] -= 1; return True
+        n[max(cand, key=lambda s: n[s] - mins.get(s, 0))] -= 1; return True
     for s, k in need:
         for _ in range(k):
             if not take(): break
             if s not in n: typ[s] = 'core'
             n[s] = n.get(s, 0) + 1
     for s, c in MIX_CAP.items():   # caps hold even when nothing needed the room: spare questions go to the weakest big topics
-        while n.get(s, 0) > c:
+        while n.get(s, 0) > max(c, mins.get(s, 0)):
             n[s] -= 1; tgt = min(MIX_MIN, key=lambda x: n.get(x, 0) - MIX_MIN[x])
             typ.setdefault(tgt, 'core'); n[tgt] = n.get(tgt, 0) + 1
     out = [[s, c, typ[s]] for s, c in n.items() if c > 0]
@@ -330,7 +338,7 @@ def main():
                     m_ = next((m for m in day['mix'] if m[0] == s2), None)
                     if m_: m_[1] += n2
                     else: day['mix'].append([s2, n2, 'core'])
-            if dd >= today: day['mix'] = rebalance(day['mix'])
+            if dd >= today: day['mix'] = rebalance(day['mix'], acc_frac)
             day['learn'], day['review'] = [], []
             day['concepts'] = [dict(skill=s2, name=names[s2], sec='Math' if s2 in MATH else 'English', share=SHARE[s2], acc=acc(s2)[0], tried=acc(s2)[1],
                                     lessons=[dict(id=l, title=LTITLE[l], url=NEW + '#/learn/' + s2) for l in LESSONS[s2]], drill=NEW + '#/drill/' + s2)
