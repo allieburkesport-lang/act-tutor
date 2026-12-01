@@ -791,13 +791,20 @@ const SAT_LAST=()=>SAT_OFFICIAL[SAT_OFFICIAL.length-1];
 function skAcc(sk,upto){const b=BPS[sk]||{n:0,ok:0};const f=LOG.filter(x=>isScored(x)&&x.day<=upto&&QBY[x.id]&&QBY[x.id].skill===sk);const n=b.n+2*f.length,ok=b.ok+2*f.filter(x=>x.ok).length;return n>=3?ok/n:null}
 function projRaw(upto){const out={};[['Math','Math'],['English','R&W']].forEach(([sec,lab])=>{const sks=Object.values(SK2).filter(s=>s.sec===sec);const kn=sks.map(s=>skAcc(s.id,upto)).filter(v=>v!=null);const avg=kn.length?kn.reduce((a,b)=>a+b,0)/kn.length:.5;
   let w=0,t=0;sks.forEach(s=>{const a=skAcc(s.id,upto),sh=s.share||1;w+=sh;t+=sh*(a==null?avg:a)});out[lab]=Math.round((200+600*t/w)/10)*10});out.total=out.Math+out['R&W'];return out}
-// Score predictor (rebuilt Dec 1, Allie): starts from his TIMED tests, newest counting most
-// (Blueprint Practice Test 3 Nov 29 45%, official Nov 7 30%, Oct 3 15%, Sep 12 10%), then adds, in full, what his
+// Score predictor (rebuilt Dec 1, Allie): starts from his TIMED tests: the newest Blueprint practice test, converted to
+// real-SAT terms with his own PT 1 vs Nov 7 offset (60%), and his official SATs (Nov 7 30%, Oct 3 15%, Sep 12 10% of the other 40%), then adds, in full, what his
 // practice says he has gained since that test (fix Dec 1, Allie): first-try accuracy (HELM no-help first tries +
 // Blueprint) on the days AFTER the test vs. the 3 days up to and including the test day, SAME SKILLS ONLY (so a day of
 // easy topics can't look like a gain), weighted by test share; shrunk while there are few questions after the test
 // (n/(n+30)) and capped at ±40 points per section.
-const SAT_PRACTICE=[{date:'2026-11-29',label:'Blueprint PT 3',Math:530,'R&W':500,total:1030,bpForecast:'1190–1230'}];
+// Blueprint practice tests (Allie, Dec 1). PT 1 (Oct 31, 890) came 7 days before the official Nov 7 SAT (1010):
+// Blueprint's tests ran Math 70 / R&W 50 points LOW for him (and Blueprint's own forecast, 1140-1180, ran ~150 HIGH).
+// So a practice-test score is converted with that same-student offset (3/4 of it, since it is one pair) before use.
+const SAT_PRACTICE=[{date:'2026-10-31',label:'Blueprint PT 1',Math:450,'R&W':440,total:890,bpForecast:'1140–1180'},
+ {date:'2026-11-14',label:'Blueprint PT 2',Math:470,'R&W':440,total:910},
+ {date:'2026-11-29',label:'Blueprint PT 3',Math:530,'R&W':500,total:1030,bpForecast:'1190–1230'}];
+function ptOffset(k){const pairs=[];SAT_PRACTICE.forEach(p=>{const o=SAT_OFFICIAL.find(t=>t.date>p.date&&(new Date(t.date)-new Date(p.date))/864e5<=10);if(o)pairs.push(o[k]-p[k])});
+  return pairs.length?.75*pairs.reduce((a,b)=>a+b,0)/pairs.length:0}
 function skCounts(sec,from,to){const by={};Object.values(SK2).filter(s=>s.sec===sec).forEach(s=>by[s.id]=[0,0]);
   LOG.forEach(x=>{if(!isScored(x)||x.day<from||x.day>to||!QBY[x.id])return;const k=QBY[x.id].skill;if(by[k]){by[k][0]++;if(x.ok)by[k][1]++}});
   BPI.forEach(i=>{if(i.day>=from&&i.day<=to&&by[i.skill]){by[i.skill][0]++;by[i.skill][1]+=i.ok?1:0}});return by}
@@ -809,7 +816,7 @@ function recentAcc(sec,upto,days,fromDay){const t0=new Date(upto+'T12:00');t0.se
   let w=0,t=0,n=0;sks.forEach(s=>{const [m,k]=by[s.id],sh=s.share||1;n+=m;w+=sh;t+=sh*(k+6*prior)/(m+6)});return {acc:t/w,n}}
 function projParts(upto){const TW=[.1,.15,.3],ws0=TW.reduce((a,b)=>a+b,0),pt=SAT_PRACTICE.filter(x=>x.date<=upto).pop(),raw=projRaw(upto),o={};
   [['Math','Math'],['English','R&W']].forEach(([sec,k])=>{const off0=SAT_OFFICIAL.reduce((a,t,i)=>a+t[k]*TW[i],0)/ws0;
-    const off=pt?off0*.55+pt[k]*.45:off0;
+    const off=pt?off0*.4+(pt[k]+ptOffset(k))*.6:off0;
     const ids=Object.values(SK2).filter(x=>x.sec===sec).map(x=>x.id),bp=ids.reduce((a,id)=>a+((BPS[id]||{}).n||0),0),now=recentAcc(sec,upto,7);
     let gain=0;if(pt&&upto>pt.date){const t0=new Date(pt.date+'T12:00');t0.setDate(t0.getDate()-2);const nx=new Date(pt.date+'T12:00');nx.setDate(nx.getDate()+1);
       const A=skCounts(sec,t0.toLocaleDateString('en-CA'),pt.date),Z=skCounts(sec,nx.toLocaleDateString('en-CA'),upto);let num=0,den=0,na=0;
@@ -1717,6 +1724,6 @@ let _pubTry=0;function publishSat(){try{if(!PLAN||!window.HELM_PROGRESS)return;
   HELM_PROGRESS.put('sat_summary',{updated:Date.now(),days,daysDone:days.filter(d=>d.done).length,daysTotal:days.length,dueDone:fin,dueTotal:due.length})}catch(e){}}
 setInterval(()=>{if(window.HELM_TOKEN)H.Authorization='Bearer '+window.HELM_TOKEN},60000);
 </script>
-<script src="stats.js?v=62"></script><script src="bi.js?v=41"></script><script src="tutor-config.js?v=2"></script><script src="tutor.js?v=8"></script><script src="figs.js?v=2"></script><script src="frac.js?v=2"></script>
+<script src="stats.js?v=63"></script><script src="bi.js?v=41"></script><script src="tutor-config.js?v=2"></script><script src="tutor.js?v=8"></script><script src="figs.js?v=2"></script><script src="frac.js?v=2"></script>
 </body>
 </html>
