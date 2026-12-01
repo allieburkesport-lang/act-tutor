@@ -554,7 +554,13 @@ function pathBlock(withDetails) {
 function mixGoal(id) { const {rows} = winsData(), r = rows.find(x => x.s.id === id); if (!r) return null;
   const B = satCatEst(r, 'best'), base = B ? B.n : (r.right || 0), goal = Math.min(r.nq, Math.max(base + 1, r.nq <= 3 ? r.nq : Math.round(.8 * r.nq)));
   return {nq: r.nq, base, goal, pts: Math.max(10, Math.round((goal - base) * r.ppq / 10) * 10), share: Math.round(r.s.share || 0)} }
-function mixHTML(d) { const box = sec => { const L = d.mix.filter(m => SK2[m[0]] && SK2[m[0]].sec === sec); if (!L.length) return '';
+// Data rule (Allie, Dec 1): a plan day's breakdown counts the ACTUAL planned questions by category (Module 1 runs, targeted
+// look-alikes, redo, marked-for-review and the blocks), not only the block sizes.
+function planCounts(d) { const M = {}; try { if (typeof buildDay === 'function') buildDay(d, true).qs.forEach(q => { if (q && q.skill) M[q.skill] = (M[q.skill] || 0) + 1 }) } catch (e) {}
+  if (!Object.keys(M).length) (d.mix || []).forEach(([s, n]) => M[s] = (M[s] || 0) + n); return M }
+function mixHTML(d) { const PC = planCounts(d), typ = {}; (d.mix || []).forEach(([s, , t]) => typ[s] = t);
+  const rows = Object.keys(PC).map(id => [id, PC[id], typ[id] || 'core']).sort((a, b) => b[1] - a[1]);
+  const box = sec => { const L = rows.filter(m => SK2[m[0]] && SK2[m[0]].sec === sec); if (!L.length) return '';
     const n = L.reduce((a, m) => a + m[1], 0);
     return `<div class="mxb"><div class="mxh">${sec === 'Math' ? 'MATH' : 'READING &amp; WRITING'} <span>${n} questions</span></div><table class="mxt"><thead><tr><th>Category</th><th>Qs</th><th>Goal on the test</th><th>Why? Points increase</th></tr></thead><tbody>${L.map(([id, k, t]) => { const g = mixGoal(id), nm = esc(SK2[id].name);
       if (!g) return `<tr><td>${nm}</td><td><b>${k}</b></td><td>—</td><td>—</td></tr>`;
