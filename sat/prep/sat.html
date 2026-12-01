@@ -543,6 +543,7 @@ async function dayCheckCompute(date,box,pool){let qs,allq;
   const math=allq.filter(q=>SK2[q.skill]&&SK2[q.skill].sec==='Math');
   await dsLoad();const c=Desmos.GraphingCalculator(box,{keypad:false});const res={};
   for(const q of math){let h='';try{h=desmosSol(q,QH[q.id]||{d:[],c:[]})}catch(e){res[q.id]={bad:['render: '+e.message]};continue}
+    if(DSET[q.id]&&DSET[q.id].byhand&&!(DSET[q.id].ex||[]).length){res[q.id]={bad:[],byhand:true};continue}   // audited "faster by hand" rule: done
     const m=h.match(/data-spec='([^']*)'/);if(!m){res[q.id]={bad:[],none:true};continue}
     const tx=document.createElement('textarea');tx.innerHTML=m[1];const sp=JSON.parse(tx.value);c.setBlank();
     sp.ex.forEach((e,k)=>{const {note,solve,...x}=e;c.setExpression(Object.assign({id:'e'+k},x))});await new Promise(r=>setTimeout(r,90));
@@ -1472,6 +1473,8 @@ function desmosWay(q0,h){
     cm.rhs.forEach((r,j)=>{ex.push({type:'text',text:'Choice '+L[j]});r.split(' ; ').forEach(z=>ex.push({latex:dwLatex(z),color:C[j%4],note:z}))});
     if(cm.pts.length)ex.push({type:'text',text:'Points from the graph'});cm.pts.forEach(p=>ex.push({latex:dwLatex('('+dwNumS(p[0])+', '+dwNumS(p[1])+')'),color:'#000000'}));
     if(cm.orig){const n=cm.rhs.length;DW_HOW=`First type the expression from the question exactly as written: <b>${esc(cm.orig)}</b>. It is the thick gray curve. Then type each choice on its own line (A to ${L[n-1]}, each in its own color). The right choice lands exactly on top of the gray curve, so it sits inside it the whole way. Here that is choice <b>${L[q.ans]}</b>, ${esc(cm.rhs[q.ans])}. Every other choice splits away from the gray curve.`}
+    if(!cm.orig){const P=cm.pts.map(p=>'('+dwNumS(p[0])+', '+dwNumS(p[1])+')');
+      DW_HOW=`Type each answer choice as its own line${cm.shift?`, with the <b>${esc(cm.shift.trim())}</b> from the question added on, because the graph shows y = f(x)${esc(cm.shift)}`:''} (A to ${L[cm.rhs.length-1]}, each in its own color).${P.length?` Then type the point${P.length>1?'s':''} from the question: <b>${esc(P.join(', '))}</b> (black).`:''} The right choice is the only one that goes through ${P.length>1?'every black point':P.length?'the black point':'the graph in the question'}. Here that is choice <b>${L[q.ans]}</b>, ${esc(cm.rhs[q.ans])}.`}
     o=dwLive({ex,b:dsBounds(cm.pts),fit:cm.orig?dwLatex(cm.orig.replace(/^y = /,'')):undefined})+`<div class="dw-h">Method 1: Desmos — check the choices</div><div class="dw-p">Type each answer choice${cm.shift?` with the <b>${esc(cm.shift.trim())}</b> from the question added on (the graph shows y = f(x)${esc(cm.shift)})`:''} as its own line${cm.pts.length?', then type the points you read off the graph':''}. The right choice is the only curve that goes through ${cm.pts.length>1?'every black point':'the graph'}.</div>`+
       `<div class="dw-p">In this one: ${cm.rhs.map((r,j)=>`<b>${L[j]}</b> ${esc(r)}`).join(' · ')}</div><div class="dw-ans">Answer: ${esc(ans)}</div>`;}
   if(tb&&tb.tr){const r=tb.tr,v=Object.fromEntries(tb.fit.vals),N=dwNumS;
@@ -1488,7 +1491,7 @@ function desmosWay(q0,h){
       `Line 3 plots the ${r.f} points: ${r.fp.map(p=>'('+N(p[0])+', '+N(p[1])+')').join(', ')}. `+
       `Line 4 draws ${r.f}: y = ${esc(dwFormula(tb).replace(/^f\(x\) = /,''))}. `+
       `Line 5 marks where it crosses the y-axis: x = 0, so y = b = <b>${N(v.b)}</b>, the point <b>(0, ${N(v.b)})</b>.`}
-  else if(tb){const regL={lin:'y_{1}\\sim mx_{1}+b',quad:'y_{1}\\sim ax_{1}^{2}+bx_{1}+c',exp:'y_{1}\\sim a\\cdot b^{x_{1}}'}[tb.model];
+  else if(tb){DW_HOW=`Line 1 is a Desmos table: the x-values go in x₁ and the f(x) values go in y₁ (the red dots). Line 2, <b>${esc(DW_REG[tb.model])}</b>, finds the equation that goes through the dots: Desmos shows ${tb.fit.vals.map(([k,v])=>`<b>${k} = ${dwNumS(v)}</b>`).join(' and ')}, so <b>${esc(dwFormula(tb))}</b>.`;const regL={lin:'y_{1}\\sim mx_{1}+b',quad:'y_{1}\\sim ax_{1}^{2}+bx_{1}+c',exp:'y_{1}\\sim a\\cdot b^{x_{1}}'}[tb.model];
     o=dwLive({ex:[{type:'table',columns:[{latex:'x_{1}',values:tb.pts.map(p=>String(p[0]))},{latex:'y_{1}',values:tb.pts.map(p=>String(p[1])),color:'#c74440',pointStyle:'POINT'}]},{latex:regL,color:'#2d70b3'}],b:dsBounds(tb.pts)})+`<div class="dsx-fallback" style="display:none">${dwTableScreen(tb)}</div>`+`<div class="dw-p">For this one, put the points in a <b>Desmos table</b> and let Desmos find the equation with the <b>tilde (~)</b>. No algebra.</div>`+
     `<div class="dw-h">Method 1: Desmos table + tilde</div><div class="dw-p">Line 1: a table with the x-values in x₁ and the f(x) values in y₁. Line 2: <b>${esc(DW_REG[tb.model])}</b>. Desmos shows ${tb.fit.vals.map(([k,v])=>`<b>${k} = ${dwNumS(v)}</b>`).join(', ')}, so <b>${esc(dwFormula(tb))}</b>.</div>`+`<div class="dw-ans">Answer: ${esc(ans)}</div>`+
     `<div class="dw-p" style="font-size:15px;color:var(--mute)">Other way to check: type each answer choice into Desmos. The right one goes through every red dot.</div>`;}
@@ -1506,6 +1509,8 @@ function desmosWay(q0,h){
     {let ex=[],pts=[];if(t){ex.push({latex:dwLatex(t.line)});const gl=dwGraphLines(q,t,given);gl.forEach((x,j)=>ex.push({latex:dwLatex(x),color:j===0?'#c74440':(j===1?'#388c46':'#2d70b3')}));
         pts=dwPts(given).map(p=>[p.x,p.y]);}
       else{ex=DW_TBL?[DW_TBL]:[];notes.forEach(n=>{const m=n.match(/Click "([a-z])" to add a slider/);if(m)ex.push({latex:m[1]+'=1',sliderBounds:{min:'-30',max:'30',step:'1'}})});lines.forEach((l,j)=>{if(dlab[j])ex.push({type:'text',text:dlab[j]});ex.push({latex:dwLatex(l.m),color:['#c74440','#2d70b3','#388c46','#6042a6'][j%4],note:l.m})});notes.forEach(n=>ex.push({type:'text',text:n}))}
+      if(t){ex=ex.slice(0,1);DW_HOW=`Type the equation from the question with the numbers filled in, using <b>~</b> instead of <b>=</b>: <b>${esc(t.line)}</b>. Leave <i>${esc(t.V)}</i> as the letter. Desmos solves it and shows <b>${esc(t.V)} = ${esc(t.val)}</b> right under the line.`}
+      else{const say=lines.map(l=>'<b>'+esc(l.m)+'</b>');DW_HOW=[DW_TBL?'Put the numbers in a Desmos table: x-values in x₁, y-values in y₁ (the red dots).':'',(DW_TBL?'Then type ':'Type ')+(say.length>1?say.slice(0,-1).join(', ')+' and '+say[say.length-1]:say[0])+(say.length>1?', each on its own line.':'.'),...notes.filter(n=>!/^Click \+ › table/.test(n)),h.n||''].filter(Boolean).map(x=>/[.!?]$/.test(x)?x:x+'.').join(' ')}
       const pic=t?dwScreen(q,t,given):(typeof desmosPic==='function'?desmosPic(h.d):'');
       o=dwLive({ex,b:dsBounds(pts)})+`<div class="dsx-fallback" style="display:none">${pic}</div>`+o;}
     o+=`<div class="dw-ans" data-frac>Answer: ${esc(ans)}</div>`;}
@@ -1558,6 +1563,7 @@ function desmosWay(q0,h){
   else how=esc(two(q.tool)||two(q.steps[0]))||'Use Desmos to check each step.';
   // no real Desmos method for this one yet (only the question's numbers are filled in): show the steps right away, open
   const weak=!t&&!tb&&!cm&&!lines.length&&!fbGood;
+  if(DW_HOW&&!weak)how=DW_HOW;
   if(weak)how=`Here is how to get the answer. Follow the steps below, and use Desmos to check each one.`;
   const rest=o;
   return `<div class="dw${weak?' dw-weak':''}"><div class="dw-how"><div class="dw-how-h">✓ How to do it</div>${how}</div>${weak?`<div class="dw">${(q.steps||[]).map((s,i)=>{const [hd,b]=dwSplit(s),last=i===q.steps.length-1;const words=/[A-Za-z]{4,}/.test(b);return `<div class="dw-p"><b>Step ${i+1}${hd?' — '+esc(hd):''}</b></div><div class="${words?'dw-p':'dw-m'}" data-frac>${last&&!words?`<span class="dw-box">${esc(dwClean(b))}</span>`:esc(words?b:dwClean(b))}</div>`}).join('')}</div>`:''}${DW_LIVE}<div class="dw-ans" data-frac>Answer: ${esc(ans)}</div>`+
@@ -1574,19 +1580,27 @@ function dsCard(spec){const ex=(spec.ex||[]).map(e=>Object.assign({},e));const L
     return /(^|[^a-zA-Z])[xy]([^a-zA-Z]|$)/.test(t)&&!/\\sim/.test(e.latex)||/^\s*\(.*,.*\)\s*$/.test(t)||/[<>≤≥]|\\le(?![a-z])|\\ge(?![a-z])|\\leq|\\geq/.test(e.latex)};
   // Allie, Nov 26: always list + graph, and the answer is marked on the graph (see dsMark)
   return {ex:out,b:spec.b||null,list:false,mark:true,nm:spec.nm,fit:spec.fit}}
-function desmosSol(q,h){let html='';try{html=desmosWay(q,h)}catch(e){return ''}
+function desmosSol(q,h){
+  // a hand setup can be a by-hand rule (nightly audit: "N/A - faster by hand"): {byhand: "one or two plain sentences"}
+  {const S=DSET[q.id];if(S&&S.byhand&&!(S.ex||[]).length){const fin=q.ch&&q.ch.length?`Therefore the final answer is option ${'ABCD'[q.ans]}, ${q.ch[q.ans]}.`:`Therefore the final answer is ${q.show||(q.grid||[''])[0]}.`;
+    return `<div class="dw-bp"><div class="dw-bp-h">✓ The fastest way · by hand</div><p data-frac>${esc(S.byhand)}</p><p class="dw-bp-fin" data-frac>${esc(fin)}</p></div>`}}
+  let html='';try{html=desmosWay(q,h)}catch(e){return ''}
   const m=html.match(/data-spec='([^']*)'/);let spec={ex:[]};if(m){const tx=document.createElement('textarea');tx.innerHTML=m[1];try{spec=JSON.parse(tx.value)}catch(e){}}
   let how=(html.match(/<div class="dw-how-h">✓ How to do it<\/div>([\s\S]*?)<\/div>/)||[])[1]||'';const ans=(html.match(/<div class="dw-ans" data-frac>([\s\S]*?)<\/div>/)||[])[1]||'';
-  if((/dw-weak/.test(html)||!(spec.ex||[]).some(e=>e.latex))&&h&&h.n&&!(h.d||[]).length)return `<div class="box b-green"><div class="lab">Fastest way · by hand (no Desmos needed)</div><div class="c" data-frac>${esc(supTxt(h.n))}</div></div>`;
-  if(/dw-weak/.test(html)||!(spec.ex||[]).some(e=>e.latex))return `<div class="box b-blue"><div class="lab">The Desmos way</div><div class="c">Type the equation from the question into your Desmos on the left. Then click the point the question asks about: where the graph crosses the x-axis, the top or bottom of the curve, or where two lines meet. That point gives the answer. The steps above show the same thing by hand.</div></div>`;
+  const fin=q.ch&&q.ch.length?`Therefore the final answer is option ${'ABCD'[q.ans]}, ${q.ch[q.ans]}.`:`Therefore the final answer is ${q.show||(q.grid||[''])[0]}.`;
+  /* Dec 1 (Allie: "why do you keep doing this"): a Desmos screen is shown ONLY when the paragraph explains every line on it.
+     No real Desmos method for this question yet (no hand setup, nothing the code could read): show the short by-hand way,
+     never a generic "type the equation and click the point" box or lines guessed out of the sentence. */
+  if(!DSET[q.id]&&(!DW_HOW||/dw-weak/.test(html)||!(spec.ex||[]).some(e=>e.latex))){
+    const ansT=plain(String(q.ch&&q.ch.length?q.ch[q.ans]:(q.show||(q.grid||[''])[0])));
+    let st=(h&&h.n&&!(h.d||[]).length?[h.n]:QH[q.id]&&QH[q.id].n&&!(QH[q.id].d||[]).length?[QH[q.id].n]:fewSteps(q.steps||[])).map(x=>dwTxt(x)).filter(Boolean);
+    // drop a last step that only repeats the answer ("C) 1.36", "Answer: 410"): the Therefore line says it
+    if(st.length>1){const z=plain(st[st.length-1]);if(z.length<45&&(z.includes(ansT)||/^(answer|so the answer)/i.test(z)))st.pop()}
+    st=st.map(x=>x.replace(/\s*(?:So the answer is|Answer:)\s*[^.]*\.?\s*$/i,'').replace(/\s*\(?[A-D]\)\s*[^.]{0,40}\.?\s*$/,'').replace(/(\S+?)\.?\s+\1\.?\s*$/,'$1').trim()).filter(Boolean);
+    return `<div class="dw-bp"><div class="dw-bp-h">✓ The fastest way · by hand</div><p data-frac>${st.map(x=>esc(/[.!?]$/.test(x)?x:x+'.')).join(' ')}</p><p class="dw-bp-fin" data-frac>${esc(fin)}</p></div>`}
   const card=dsCard(spec);card.how=how.replace(/<[^>]+>/g,'');const sv=card.ex.find(e=>e.solve);
   // Blueprint format (Allie approved, Nov 26): one short paragraph, the Desmos screen, then "Therefore the final answer is option D, 3."
   how=(/^\s*1\.\s/.test(how)?how.replace(/(?:^|(?<=[.!?])\s)\d\.\s/g,' '):how).replace(/\s*Answer:\s*[^.]*\.?\s*$/,'').replace(/\s*(?:So the answer is\s*)?[A-D]\.\s*$/,'').trim();if(how&&!/[.!?]$/.test(how))how+='.';
-  const fin=q.ch&&q.ch.length?`Therefore the final answer is option ${'ABCD'[q.ans]}, ${q.ch[q.ans]}.`:`Therefore the final answer is ${q.show||(q.grid||[''])[0]}.`;
-  // No hand-made setup yet (Allie, Nov 26): the auto "how" can be generic, so show the real solution steps that get to the answer
-  if(!DSET[q.id]&&!DW_HOW&&(q.steps||[]).length){const st=(QH[q.id]&&QH[q.id].n?[QH[q.id].n]:fewSteps(q.steps)).map(x=>dwTxt(x)).filter(Boolean); // short: the audited note, else at most 4 steps (Allie, Nov 27)
-    const fin0=q.ch&&q.ch.length?`Therefore the final answer is option ${'ABCD'[q.ans]}, ${q.ch[q.ans]}.`:`Therefore the final answer is ${q.show||(q.grid||[''])[0]}.`;
-    return `<div class="dw-bp"><div class="dw-bp-h">✓ The fastest way</div><p data-frac>${st.map(x=>esc(/[.!?]$/.test(x)?x:x+'.')).join(' ')}</p>${dwLive0(card,' ')}<p class="dw-bp-fin" data-frac>${fin0}</p></div>`}
   return `<div class="dw-bp"><div class="dw-bp-h">✓ The Desmos way</div><p data-frac>${how}</p>${dwLive0(card,' ')}<p class="dw-bp-fin" data-frac>${fin}</p></div>`}
 function panelHTML(){const q=cur(),st=D.st[D.i],s=SK2[q.skill],k=UI.panel;
   const head=(t,sub)=>`<div class="ph"><div><div class="t hd">${t}</div><div class="s">${sub}</div></div><button class="x" aria-label="Close panel" data-pan="${k}">✕</button></div>`;
