@@ -1416,12 +1416,17 @@ function dsMount(){document.querySelectorAll('.dsx-live:not([data-on])').forEach
   if(spec.list){const n=(spec.ex||[]).reduce((t,e)=>t+(e.type==='text'?52:(/\\sim/.test(e.latex||'')?158:82)),12);el.style.height=Math.min(n,760)+'px'}
   dsLoad().then(()=>{const c=Desmos.GraphingCalculator(el,spec.list?{graphpaper:false,keypad:false,settingsMenu:false,zoomButtons:false,expressionsTopbar:false,expressionsCollapsed:false,border:false,readonly:true}:{keypad:false,settingsMenu:false,zoomButtons:true,expressionsCollapsed:false,border:false,lockViewport:false});
     (spec.ex||[]).forEach((e,i)=>{const {note,solve,...x}=e;c.setExpression(Object.assign({id:'e'+i},x))});if(spec.b)c.setMathBounds(spec.b);
+    if(spec.fit&&!spec.b)dsFit(c,spec.fit);
     const fix=()=>{const an=c.expressionAnalysis||{};(spec.ex||[]).forEach((e,i)=>{const r=an['e'+i];if(r&&(r.isError||/slider|variable/i.test(r.errorMessage||''))){c.removeExpression({id:'e'+i});if(e.note)c.setExpression({id:'n'+i,type:'text',text:e.note})}})};
     [400,1000,2500].forEach(ms=>setTimeout(fix,ms));
     if(spec.mark)setTimeout(()=>dsMark(c,spec),1100);
     const fb=el.parentElement&&el.parentElement.querySelector('.dsx-fallback');if(fb)fb.style.display='none'})
   .catch(()=>{el.style.display='none';const fb=el.parentElement&&el.parentElement.querySelector('.dsx-fallback');if(fb)fb.style.display=''})})}
 new MutationObserver(()=>{if(document.querySelector('.dsx-live:not([data-on])'))dsMount()}).observe(document.documentElement,{childList:true,subtree:true});
+/* zoom so the question's curve fills the screen (steep curves like 7x³ + 10 otherwise look like one straight line) */
+function dsFit(c,lx){try{const xs=[-1.5,-0.75,0,0.75,1.5],hs=xs.map(x=>c.HelperExpression({latex:lx.replace(/(?<![a-zA-Z\\])x(?![a-zA-Z])/g,'\\left('+x+'\\right)')}));
+  setTimeout(()=>{const ys=hs.map(h=>h.numericValue).filter(isFinite);if(ys.length<3)return;let y0=Math.min(...ys,0),y1=Math.max(...ys,0);const d=(y1-y0)||10;
+    c.setMathBounds({left:-2,right:2,bottom:y0-d*0.15,top:y1+d*0.15})},300)}catch(e){}}
 function dsBounds(pts){if(!pts.length)return null;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return {left:Math.min(...xs,0)-3,right:Math.max(...xs,0)+3,bottom:Math.min(...ys,0)-3,top:Math.max(...ys,0)+3}}
 /* ---------- Check-the-choices in Desmos (Allie, Nov 25): graph every answer choice + the points from the question ---------- */
 function dwChoices(q){if(!q.ch||q.ch.length<2)return null;
@@ -1437,7 +1442,9 @@ function dwChoices(q){if(!q.ch||q.ch.length<2)return null;
   const rhs=q.ch.map(c=>{const parts=dwTxt(c).split(/\s\.\s/).map(x=>x.trim()).filter(Boolean);const r=parts.map(one);return r.some(x=>!x)?null:r.join(' ; ')});
   if(rhs.some(r=>!r))return null;
   const pts=[];(q.steps||[]).concat([T]).forEach(st=>{for(const m of dwTxt(st).matchAll(/\(\s*(−?-?\d+(?:\.\d+)?)\s*,\s*(−?-?\d+(?:\.\d+)?)\s*\)/g)){const x=dwNum(m[1]),y=dwNum(m[2]);if(isFinite(x)&&isFinite(y)&&!pts.some(p=>p[0]===x&&p[1]===y))pts.push([x,y])}});
-  return {rhs,shift,pts:pts.slice(0,6)}}
+  // "Which expression is equivalent to (8x³ + 8) − (x³ − 2)?" → graph the question's expression too, or the choices mean nothing (Patrick, Dec 1)
+  let orig=null;{const om=T.match(/equivalent to\s+(.+?)\s*(?:,\s*where\b[^?]*)?\?\s*$/i);if(om&&!pts.length&&!shift){const o=one(om[1]);if(o&&/^y = /.test(o))orig=o}}
+  return {rhs,shift,orig,pts:pts.slice(0,6)}}
 let DSET={};(window.HELM_AUTH||Promise.reject()).then(()=>window.HELM_PROGRESS&&HELM_PROGRESS.pull('desmos_setups')).then(v=>{if(v&&typeof v==='object')DSET=v}).catch(()=>{});
 let DW_HOW='';
 function desmosWay(q0,h){
@@ -1461,9 +1468,11 @@ function desmosWay(q0,h){
   const tb=!t?dwTable(q0):null;
   const cm=!t&&!tb&&!(h.d||[]).length?dwChoices(q):null;
   if(cm){const C=['#c74440','#2d70b3','#388c46','#6042a6'];const ex=[];
+    if(cm.orig){ex.push({type:'text',text:'The expression from the question'});ex.push({latex:dwLatex(cm.orig),color:'#000000',lineWidth:9,lineOpacity:0.3,note:cm.orig})}
     cm.rhs.forEach((r,j)=>{ex.push({type:'text',text:'Choice '+L[j]});r.split(' ; ').forEach(z=>ex.push({latex:dwLatex(z),color:C[j%4],note:z}))});
     if(cm.pts.length)ex.push({type:'text',text:'Points from the graph'});cm.pts.forEach(p=>ex.push({latex:dwLatex('('+dwNumS(p[0])+', '+dwNumS(p[1])+')'),color:'#000000'}));
-    o=dwLive({ex,b:dsBounds(cm.pts)})+`<div class="dw-h">Method 1: Desmos — check the choices</div><div class="dw-p">Type each answer choice${cm.shift?` with the <b>${esc(cm.shift.trim())}</b> from the question added on (the graph shows y = f(x)${esc(cm.shift)})`:''} as its own line${cm.pts.length?', then type the points you read off the graph':''}. The right choice is the only curve that goes through ${cm.pts.length>1?'every black point':'the graph'}.</div>`+
+    if(cm.orig){const n=cm.rhs.length;DW_HOW=`First type the expression from the question exactly as written: <b>${esc(cm.orig)}</b>. It is the thick gray curve. Then type each choice on its own line (A to ${L[n-1]}, each in its own color). The right choice lands exactly on top of the gray curve, so it sits inside it the whole way. Here that is choice <b>${L[q.ans]}</b>, ${esc(cm.rhs[q.ans])}. Every other choice splits away from the gray curve.`}
+    o=dwLive({ex,b:dsBounds(cm.pts),fit:cm.orig?dwLatex(cm.orig.replace(/^y = /,'')):undefined})+`<div class="dw-h">Method 1: Desmos — check the choices</div><div class="dw-p">Type each answer choice${cm.shift?` with the <b>${esc(cm.shift.trim())}</b> from the question added on (the graph shows y = f(x)${esc(cm.shift)})`:''} as its own line${cm.pts.length?', then type the points you read off the graph':''}. The right choice is the only curve that goes through ${cm.pts.length>1?'every black point':'the graph'}.</div>`+
       `<div class="dw-p">In this one: ${cm.rhs.map((r,j)=>`<b>${L[j]}</b> ${esc(r)}`).join(' · ')}</div><div class="dw-ans">Answer: ${esc(ans)}</div>`;}
   if(tb&&tb.tr){const r=tb.tr,v=Object.fromEntries(tb.fit.vals),N=dwNumS;
     const lhs='y_{1}\\left('+r.exL+'\\right)';
@@ -1544,6 +1553,7 @@ function desmosWay(q0,h){
   if(t)how=`Plug in the numbers you're given and leave <i>${esc(t.V)}</i> as the letter. Type it into Desmos with <b>~</b> instead of <b>=</b>, and Desmos shows <b>${esc(t.V)} = ${esc(t.val)}</b>.`;
   else if(tb&&tb.tr)how=DW_HOW;
   else if(tb)how=`Put the table into Desmos, then type <b>${esc(DW_REG[tb.model])}</b>. Desmos shows ${tb.fit.vals.map(([k,v])=>`<b>${k} = ${dwNumS(v)}</b>`).join(', ')}, so <b>${esc(dwFormula(tb))}</b>.`;
+  else if(cm&&cm.orig)how=DW_HOW;
   else if(cm)how=`Graph each answer choice${cm.shift?` with the <b>${esc(cm.shift.trim())}</b> added (the graph shows y = f(x)${esc(cm.shift)})`:''}. The answer is the only one that goes through ${cm.pts.length>1?'all the points':'the point'}.`;
   else how=esc(two(q.tool)||two(q.steps[0]))||'Use Desmos to check each step.';
   // no real Desmos method for this one yet (only the question's numbers are filled in): show the steps right away, open
@@ -1563,7 +1573,7 @@ function dsCard(spec){const ex=(spec.ex||[]).map(e=>Object.assign({},e));const L
   const graphy=e=>{if(!e.latex)return false;const t=e.latex.replace(/\\[a-zA-Z]+/g,' ');if(/^[a-zA-Z]\([a-z]\)=/.test(t.replace(/\s/g,'')))return false;
     return /(^|[^a-zA-Z])[xy]([^a-zA-Z]|$)/.test(t)&&!/\\sim/.test(e.latex)||/^\s*\(.*,.*\)\s*$/.test(t)||/[<>≤≥]|\\le(?![a-z])|\\ge(?![a-z])|\\leq|\\geq/.test(e.latex)};
   // Allie, Nov 26: always list + graph, and the answer is marked on the graph (see dsMark)
-  return {ex:out,b:spec.b||null,list:false,mark:true,nm:spec.nm}}
+  return {ex:out,b:spec.b||null,list:false,mark:true,nm:spec.nm,fit:spec.fit}}
 function desmosSol(q,h){let html='';try{html=desmosWay(q,h)}catch(e){return ''}
   const m=html.match(/data-spec='([^']*)'/);let spec={ex:[]};if(m){const tx=document.createElement('textarea');tx.innerHTML=m[1];try{spec=JSON.parse(tx.value)}catch(e){}}
   let how=(html.match(/<div class="dw-how-h">✓ How to do it<\/div>([\s\S]*?)<\/div>/)||[])[1]||'';const ans=(html.match(/<div class="dw-ans" data-frac>([\s\S]*?)<\/div>/)||[])[1]||'';
