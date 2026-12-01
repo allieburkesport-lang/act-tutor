@@ -429,7 +429,12 @@ function biTrendChart(skill) {
 // Daily set columns (Allie, Nov 23): the new SAT-mirror mix per day vs. what he actually got yesterday (first tries)
 function mixYday() { const d = new Date(); d.setDate(d.getDate() - 1); return d.toLocaleDateString('en-CA') }
 // Today's set column (Allie, Nov 23): how many questions today's focus set gives this category (from plan.json 'mix'), under the HELM header.
-function todayMix() { const d = PLAN && PLAN.days.find(z => z.date === today()); const M = {}; if (d) { if (d.mix && d.mix.length) d.mix.forEach(([s, n]) => M[s] = (M[s] || 0) + n); else if (typeof dayMix === 'function') Object.assign(M, dayMix(d)) } return M }
+// Today's set = the ACTUAL planned questions, counted by skill (fix Dec 1, Allie): targeted look-alikes ("fix"), marked-for-review
+// look-alikes, redo look-alikes and the mix blocks. The old count read only the mix blocks, so it missed the targeted questions.
+let _tmC = null;
+function todayMix() { if (_tmC && Date.now() - _tmC.t < 3000) return _tmC.M; const d = PLAN && PLAN.days.find(z => z.date === today()); const M = {}; if (!d) return M;
+  try { if (typeof buildDay === 'function') { buildDay(d, true).qs.forEach(q => { if (q && q.skill) M[q.skill] = (M[q.skill] || 0) + 1 }); if (Object.keys(M).length) { _tmC = {t: Date.now(), M}; return M } } } catch (e) {}
+  if (d.mix && d.mix.length) d.mix.forEach(([s, n]) => M[s] = (M[s] || 0) + n); else if (typeof dayMix === 'function') Object.assign(M, dayMix(d)); return M }
 function mixCols(x) { const s = SK2[x.skillId] || Object.values(SK2).find(z => z.name === x.skill); if (!s) return '<td class="g1c">—</td>';
   const M = todayMix(), n = M[s.id] || 0, tot = Object.keys(M).filter(id => SK2[id] && SK2[id].sec === s.sec).reduce((a, id) => a + M[id], 0) || 1;
   return `<td class="g1c" style="white-space:nowrap">${n ? `<b style="font-size:16px">${n}</b> <span style="color:var(--mu);font-size:12px">Qs</span><div style="font-size:12px;color:var(--mu)">${Math.round(100 * n / tot)}% of ${s.sec === 'Math' ? 'Math' : 'R&W'}</div>` : '<span style="color:var(--mu)">0</span>'}</td>` }
