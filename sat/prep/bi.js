@@ -282,7 +282,7 @@ function drawStats() {
      <label class="dd"><select id="bi-cmp" aria-label="Comparison"><option value="1" ${BI.cmp ? 'selected' : ''}>vs. Previous period</option><option value="" ${BI.cmp ? '' : 'selected'}>No comparison</option></select></label>
      <button class="b2" data-bi="export">${ic('down', 16)}Export</button><button class="b2 pri" data-bi="share">${ic('link', 16)}Share</button></div></div>
    <div class="segs2">${segs.map(([v, l]) => `<button class="${(BI.f.sec || '') === v ? 'on' : ''}" data-bi="seg:${v}">${l}</button>`).join('')}<span class="sp"></span>
-    <button class="${BI.src.helm ? 'on' : ''}" data-bi="src:helm">HELM</button><button class="${BI.src.bp ? 'on' : ''}" data-bi="src:bp">Blueprint</button><button data-bi="dark" title="Dark / light mode">${BI.dark ? '☀ Light' : '☾ Dark'}</button></div>
+    <button class="${BI.src.helm ? 'on' : ''}" data-bi="src:helm">HELM</button><button class="${BI.src.bp ? 'on' : ''}" data-bi="src:bp">Blueprint</button></div>
    ${pills.length ? `<div class="pills">${pills.map(([k, t], i) => `${i ? '<span style="color:var(--mu)">›</span>' : ''}<span class="pill2">${esc(t)}<button data-bi="unf:${k}" aria-label="Remove filter">✕</button></span>`).join('')}<button class="xbtn" data-bi="reset" style="padding:3px 8px;font-size:12px">Clear all</button></div>` : ''}
    <div class="kpis">
     ${kpi('acc', 'Right on first try', A.acc == null ? '—' : A.acc + '%', pill(A.acc, P && P.acc, ' pts'), P && P.acc != null && BI.cmp ? `vs. ${P.acc}%` : `${A.ok} of ${A.n}`, perDay.map(x => x.acc), '#2563EB', ['Math', (x => x.acc == null ? '—' : x.acc + '%')(secA('Math'))], ['R&W', (x => x.acc == null ? '—' : x.acc + '%')(secA('Reading & Writing'))])}
@@ -500,7 +500,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-bi]'); if (!t || !document.getElementById('bi')) return; const [a, ...rest] = t.dataset.bi.split(':'), v = rest.join(':');
   if (a === 'src') { BI.src[v] = !BI.src[v]; if (!BI.src.helm && !BI.src.bp) BI.src[v === 'bp' ? 'helm' : 'bp'] = true; return drawStats() }
   if (a === 'reset') { BI.f = {}; BI.range = 'yest'; BI.src = {helm: true, bp: true}; BI.drawer = null; return drawStats() }
-  if (a === 'dark') { BI.dark = !BI.dark; try { localStorage.setItem('bi_dark', BI.dark ? '1' : '') } catch (x) {} return drawStats() }
+  if (a === 'dark') { BI.dark = false; try { localStorage.setItem('bi_dark', BI.dark ? '1' : '') } catch (x) {} return drawStats() }
   if (a === 'gran') { BI.gran = v; return drawStats() }
   if (a === 'unf') { if (v === 'date') { delete BI.f.date; delete BI.f.dateG; delete BI.f.dateL } else { const i = BI_LEVELS.findIndex(x => x[0] === v); BI_LEVELS.slice(i).forEach(([k]) => delete BI.f[k]) } return drawStats() }
   if (a === 'back') { const lv = biLevel(), i = BI_LEVELS.findIndex(x => x[0] === lv); delete BI.f[BI_LEVELS[i - 1][0]]; return drawStats() }
@@ -533,7 +533,7 @@ function biA11y() { document.querySelectorAll('#bi [data-bi]:not(button):not(sel
 new MutationObserver(() => { if (document.getElementById('bi')) biA11y() }).observe(document.documentElement, {childList: true, subtree: true});
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#bi [data-bi]:not(button):not(select):not(input)')) { e.preventDefault(); e.target.click() } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && BI.drawer && document.getElementById('bi')) { BI.drawer = null; const h = document.getElementById('bi-drw'); if (h) h.innerHTML = '' } });
-try { BI.dark = !!localStorage.getItem('bi_dark') } catch (x) {}
+BI.dark = false; try { localStorage.removeItem('bi_dark') } catch (x) {}   // dark mode removed (Allie, Dec 1)
 
 function biDaysTable(R) {
   const el = document.getElementById('bi-days'); if (!el) return; const rg = biRange();
