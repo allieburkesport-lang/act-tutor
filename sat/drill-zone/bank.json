@@ -54683,6 +54683,397 @@
 "ok": 1
 },
 "src": "helm"
+},
+{
+"id": "bpx-19",
+"skill": "linf",
+"diff": "M",
+"q": "The graph of y = f(x) − 6 in the xy-plane is a line that passes through the points (0, 4) and (2, 10). Which equation defines the linear function f?",
+"tool": "By hand is faster: the line you are given is f(x) − 6. Add the 6 back.",
+"steps": [
+"The given line has y-intercept 4 and slope (10 − 4)/(2 − 0) = 3, so f(x) − 6 = 3x + 4",
+"Add 6 to both sides: f(x) = 3x + 10"
+],
+"trap": "3x + 4 is the line you were given, which is f(x) − 6, not f(x). Add the 6 back.",
+"ch": [
+"f(x) = 3x − 2",
+"f(x) = 3x + 4",
+"f(x) = 3x + 10",
+"f(x) = 6x + 10"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the equation of the line you are given",
+"f(x) itself",
+"the slope only"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-20",
+"skill": "linf",
+"diff": "M",
+"q": "The graph of y = f(x) + 5 in the xy-plane is a line that passes through the points (0, −3) and (4, 5). Which equation defines the linear function f?",
+"tool": "By hand is faster: the line you are given is f(x) + 5. Take the 5 away.",
+"steps": [
+"The given line has y-intercept −3 and slope (5 − (−3))/(4 − 0) = 2, so f(x) + 5 = 2x − 3",
+"Subtract 5 from both sides: f(x) = 2x − 8"
+],
+"trap": "2x − 3 is the line you were given, which is f(x) + 5. Subtract the 5.",
+"ch": [
+"f(x) = 2x − 8",
+"f(x) = 2x − 3",
+"f(x) = 2x + 2",
+"f(x) = −2x − 8"
+],
+"ans": 0,
+"find": {
+"opts": [
+"the equation of the line you are given",
+"f(x) itself",
+"the slope only"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-21",
+"skill": "linf",
+"diff": "M",
+"q": "The graph of y = f(x) + 12 in the xy-plane is a line that passes through the points (0, 7) and (3, 1). Which equation defines the linear function f?",
+"tool": "By hand is faster: the line you are given is f(x) + 12. Take the 12 away.",
+"steps": [
+"The given line has y-intercept 7 and slope (1 − 7)/(3 − 0) = −2, so f(x) + 12 = −2x + 7",
+"Subtract 12 from both sides: f(x) = −2x − 5"
+],
+"trap": "−2x + 7 is the line you were given, which is f(x) + 12. Subtract the 12.",
+"ch": [
+"f(x) = −2x + 19",
+"f(x) = −2x − 5",
+"f(x) = −2x + 7",
+"f(x) = 2x − 5"
+],
+"ans": 1,
+"find": {
+"opts": [
+"the equation of the line you are given",
+"f(x) itself",
+"the slope only"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-22",
+"skill": "linf",
+"diff": "M",
+"q": "The function C(x) = (5/9)(x − 32) gives the temperature, in degrees Celsius, that corresponds to a temperature of x degrees Fahrenheit. If a temperature increases by 27 degrees Fahrenheit, by how much does the temperature increase, in degrees Celsius?",
+"tool": "Desmos: type (5/9)·27. The change in C is the slope times the change in x.",
+"steps": [
+"The slope is 5/9: each 1 degree Fahrenheit adds 5/9 of a degree Celsius",
+"27 more degrees Fahrenheit adds (5/9)(27) = 15"
+],
+"trap": "Do not plug 27 into C(x). The question asks for the CHANGE, and the −32 does not affect a change.",
+"grid": [
+"15"
+],
+"show": "15",
+"find": {
+"opts": [
+"the temperature when x = 27",
+"the CHANGE in degrees Celsius",
+"the y-intercept"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-23",
+"skill": "linf",
+"diff": "M",
+"q": "The cost, in dollars, to rent a boat for h hours is given by C(h) = 45h + 60. If the rental time increases by 3 hours, by how much does the cost increase, in dollars?",
+"tool": "Desmos: type 45·3. The change in C is the slope times the change in h.",
+"steps": [
+"The slope is 45: each extra hour adds $45",
+"3 more hours adds 45 × 3 = 135"
+],
+"trap": "195 is C(3), the total cost for 3 hours. The question asks how much the cost goes UP, and the $60 fee does not change.",
+"ch": [
+"135",
+"165",
+"195",
+"240"
+],
+"ans": 0,
+"find": {
+"opts": [
+"the cost for 3 hours",
+"the CHANGE in cost",
+"the fee"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-24",
+"skill": "nlf",
+"diff": "M",
+"q": "The function P(t) = 800(1.06)<sup>t</sup> models the population of a town, where t is the number of decades after 1950. Which of the following does the model predict?",
+"tool": "By hand: read the units of t. 1.06 means +6% for each 1 of t, and t counts decades.",
+"steps": [
+"1.06 = 1 + 0.06, so the population grows 6% each time t goes up by 1",
+"t is in decades, so it grows 6% every 10 years"
+],
+"trap": "t is measured in DECADES, not years. Always check the units of the input.",
+"ch": [
+"The population increases by 6% every year.",
+"The population increases by 6% every 10 years.",
+"The population increases by 800 every 10 years.",
+"The population increases by 106% every 10 years."
+],
+"ans": 1,
+"find": {
+"opts": [
+"what 1 unit of t means",
+"the starting population",
+"the value in 1950"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-25",
+"skill": "nlf",
+"diff": "M",
+"q": "The value, in dollars, of a car m months after it was bought is modeled by V(m) = 24,000(0.85)<sup>m/12</sup>. Which statement is true according to the model?",
+"tool": "By hand: the exponent m/12 goes up by 1 every 12 months, so 0.85 applies once a year.",
+"steps": [
+"m/12 goes up by 1 when m goes up by 12, so the factor 0.85 applies every 12 months",
+"0.85 = 1 − 0.15, so the value drops 15% every year"
+],
+"trap": "Because of the /12, the 15% drop happens every 12 months, not every month.",
+"ch": [
+"The value decreases by 15% every month.",
+"The value decreases by 85% every year.",
+"The value decreases by 15% every year.",
+"The value decreases by 12% every year."
+],
+"ans": 2,
+"find": {
+"opts": [
+"how often the 0.85 is applied",
+"the starting value",
+"the value after 12 months"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-26",
+"skill": "nleq",
+"diff": "M",
+"q": "The power P, in watts, used by a device is given by P = I<sup>2</sup>R, where I is the current in amperes and R is the resistance in ohms. A device has a resistance of 5 ohms and uses 180 watts. What is the current, in amperes, through the device? (Assume I > 0.)",
+"tool": "Desmos: type y = 5x² and y = 180, click the crossing on the right: x = 6.",
+"steps": [
+"Put in the numbers: 180 = I² × 5",
+"Divide by 5: I² = 36",
+"Take the square root: I = 6"
+],
+"trap": "36 is I squared. The question asks for I, so take the square root.",
+"ch": [
+"6",
+"18",
+"36",
+"900"
+],
+"ans": 0,
+"find": {
+"opts": [
+"I squared",
+"the current I",
+"the power"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-27",
+"skill": "nleq",
+"diff": "M",
+"q": "The distance d, in feet, that an object falls in t seconds after it is dropped is given by d = 16t<sup>2</sup>. How many seconds does it take the object to fall 144 feet?",
+"tool": "Desmos: type y = 16x² and y = 144, click the crossing on the right: x = 3.",
+"steps": [
+"Put in the distance: 144 = 16t²",
+"Divide by 16: t² = 9",
+"Take the square root: t = 3"
+],
+"trap": "9 is t squared. The question asks for t, so take the square root.",
+"ch": [
+"3",
+"4.5",
+"9",
+"12"
+],
+"ans": 0,
+"find": {
+"opts": [
+"t squared",
+"the time t",
+"the distance"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-28",
+"skill": "nlf",
+"diff": "M",
+"q": "The area A, in square inches, of a rectangular poster can be represented by the expression x<sup>2</sup> + 9x, where x is the width, in inches, of the poster. Which expression represents the length, in inches, of the poster?",
+"tool": "By hand: area = width × length. Factor out the width x.",
+"steps": [
+"Area = width × length, and x² + 9x = x(x + 9)",
+"The width is x, so the length is x + 9"
+],
+"trap": "x is the WIDTH. The question asks for the length, the other factor.",
+"ch": [
+"x",
+"9",
+"x + 9",
+"x<sup>2</sup> + 9x"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the width",
+"the length",
+"the area"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-29",
+"skill": "nlf",
+"diff": "M",
+"q": "The volume, in cubic feet, of a box is 3x(x − 2)(x + 4). The height of the box is 3x feet and the width is (x − 2) feet. Which expression represents the length, in feet, of the box?",
+"tool": "By hand: volume = height × width × length. The factor left over is the length.",
+"steps": [
+"Volume = height × width × length",
+"Height is 3x and width is x − 2, so the length is the factor left: x + 4"
+],
+"trap": "3x and x − 2 are already the height and width. The answer is the factor that is left.",
+"ch": [
+"3x",
+"x − 2",
+"x + 4",
+"(x − 2)(x + 4)"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the height",
+"the width",
+"the length"
+],
+"ok": 2
+},
+"src": "helm"
+},
+{
+"id": "bpx-30",
+"skill": "nlf",
+"diff": "E",
+"q": "A sample of yeast starts with 50 cells. Every hour, the number of cells doubles. Which equation gives the number of cells, n, after h hours?",
+"tool": "By hand: start × (growth factor)^time.",
+"steps": [
+"Start value: 50",
+"Doubles each hour: multiply by 2 each hour, so n = 50(2)<sup>h</sup>"
+],
+"trap": "The time h goes in the exponent, not the 2. 50h² is not doubling.",
+"ch": [
+"n = 50h<sup>2</sup>",
+"n = 2(50)<sup>h</sup>",
+"n = 50(2)<sup>h</sup>",
+"n = 50 + 2h"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the starting amount",
+"the rule for n after h hours",
+"the amount after 1 hour"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-31",
+"skill": "equiv",
+"diff": "M",
+"q": "Which expression is equivalent to (6x<sup>3</sup> + 5) − (2x<sup>3</sup> − 4)?",
+"tool": "Desmos: graph y = (6x³ + 5) − (2x³ − 4), then graph each choice. The one that lands exactly on top is the answer.",
+"steps": [
+"The minus sign changes every sign in the second group: 6x³ + 5 − 2x³ + 4",
+"Combine: 4x³ + 9"
+],
+"trap": "Subtract BOTH terms in the second group: −2x³ and −(−4) = +4.",
+"ch": [
+"4x<sup>3</sup> + 1",
+"4x<sup>3</sup> + 9",
+"8x<sup>3</sup> + 1",
+"6x<sup>3</sup> + 9"
+],
+"ans": 1,
+"find": {
+"opts": [
+"the value when x = 0",
+"an equal expression",
+"the first group only"
+],
+"ok": 1
+},
+"src": "helm"
+},
+{
+"id": "bpx-32",
+"skill": "equiv",
+"diff": "M",
+"q": "Which expression is equivalent to (3x<sup>2</sup> − 7x + 2) − (x<sup>2</sup> − 3x − 5)?",
+"tool": "Desmos: graph y = (3x² − 7x + 2) − (x² − 3x − 5), then graph each choice. The one that lands exactly on top is the answer.",
+"steps": [
+"The minus sign changes every sign in the second group: 3x² − 7x + 2 − x² + 3x + 5",
+"Combine: 2x² − 4x + 7"
+],
+"trap": "Subtract all three terms in the second group: −x², +3x and +5.",
+"ch": [
+"2x<sup>2</sup> − 10x − 3",
+"2x<sup>2</sup> − 4x − 3",
+"2x<sup>2</sup> − 4x + 7",
+"4x<sup>2</sup> − 10x + 7"
+],
+"ans": 2,
+"find": {
+"opts": [
+"the value when x = 0",
+"an equal expression",
+"the first group only"
+],
+"ok": 1
+},
+"src": "helm"
 }
 ]
 }

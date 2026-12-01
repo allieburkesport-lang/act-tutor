@@ -490,7 +490,7 @@ async function pullOnline(){try{const r=await fetch(SB+'?select=question,part,co
   if(add){LOG.sort((a,b)=>a.ts-b.ts);store.set('satbank_log',LOG.slice(-5000));if(!D)route();else swapSeenInRun();}}catch(e){}}
 function swapSeenInRun(){if(!D||!D.date||D.view)return;const S=seenIds(),T=new Set(dayLog(D.date).map(x=>x.id)),inRun=new Set(D.qs.map(q=>q.id));let ch=0;
   D.qs.forEach((q,k)=>{if(k===D.i||D.st[k].tried.length||!S.has(q.id)||T.has(q.id))return;const nx=order(BANK.qs.filter(x=>x.skill===q.skill&&!inRun.has(x.id)&&!S.has(x.id)))[0];if(nx){inRun.add(nx.id);D.qs[k]=nx;ch++}});if(ch)dayStore()}
-function save(row){if(D&&D.view)return;if(window.HELM_ADMIN)return;// admin view: answers are checked on screen but never savedif(row.plan)lastPlan=row.plan;LOG.push(row);store.set('satbank_log',LOG.slice(-5000));clearTimeout(window._pubT);window._pubT=setTimeout(publishSat,1500);const q=QBY[row.id],s=SK2[q.skill];
+function save(row){if(D&&D.view)return;if(window.HELM_ADMIN)return;/* admin view: answers are checked on screen but never saved. Fix Dec 1: this note used to be a // comment that hid the rest of the line, so answers reached Supabase but not his on-device log (day progress, offline saving, the homepage summary) until a reload */if(row.plan)lastPlan=row.plan;LOG.push(row);store.set('satbank_log',LOG.slice(-5000));clearTimeout(window._pubT);window._pubT=setTimeout(publishSat,1500);const q=QBY[row.id],s=SK2[q.skill];
   postAns(row);}
 // The answers table only accepts a label ("part") up to 60 characters. Long labels (help + prove-it together) were being
 // rejected without any error, so those answers never reached Supabase (found Nov 25). Keep the label short, and re-send
@@ -714,7 +714,7 @@ function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):order;const used=new Set
   // Blueprint look-alikes (Allie, Nov 29): new questions of the same kind as the ones he missed on Blueprint, served first.
   // Never the same question; one he already answered on an earlier day is skipped.
   if(d.fix&&d.fix.length){const before=new Set(LOG.filter(x=>planOf(x)!==d.date).map(x=>x.id));
-    add(d.fix.map(id=>QBY[id]).filter(q=>q&&(all||!before.has(q.id))),'Same kind as one you missed on Blueprint')}
+    add(d.fix.map(id=>QBY[id]).filter(q=>q&&(all||!before.has(q.id))),'Targeted: same kind as one you missed')}
   // Marked for review (Allie, Nov 30): each question he marked on an earlier day brings 2 NEW questions of the same kind
   // into the next plan day, served right after the Blueprint look-alikes. Never the marked question itself.
   Object.values(MARKS).filter(m=>m&&!m.off&&QBY[m.id]&&markTarget(m.date)===d.date).sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(m=>{
@@ -1688,7 +1688,9 @@ setInterval(()=>{const vid=[...document.querySelectorAll('video,audio')].some(v=
 const hm=s=>{const m=Math.round((s||0)/60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
 
 /* Tell the HELM homepage how each SAT HELM plan day is going (saved to helm_progress as "sat_summary"). */
-function publishSat(){try{if(!PLAN||!window.HELM_PROGRESS)return;
+let _pubTry=0;function publishSat(){try{if(!PLAN||!window.HELM_PROGRESS)return;
+  // Fix Dec 1: wait until the official questions are unlocked, or his answers to them are not counted yet (Mon showed 2 of 93 done)
+  if(!CBM.length&&_pubTry++<12){setTimeout(publishSat,5000);return}
   const days=PLAN.days.map(d=>{let total=0,n=0;try{total=buildDay(d,true).qs.length;n=dayFirst(d.date).length}catch(e){}
     return {date:d.date,done:!!dayDone(d),answered:Math.min(n,total),total,pct:total?Math.round(100*Math.min(n,total)/total):0}});
   const due=days.filter(d=>d.date<=today()),fin=due.filter(d=>d.done).length;

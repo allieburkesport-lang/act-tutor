@@ -132,7 +132,7 @@ def main():
     # first attempts per skill (dashboard drills, review, official warm-up)
     dz = collections.defaultdict(lambda: [0, 0]); byday = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
     # Restarted days (Allie, Nov 21): keep reset_at/hold from the current plan; answers before the restart stay in skill totals but not in that day's result
-    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold', 'reopen', 'done_earlier', 'pt', 'fix', 'fix_rw') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
+    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold', 'reopen', 'done_earlier', 'pt', 'fix', 'fix_rw', 'mix_override', 'override_note') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
     except Exception: KEEP = {}
     # SAT rules (Allie, Nov 23): only the FIRST time he ever answers a question counts, and only if he opened no help before answering.
     seen_q = set(); HELM_COUNT_FROM = '2026-11-22'
@@ -351,6 +351,11 @@ def main():
                 day['n_questions'] = sum(n2 for _, n2, _ in day['mix']) + len(day['redo'])
                 day['note'] += f" · {len(day['redo'])} new look-alikes for questions he missed (never the same question)"
                 if dd == today: changes.append(f"{len(day['redo'])} missed questions to redo today ({REDO_TOTAL} missed in all)")
+            if day.get('mix_override') and dd >= today:   # Allie, Dec 1: a hand-tuned set for one day is kept if the planner re-runs that day
+                day['mix'] = [list(m) for m in day['mix_override']]
+                day['mix_names'] = [[names[s2], n2, 'Math' if s2 in MATH else 'English', t2] for s2, n2, t2 in day['mix']]
+                day['n_questions'] = sum(n2 for _, n2, _ in day['mix']) + len(day.get('redo', []))
+                day['note'] = day.get('override_note') or day['note']
             if dd == today:   # look-alikes he has not answered on an earlier day roll into today, first in the set
                 owed_fix = [q for d1 in days if d1['date'] < d0 for q in d1.get('fix', []) if q not in fix_done]
                 if owed_fix:
