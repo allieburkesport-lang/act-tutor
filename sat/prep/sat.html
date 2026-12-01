@@ -791,13 +791,25 @@ const SAT_LAST=()=>SAT_OFFICIAL[SAT_OFFICIAL.length-1];
 function skAcc(sk,upto){const b=BPS[sk]||{n:0,ok:0};const f=LOG.filter(x=>isScored(x)&&x.day<=upto&&QBY[x.id]&&QBY[x.id].skill===sk);const n=b.n+2*f.length,ok=b.ok+2*f.filter(x=>x.ok).length;return n>=3?ok/n:null}
 function projRaw(upto){const out={};[['Math','Math'],['English','R&W']].forEach(([sec,lab])=>{const sks=Object.values(SK2).filter(s=>s.sec===sec);const kn=sks.map(s=>skAcc(s.id,upto)).filter(v=>v!=null);const avg=kn.length?kn.reduce((a,b)=>a+b,0)/kn.length:.5;
   let w=0,t=0;sks.forEach(s=>{const a=skAcc(s.id,upto),sh=s.share||1;w+=sh;t+=sh*(a==null?avg:a)});out[lab]=Math.round((200+600*t/w)/10)*10});out.total=out.Math+out['R&W'];return out}
-// Projection uses ALL the data: official SATs (newest counts most) blended with practice accuracy (Blueprint + HELM first tries).
-// The more practice questions in a section, the more the practice side counts (up to 60%).
-function projParts(upto){const W=[.2,.3,.5].slice(-SAT_OFFICIAL.length),ws=W.reduce((a,b)=>a+b,0),raw=projRaw(upto),o={};
-  [['Math','Math'],['English','R&W']].forEach(([sec,k])=>{const off=SAT_OFFICIAL.reduce((a,t,i)=>a+t[k]*W[i],0)/ws;
-    const ids=Object.values(SK2).filter(x=>x.sec===sec).map(x=>x.id),bp=ids.reduce((a,id)=>a+((BPS[id]||{}).n||0),0),sp=LOG.filter(x=>isScored(x)&&x.day<=upto&&QBY[x.id]&&SK2[QBY[x.id].skill].sec===sec).length;
-    const n=bp+sp,wp=Math.min(.6,n/(n+300));o[k]={off:Math.round(off),prac:raw[k],wp,bp,sp,val:Math.max(200,Math.min(800,Math.round((off*(1-wp)+raw[k]*wp)/10)*10))}});return o}
-function proj(upto){const p=projParts(upto);return {Math:p.Math.val,'R&W':p['R&W'].val,total:p.Math.val+p['R&W'].val,parts:p}}
+// Score predictor (rebuilt Dec 1, Allie): starts from his TIMED tests, newest counting most
+// (Blueprint Practice Test 3 Nov 29 45%, official Nov 7 30%, Oct 3 15%, Sep 12 10%), then adds what his recent
+// practice says he has gained since the practice test: change in his share-weighted first-try accuracy over the
+// last 7 days (HELM no-help first tries + Blueprint), half of it counted (practice gains only partly carry to test day).
+const SAT_PRACTICE=[{date:'2026-11-29',label:'Blueprint PT 3',Math:530,'R&W':500,total:1030}];
+function recentAcc(sec,upto,days){const t0=new Date(upto+'T12:00');t0.setDate(t0.getDate()-days+1);const from=t0.toLocaleDateString('en-CA');
+  const sks=Object.values(SK2).filter(s=>s.sec===sec),by={};sks.forEach(s=>by[s.id]=[0,0]);
+  LOG.forEach(x=>{if(!isScored(x)||x.day<from||x.day>upto||!QBY[x.id])return;const k=QBY[x.id].skill;if(by[k]){by[k][0]++;if(x.ok)by[k][1]++}});
+  BPI.forEach(i=>{if(i.day>=from&&i.day<=upto&&by[i.skill]){by[i.skill][0]++;by[i.skill][1]+=i.ok?1:0}});
+  let pn=0,pk=0;sks.forEach(s=>{const b=BPS[s.id]||{n:0,ok:0};pn+=b.n;pk+=b.ok});const prior=pn?pk/pn:.5;
+  let w=0,t=0,n=0;sks.forEach(s=>{const [m,k]=by[s.id],sh=s.share||1;n+=m;w+=sh;t+=sh*(k+6*prior)/(m+6)});return {acc:t/w,n}}
+function projParts(upto){const TW=[.1,.15,.3],ws0=TW.reduce((a,b)=>a+b,0),pt=SAT_PRACTICE.filter(x=>x.date<=upto).pop(),raw=projRaw(upto),o={};
+  [['Math','Math'],['English','R&W']].forEach(([sec,k])=>{const off0=SAT_OFFICIAL.reduce((a,t,i)=>a+t[k]*TW[i],0)/ws0;
+    const off=pt?off0*.55+pt[k]*.45:off0;
+    const ids=Object.values(SK2).filter(x=>x.sec===sec).map(x=>x.id),bp=ids.reduce((a,id)=>a+((BPS[id]||{}).n||0),0),now=recentAcc(sec,upto,7);
+    let gain=0;if(pt){const then=recentAcc(sec,pt.date,7);gain=.5*600*(now.acc-then.acc)}
+    const val=Math.max(200,Math.min(800,Math.round((off+gain)/10)*10));
+    o[k]={off:Math.round(off),prac:Math.round(200+600*now.acc),gain:Math.round(gain),wp:pt?.5:0,bp,sp:now.n,val,lo:Math.max(200,val-30),hi:Math.min(800,val+40)}});return o}
+function proj(upto){const p=projParts(upto);return {Math:p.Math.val,'R&W':p['R&W'].val,total:p.Math.val+p['R&W'].val,lo:p.Math.lo+p['R&W'].lo,hi:p.Math.hi+p['R&W'].hi,parts:p}}
 function skPct(sk,day){const f=LOG.filter(x=>isScored(x)&&(x.plan||x.day)===day&&QBY[x.id]&&QBY[x.id].skill===sk);return f.length>=2?{p:Math.round(100*f.filter(x=>x.ok).length/f.length),n:f.length}:null}
 function prevDayFor(sk,date){const ds=[...new Set(LOG.filter(x=>isScored(x)&&(x.plan||x.day)<date&&QBY[x.id]&&QBY[x.id].skill===sk).map(x=>x.plan||x.day))].sort();for(let i=ds.length-1;i>=0;i--){const v=skPct(sk,ds[i]);if(v)return {d:ds[i],...v}}return null}
 function outlook(date,by,before){
@@ -1697,6 +1709,6 @@ let _pubTry=0;function publishSat(){try{if(!PLAN||!window.HELM_PROGRESS)return;
   HELM_PROGRESS.put('sat_summary',{updated:Date.now(),days,daysDone:days.filter(d=>d.done).length,daysTotal:days.length,dueDone:fin,dueTotal:due.length})}catch(e){}}
 setInterval(()=>{if(window.HELM_TOKEN)H.Authorization='Bearer '+window.HELM_TOKEN},60000);
 </script>
-<script src="stats.js?v=60"></script><script src="bi.js?v=41"></script><script src="tutor-config.js?v=2"></script><script src="tutor.js?v=8"></script><script src="figs.js?v=2"></script><script src="frac.js?v=2"></script>
+<script src="stats.js?v=61"></script><script src="bi.js?v=41"></script><script src="tutor-config.js?v=2"></script><script src="tutor.js?v=8"></script><script src="figs.js?v=2"></script><script src="frac.js?v=2"></script>
 </body>
 </html>
