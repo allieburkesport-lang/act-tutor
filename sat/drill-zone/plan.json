@@ -5280,8 +5280,7 @@
    "date": "2026-12-02",
    "kind": "weak",
    "learn": [],
-   "note": "90% Math / 10% English (Allie, Dec 2). FIRST Bluebook Practice Test 4 if not done yet, THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context). \u00b7 21 look-alikes of his Blueprint misses first",
-   "pt": "Bluebook Practice Test 4 (full test, timed, in the Bluebook app)",
+   "note": "90% Math / 10% English (Allie, Dec 2). Blueprint full practice SAT today (in Blueprint). THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context). Upload the Blueprint score report: his misses come back as look-alikes. \u00b7 21 look-alikes of his Blueprint misses first",
    "mix_override": [
     [
      "nlf",
@@ -5319,7 +5318,7 @@
      "core"
     ]
    ],
-   "override_note": "90% Math / 10% English (Allie, Dec 2). FIRST Bluebook Practice Test 4 if not done yet, THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context).",
+   "override_note": "90% Math / 10% English (Allie, Dec 2). Blueprint full practice SAT today (in Blueprint). THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context). Upload the Blueprint score report: his misses come back as look-alikes.",
    "m1": [],
    "em": true,
    "no_redo": true,
