@@ -5280,22 +5280,27 @@
    "date": "2026-12-02",
    "kind": "weak",
    "learn": [],
-   "note": "Test day (Allie, Dec 1): FIRST Bluebook Practice Test 4, full and timed in the Bluebook app. THEN these 24 Easy/Medium questions on his biggest point-losers (share of the test \u00d7 what he still misses). Upload the score report: this set is re-targeted from the test audit the same day. \u00b7 21 look-alikes of his Blueprint misses first",
+   "note": "90% Math / 10% English (Allie, Dec 2). FIRST Bluebook Practice Test 4 if not done yet, THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context). \u00b7 21 look-alikes of his Blueprint misses first",
    "pt": "Bluebook Practice Test 4 (full test, timed, in the Bluebook app)",
    "mix_override": [
     [
      "nlf",
-     4,
+     6,
      "core"
     ],
     [
      "linf",
-     3,
+     5,
      "core"
     ],
     [
      "nleq",
-     2,
+     4,
+     "core"
+    ],
+    [
+     "sys",
+     3,
      "core"
     ],
     [
@@ -5305,31 +5310,16 @@
     ],
     [
      "bound",
-     3,
+     2,
      "core"
     ],
     [
      "wic",
-     3,
-     "core"
-    ],
-    [
-     "coe",
-     3,
-     "core"
-    ],
-    [
-     "fss",
-     2,
-     "core"
-    ],
-    [
-     "trans",
      2,
      "core"
     ]
    ],
-   "override_note": "Test day (Allie, Dec 1): FIRST Bluebook Practice Test 4, full and timed in the Bluebook app. THEN these 24 Easy/Medium questions on his biggest point-losers (share of the test \u00d7 what he still misses). Upload the score report: this set is re-targeted from the test audit the same day.",
+   "override_note": "90% Math / 10% English (Allie, Dec 2). FIRST Bluebook Practice Test 4 if not done yet, THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context).",
    "m1": [],
    "em": true,
    "no_redo": true,
@@ -5343,7 +5333,7 @@
     "nlf",
     "bound"
    ],
-   "math_share": 65,
+   "math_share": 91,
    "review": [],
    "label": "Wed Dec 2",
    "concepts": [
@@ -5751,17 +5741,22 @@
    "mix": [
     [
      "nlf",
-     4,
+     6,
      "core"
     ],
     [
      "linf",
-     3,
+     5,
      "core"
     ],
     [
      "nleq",
-     2,
+     4,
+     "core"
+    ],
+    [
+     "sys",
+     3,
      "core"
     ],
     [
@@ -5771,26 +5766,11 @@
     ],
     [
      "bound",
-     3,
-     "core"
-    ],
-    [
-     "wic",
-     3,
-     "core"
-    ],
-    [
-     "coe",
-     3,
-     "core"
-    ],
-    [
-     "fss",
      2,
      "core"
     ],
     [
-     "trans",
+     "wic",
      2,
      "core"
     ]
@@ -5808,19 +5788,25 @@
    "mix_names": [
     [
      "Nonlinear functions",
-     4,
+     6,
      "Math",
      "core"
     ],
     [
      "Linear functions",
-     3,
+     5,
      "Math",
      "core"
     ],
     [
      "Nonlinear equations and systems",
-     2,
+     4,
+     "Math",
+     "core"
+    ],
+    [
+     "Systems of two linear equations",
+     3,
      "Math",
      "core"
     ],
@@ -5832,30 +5818,12 @@
     ],
     [
      "Boundaries (punctuation)",
-     3,
-     "English",
-     "core"
-    ],
-    [
-     "Words in context",
-     3,
-     "English",
-     "core"
-    ],
-    [
-     "Command of evidence (text and data)",
-     3,
-     "English",
-     "core"
-    ],
-    [
-     "Form, structure and sense",
      2,
      "English",
      "core"
     ],
     [
-     "Transitions",
+     "Words in context",
      2,
      "English",
      "core"
@@ -5885,67 +5853,78 @@
     "bpx-31",
     "bpx-32"
    ],
-   "result": null
+   "result": null,
+   "math_share_set": 91
   },
   {
    "date": "2026-12-03",
    "kind": "weak",
    "learn": [],
-   "note": "Module 1 day (Allie, Dec 1): a Reading & Writing Module 1 run (27) and a Math Module 1 run (22), then 30 Easy/Medium drills: every category under 70% gets at least 2 for the day, the rest go to his biggest point-losers (share of the test \u00d7 what he still misses). Re-targeted from Wednesday's Practice Test 4 audit.",
+   "note": "90% Math / 10% English (Allie, Dec 2): a Math Module 1 run (22), then 56 Easy/Medium drills: 48 Math on his biggest point-losers + 8 English (punctuation, words in context, transitions). The R&W Module 1 run is dropped.",
    "mix_override": [
     [
      "nlf",
-     3,
+     9,
      "core"
     ],
     [
      "linf",
-     2,
+     7,
      "core"
     ],
     [
      "nleq",
-     1,
-     "core"
-    ],
-    [
-     "pct",
-     1,
-     "core"
-    ],
-    [
-     "ratio",
-     1,
-     "core"
-    ],
-    [
-     "area",
-     1,
+     5,
      "core"
     ],
     [
      "ineq",
-     1,
+     4,
+     "core"
+    ],
+    [
+     "sys",
+     3,
      "core"
     ],
     [
      "equiv",
-     1,
+     3,
+     "core"
+    ],
+    [
+     "pct",
+     3,
+     "core"
+    ],
+    [
+     "ratio",
+     3,
      "core"
     ],
     [
      "data2",
-     1,
+     3,
+     "core"
+    ],
+    [
+     "area",
+     2,
      "core"
     ],
     [
      "lat",
-     1,
+     2,
      "core"
     ],
     [
      "circ",
-     1,
+     2,
+     "core"
+    ],
+    [
+     "lin2",
+     2,
      "core"
     ],
     [
@@ -5955,46 +5934,17 @@
     ],
     [
      "wic",
-     2,
-     "core"
-    ],
-    [
-     "coe",
-     2,
-     "core"
-    ],
-    [
-     "fss",
-     2,
+     3,
      "core"
     ],
     [
      "trans",
      2,
      "core"
-    ],
-    [
-     "inf",
-     2,
-     "core"
-    ],
-    [
-     "tsp",
-     1,
-     "core"
-    ],
-    [
-     "cross",
-     1,
-     "core"
     ]
    ],
-   "override_note": "Module 1 day (Allie, Dec 1): a Reading & Writing Module 1 run (27) and a Math Module 1 run (22), then 30 Easy/Medium drills: every category under 70% gets at least 2 for the day, the rest go to his biggest point-losers (share of the test \u00d7 what he still misses). Re-targeted from Wednesday's Practice Test 4 audit.",
+   "override_note": "90% Math / 10% English (Allie, Dec 2): a Math Module 1 run (22), then 56 Easy/Medium drills: 48 Math on his biggest point-losers + 8 English (punctuation, words in context, transitions). The R&W Module 1 run is dropped.",
    "m1": [
-    {
-     "sec": "English",
-     "n": 27
-    },
     {
      "sec": "Math",
      "n": 22
@@ -6011,7 +5961,7 @@
    "focus": [
     "fss"
    ],
-   "math_share": 65,
+   "math_share": 90,
    "review": [],
    "label": "Thu Dec 3",
    "concepts": [
@@ -6423,57 +6373,67 @@
    "mix": [
     [
      "nlf",
-     3,
+     9,
      "core"
     ],
     [
      "linf",
-     2,
+     7,
      "core"
     ],
     [
      "nleq",
-     1,
-     "core"
-    ],
-    [
-     "pct",
-     1,
-     "core"
-    ],
-    [
-     "ratio",
-     1,
-     "core"
-    ],
-    [
-     "area",
-     1,
+     5,
      "core"
     ],
     [
      "ineq",
-     1,
+     4,
+     "core"
+    ],
+    [
+     "sys",
+     3,
      "core"
     ],
     [
      "equiv",
-     1,
+     3,
+     "core"
+    ],
+    [
+     "pct",
+     3,
+     "core"
+    ],
+    [
+     "ratio",
+     3,
      "core"
     ],
     [
      "data2",
-     1,
+     3,
+     "core"
+    ],
+    [
+     "area",
+     2,
      "core"
     ],
     [
      "lat",
-     1,
+     2,
      "core"
     ],
     [
      "circ",
-     1,
+     2,
+     "core"
+    ],
+    [
+     "lin2",
+     2,
      "core"
     ],
     [
@@ -6483,104 +6443,91 @@
     ],
     [
      "wic",
-     2,
-     "core"
-    ],
-    [
-     "coe",
-     2,
-     "core"
-    ],
-    [
-     "fss",
-     2,
+     3,
      "core"
     ],
     [
      "trans",
      2,
      "core"
-    ],
-    [
-     "inf",
-     2,
-     "core"
-    ],
-    [
-     "tsp",
-     1,
-     "core"
-    ],
-    [
-     "cross",
-     1,
-     "core"
     ]
    ],
    "mix_names": [
     [
      "Nonlinear functions",
-     3,
+     9,
      "Math",
      "core"
     ],
     [
      "Linear functions",
-     2,
+     7,
      "Math",
      "core"
     ],
     [
      "Nonlinear equations and systems",
-     1,
-     "Math",
-     "core"
-    ],
-    [
-     "Percentages",
-     1,
-     "Math",
-     "core"
-    ],
-    [
-     "Ratios, rates, proportions and units",
-     1,
-     "Math",
-     "core"
-    ],
-    [
-     "Area and volume",
-     1,
+     5,
      "Math",
      "core"
     ],
     [
      "Linear inequalities",
-     1,
+     4,
+     "Math",
+     "core"
+    ],
+    [
+     "Systems of two linear equations",
+     3,
      "Math",
      "core"
     ],
     [
      "Equivalent expressions",
-     1,
+     3,
+     "Math",
+     "core"
+    ],
+    [
+     "Percentages",
+     3,
+     "Math",
+     "core"
+    ],
+    [
+     "Ratios, rates, proportions and units",
+     3,
      "Math",
      "core"
     ],
     [
      "Two-variable data: models and scatterplots",
-     1,
+     3,
+     "Math",
+     "core"
+    ],
+    [
+     "Area and volume",
+     2,
      "Math",
      "core"
     ],
     [
      "Lines, angles and triangles",
-     1,
+     2,
      "Math",
      "core"
     ],
     [
      "Circles",
-     1,
+     2,
+     "Math",
+     "core"
+    ],
+    [
+     "Linear equations in two variables",
+     2,
      "Math",
      "core"
     ],
@@ -6592,19 +6539,7 @@
     ],
     [
      "Words in context",
-     2,
-     "English",
-     "core"
-    ],
-    [
-     "Command of evidence (text and data)",
-     2,
-     "English",
-     "core"
-    ],
-    [
-     "Form, structure and sense",
-     2,
+     3,
      "English",
      "core"
     ],
@@ -6613,67 +6548,50 @@
      2,
      "English",
      "core"
-    ],
-    [
-     "Inferences",
-     2,
-     "English",
-     "core"
-    ],
-    [
-     "Text structure and purpose",
-     1,
-     "English",
-     "core"
-    ],
-    [
-     "Cross-text connections",
-     1,
-     "English",
-     "core"
     ]
    ],
    "redo": [],
-   "result": null
+   "result": null,
+   "math_share_set": 90
   },
   {
    "date": "2026-12-04",
    "kind": "light",
    "learn": [],
-   "note": "Taper (Allie, Dec 1): under 1 hour, Easy and Medium only, to go in confident. Then logistics: Bluebook updated, laptop + charger, admission ticket, photo ID, TI-84 with fresh batteries, pencils, water, snack. Early bed.",
+   "note": "Taper, 90% Math / 10% English (Allie, Dec 2): under 1 hour, Easy and Medium only, 14 Math + 2 English to go in confident. Then logistics: Bluebook updated, laptop + charger, admission ticket, photo ID, TI-84 with fresh batteries, pencils, water, snack. Early bed.",
    "mix_override": [
     [
      "linf",
-     3,
+     4,
      "core"
     ],
     [
      "nlf",
-     3,
+     4,
      "core"
     ],
     [
      "nleq",
-     2,
+     3,
      "core"
     ],
     [
      "sys",
-     2,
+     3,
      "core"
     ],
     [
      "bound",
-     3,
+     1,
      "core"
     ],
     [
      "wic",
-     3,
+     1,
      "core"
     ]
    ],
-   "override_note": "Taper (Allie, Dec 1): under 1 hour, Easy and Medium only, to go in confident. Then logistics: Bluebook updated, laptop + charger, admission ticket, photo ID, TI-84 with fresh batteries, pencils, water, snack. Early bed.",
+   "override_note": "Taper, 90% Math / 10% English (Allie, Dec 2): under 1 hour, Easy and Medium only, 14 Math + 2 English to go in confident. Then logistics: Bluebook updated, laptop + charger, admission ticket, photo ID, TI-84 with fresh batteries, pencils, water, snack. Early bed.",
    "em": true,
    "no_redo": true,
    "focus": [
@@ -6681,7 +6599,7 @@
     "linf",
     "bound"
    ],
-   "math_share": 62,
+   "math_share": 88,
    "review": [],
    "label": "Fri Dec 4",
    "concepts": [
@@ -6946,75 +6864,76 @@
    "mix": [
     [
      "linf",
-     3,
+     4,
      "core"
     ],
     [
      "nlf",
-     3,
+     4,
      "core"
     ],
     [
      "nleq",
-     2,
+     3,
      "core"
     ],
     [
      "sys",
-     2,
+     3,
      "core"
     ],
     [
      "bound",
-     3,
+     1,
      "core"
     ],
     [
      "wic",
-     3,
+     1,
      "core"
     ]
    ],
    "mix_names": [
     [
      "Linear functions",
-     3,
+     4,
      "Math",
      "core"
     ],
     [
      "Nonlinear functions",
-     3,
+     4,
      "Math",
      "core"
     ],
     [
      "Nonlinear equations and systems",
-     2,
+     3,
      "Math",
      "core"
     ],
     [
      "Systems of two linear equations",
-     2,
+     3,
      "Math",
      "core"
     ],
     [
      "Boundaries (punctuation)",
-     3,
+     1,
      "English",
      "core"
     ],
     [
      "Words in context",
-     3,
+     1,
      "English",
      "core"
     ]
    ],
    "redo": [],
-   "result": null
+   "result": null,
+   "math_share_set": 88
   },
   {
    "date": "2026-12-05",
