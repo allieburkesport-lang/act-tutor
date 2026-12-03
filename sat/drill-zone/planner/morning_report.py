@@ -480,7 +480,19 @@ H = (f"<div style='{FA};color:#101C34;max-width:600px;margin:0 auto;-webkit-text
 import emailsafe
 # Dec 3 fix: declare UTF-8 and write every non-ASCII character as an HTML entity, so emojis, dots and dashes
 # show correctly whether the report is sent inline or as an attached .html file (no more "Ã‚Â·" / "ðŸ" garble)
+def compact(h):
+    """Dec 3: keep the email small enough to send INSIDE the email (not as an attachment) and under Gmail's ~100 KB clip.
+    Every inline style used 3+ times becomes a short class in one <style> block (Gmail, Apple Mail and iOS support this)."""
+    cnt = collections.Counter(re.findall(r"style='([^']*)'", h))
+    keep = [st for st, n in cnt.most_common() if n >= 2 and len(st) >= 12]
+    names = {st: 'c%d' % i for i, st in enumerate(keep)}
+    h = re.sub(r"style='([^']*)'", lambda m: f"class='{names[m.group(1)]}'" if m.group(1) in names else m.group(0), h)
+    h = re.sub(r"(class='c\d+') (class='(c\d+)')", lambda m: m.group(1)[:-1] + ' ' + m.group(3) + "'", h)
+    css = ''.join('.%s{%s}' % (names[st], st.strip(';').replace(';;', ';')) for st in keep)
+    h = h.replace(" role='presentation'", '').replace(" border='0'", '')
+    return css, h
+CSS, BODY = compact(emailsafe.fix(H))
 OUT = ("<!DOCTYPE html><html><head><meta charset='utf-8'><meta http-equiv='Content-Type' content='text/html; charset=utf-8'>"
-       "<meta name='viewport' content='width=device-width,initial-scale=1'><title>Patrick's SAT HELM Report</title></head>"
-       "<body style='margin:0;padding:0;background:#ffffff'>" + emailsafe.fix(H) + "</body></html>")
+       "<meta name='viewport' content='width=device-width,initial-scale=1'><title>Patrick's SAT HELM Report</title><style>" + CSS + "</style></head>"
+       "<body style='margin:0;padding:0;background:#ffffff'>" + BODY + "</body></html>")
 sys.stdout.write(OUT.encode('ascii', 'xmlcharrefreplace').decode('ascii') + "\n")
