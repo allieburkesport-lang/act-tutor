@@ -1,5 +1,6 @@
 # act-tutor
 ## HELM help rules (Allie, Nov 27 2026) — every change to SAT HELM must keep these
+- **Desmos first, always (Allie, Dec 3):** Patrick does NO math problems by hand. Every math question's help leads with the fastest Desmos method (Show me how opens with the audited Desmos setup from `desmos_setups`; the by-hand steps stay folded below). No "Fastest way · by hand" boxes and no "N/A - Faster by Hand" audit status: even a one-step calculation is typed into Desmos.
 - "Show me how" is the simplest test-day method, **never more than 4 steps** (sat.html `fewSteps` enforces it; shortcut versions: `mirrorSteps`, `expSteps`, `zeroSteps`, `halfSteps`).
 - Never tell Patrick that Desmos "can't" do a question. Say how to use Desmos for it.
 - Every Desmos line is explained, and the Desmos help must end on the answer, not an in-between number.

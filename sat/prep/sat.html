@@ -1046,7 +1046,7 @@ const REM_RULES=[
  [/(displays|shows)[^.?]*(constant|coefficient)/i,'Match the form: factored → x-intercepts; standard (ax² + bx + c) → y-intercept; vertex form → vertex / min / max.'],
  [/best fit|line of best fit/i,'Slope = change in y for each 1 unit of x. y-intercept = the value when x = 0.'],
  [/probability/i,'Probability = what you want ÷ the TOTAL. Add up the total carefully.'],
- [/in terms of|correctly shows [a-z] in terms/i,'Undo in reverse order: add/subtract first, then divide. Plug back in to check.'],
+ [/in terms of|correctly shows [a-z] in terms/i,'Desmos: give every letter a number (a = 2, b = 1), type the given equation to get the other letter, then type each choice. The one that gives back your number is the answer.'],
  [/cylinder|cone|sphere/i,'Volume formulas use the RADIUS. Given the diameter? Divide by 2 first.'],
  [/circle/i,'~Area = πr², circumference = 2πr. Are you given r or d? Is it asking for r or d?'],
  [/linear (function|model|relationship)|\bslope\b/i,'~Find the rate first: (change in y) ÷ (change in x). Watch the sign, then answer exactly what is asked.'],
@@ -1268,9 +1268,12 @@ function plugBox(q){try{if(!q.ch||q.ch.length<2)return '';const T=plain(q.q);if(
     return `<div class="box b-green"><div class="lab">Fastest way · plug in a number</div><div class="c">Pick <b>x = ${x}</b>. Work out the question's words with ${x}: you get <b>${f(r)}</b>. Now put ${x} into each choice: ${v.map((n,i)=>`<b>${'ABCD'[i]}</b> ${f(n)}`).join(' · ')}. Only <b>${'ABCD'[q.ans]}</b> gives ${f(r)}, so that's the answer.</div></div>`}
   return ''}catch(e){return ''}}
 /* The fastest way, from the audited Desmos help (qhelp.json): the exact lines to type + what to click/read (Allie, Nov 27) */
+/* Desmos first, always (Allie, Dec 3: "He's not doing any problems by hand"): the audited Desmos setup leads Show me how. */
+function dsetBox(q){const S=typeof DSET!=='undefined'&&DSET[q.id];if(!S||!S.how||!(S.ex||[]).length)return '';
+  return `<div class="box b-green"><div class="lab">Fastest way · Desmos</div><div class="c" data-frac>${esc(supTxt(S.how))}</div><button class="btn o sm" data-pan="desm" style="margin-top:8px">Show it in Desmos</button></div>`}
 function fastBox(q){const h=QH[q.id];if(!h)return '';const d=(h.d||[]).map(x=>String(x).replace(/^Type\s+/i,'')),note=h.n||'';
   if(!d.length&&!note)return '';
-  if(!d.length)return `<div class="box b-green"><div class="lab">Fastest way · by hand</div><div class="c" data-frac>${esc(supTxt(note))}</div></div>`;
+  if(!d.length)return '';if(false)return `<div class="box b-green"><div class="lab">Fastest way · by hand</div><div class="c" data-frac>${esc(supTxt(note))}</div></div>`;
   return `<div class="box b-green"><div class="lab">Fastest way · Desmos</div><div class="c">${d.map((x,i)=>/[A-Za-z]{4,}/.test(x.replace(/\b(mean|median|sqrt|stdev)\b/g,''))&&!/^y₁ ~/.test(x)?`<div style="margin:4px 0">${i+1}. ${esc(x)}</div>`:`<div style="margin:4px 0">${i+1}. Type <code style="font-size:17px">${esc(x)}</code></div>`).join('')}${note?`<div style="margin-top:8px" data-frac><b>${esc(supTxt(note))}</b></div>`:''}</div></div>`}
 function stepHTML(s,i,res,wf){const k=s.indexOf(': ');const head=k>0&&k<60?s.slice(0,k):'',body=k>0&&k<60?s.slice(k+2):s;
   return `<div class="step"><span class="n">${i+1}</span><div class="c">${head?`<b>${markCarry(head,i,res)}</b><br>`:''}${markCarry(body,i,res)}</div>${wf||''}</div>`}
@@ -1663,10 +1666,10 @@ function panelHTML(){const q=cur(),st=D.st[D.i],s=SK2[q.skill],k=UI.panel;
   const head=(t,sub)=>`<div class="ph"><div><div class="t hd">${t}</div><div class="s">${sub}</div></div><button class="x" aria-label="Close panel" data-pan="${k}">✕</button></div>`;
   if(k==='show'){ // Show me how (Allie, Nov 27): the FASTEST way first, in a few short lines; the by-hand steps stay folded until he asks
     const short=mirrorSteps(q)||expSteps(q)||zeroSteps(q)||halfSteps(q),steps=short||fewSteps(q.steps),res=carried(q,steps),math=s.sec==='Math';
-    const fast=math&&!short?fastBox(q):'',n=fast?Math.max(0,(st.shown||1)-1):Math.max(1,st.shown||1);
+    const fast=math?(dsetBox(q)||fastBox(q)):'',n=fast?Math.max(0,(st.shown||1)-1):Math.max(1,st.shown||1);
     const seen=new Set(),wfs=steps.map((x,i)=>math?whereFrom(q,x,i,seen):'');
     return head('Show me how',fast?'The fastest way first':'This question, step by step')+(typeof figFor==='function'?figFor(q):'')+(()=>{const t=tfFor(q.id);return t?`<div class="box b-yel"><div class="lab">Another way to see it · because you asked the tutor about this</div><div class="c">${t.another_way.map(x=>`<div style="margin-bottom:6px">${x}</div>`).join('')}</div></div>`:''})()+
-     (math?plugBox(q):'')+fast+steps.slice(0,n).map((x,i)=>stepHTML(x,i,res,wfs[i])).join('')+
+     fast+(math&&!fast?plugBox(q):'')+steps.slice(0,n).map((x,i)=>stepHTML(x,i,res,wfs[i])).join('')+
      (n<steps.length?`<button class="btn ${fast?'g ':''}" data-next="1" style="align-self:flex-start">${fast&&n===0?'Show the steps by hand':'Show the next step'} (${n+1} of ${steps.length})</button>`:(q.trap?`<div class="box b-red"><div class="lab">Trap</div><div class="c">${esc(supTxt(q.trap))}</div></div>`:''))+
      (math?'':`<div class="box b-blue"><div class="lab">Strategy</div><div class="c">${esc(q.tool)}</div></div>`);}
   if(k==='desm'){const h=QH[q.id]||{d:[],c:[]};const tab=UI.dtab||(UI.lpad===false?'pad':'d');
