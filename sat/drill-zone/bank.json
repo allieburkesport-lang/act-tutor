@@ -55074,6 +55074,443 @@
 "ok": 1
 },
 "src": "helm"
+},
+{
+"id": "bpx-33",
+"skill": "ratio",
+"diff": "E",
+"q": "A water tank held 9,350 gallons before a valve was opened. The valve stayed open for 32 minutes, and the tank held 2,630 gallons after it was closed. On average, about how many gallons drained from the tank each minute?",
+"tool": "By hand: subtract to get the amount drained, then divide by the minutes.",
+"steps": [
+"Amount drained: 9,350 − 2,630 = 6,720 gallons",
+"Per minute: 6,720 ÷ 32 = 210"
+],
+"trap": "Subtract FIRST. 9,350 ÷ 32 or 2,630 ÷ 32 uses the wrong amount.",
+"ch": [
+"82",
+"210",
+"292",
+"6,720"
+],
+"ans": 1,
+"find": {
+"opts": [
+"gallons per minute",
+"total gallons drained",
+"gallons left in the tank"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-34",
+"skill": "ratio",
+"diff": "E",
+"q": "Last month a store earned $18,000 from selling equally priced jackets and equally priced scarves. When j is the number of jackets sold and s is the number of scarves sold, the equation 600j + 250s = 18,000 represents this situation. The sale price of each scarf is how many dollars less than the sale price of each jacket?",
+"tool": "By hand: the numbers in front of j and s ARE the prices. Subtract them.",
+"steps": [
+"Each jacket costs $600 and each scarf costs $250",
+"600 − 250 = 350"
+],
+"trap": "Do not divide 18,000 by anything. The question asks for the DIFFERENCE in the two prices.",
+"grid": [
+"350"
+],
+"show": "350",
+"find": {
+"opts": [
+"the difference between the two prices",
+"the number of jackets sold",
+"the total earned"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-35",
+"skill": "area",
+"diff": "E",
+"q": "Square A has a perimeter that is one-fourth the perimeter of square B. If one side of square B is 12 inches long, what is the length, in inches, of one side of square A?",
+"tool": "By hand: perimeter of B, then one-fourth of it, then one side of A.",
+"steps": [
+"Perimeter of B: 4 × 12 = 48",
+"Perimeter of A: 48 ÷ 4 = 12, so one side of A is 12 ÷ 4 = 3"
+],
+"trap": "12 is square A's whole PERIMETER (and B's side). The question asks for one SIDE of A.",
+"ch": [
+"3",
+"4",
+"12",
+"48"
+],
+"ans": 0,
+"find": {
+"opts": [
+"one side of square A",
+"the perimeter of square A",
+"one side of square B"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-36",
+"skill": "lin2",
+"diff": "M",
+"q": "The equation 4x + 5y = −12 represents line p. Line q is obtained by shifting line p up 3 units in the xy-plane. The x-intercept of line q is (a, b). What is the value of a?",
+"tool": "Desmos: type 4x + 5(y − 3) = −12 (shifting UP 3 means y becomes y − 3) and click where it crosses the x-axis.",
+"steps": [
+"Shift up 3: replace y with y − 3, so 4x + 5(y − 3) = −12",
+"x-intercept means y = 0: 4x − 15 = −12, so 4x = 3 and x = 3/4"
+],
+"trap": "Up 3 means y − 3, not y + 3. And the x-intercept is where y = 0.",
+"grid": [
+"3/4",
+".75",
+"0.75"
+],
+"show": "3/4",
+"find": {
+"opts": [
+"the x-value where line q crosses the x-axis",
+"the y-intercept of line p",
+"the slope of line q"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-37",
+"skill": "linf",
+"diff": "M",
+"q": "The function f is defined by f(x) = 0.75x + m, where m is a constant. If f(40) = 50, what is the value of f(−20)?",
+"tool": "By hand: find m first, then plug in −20.",
+"steps": [
+"f(40) = 0.75(40) + m = 30 + m = 50, so m = 20",
+"f(−20) = 0.75(−20) + 20 = −15 + 20 = 5"
+],
+"trap": "You need m before you can find f(−20). −15 is only 0.75 × (−20); add m.",
+"ch": [
+"−35",
+"−15",
+"5",
+"35"
+],
+"ans": 2,
+"find": {
+"opts": [
+"f(−20)",
+"the value of m",
+"f(40)"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-38",
+"skill": "nlf",
+"diff": "H",
+"q": "A ball is thrown from a height of 36 feet above the ground and follows a quadratic path to reach a maximum height of 100 feet 4 seconds after it is thrown. The ball reaches a height of 84 feet q seconds after it is thrown. If the ball is in the air for r seconds, what is a possible value of q + r?",
+"tool": "Desmos: type h(t) = a(t − 4)² + 100 and h(0) = 36 to get a, then click where the graph meets y = 84 and y = 0.",
+"steps": [
+"Vertex (4, 100) and h(0) = 36: 16a + 100 = 36, so a = −4",
+"Height 84 at t = 2 or t = 6; it lands (height 0) at t = 9. So q + r = 2 + 9 = 11 or 6 + 9 = 15"
+],
+"trap": "The question asks for q + r, a SUM. Do not stop at q.",
+"grid": [
+"11",
+"15"
+],
+"show": "11 or 15",
+"find": {
+"opts": [
+"q + r (a sum)",
+"q only",
+"the maximum height"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-39",
+"skill": "nlf",
+"diff": "H",
+"q": "The function f(x) = a(2)<sup>x/3</sup> models the number of views a video receives x hours after the first count, where a is a positive constant. After how many minutes since the first count will the number of views increase by 700%?",
+"tool": "By hand: increase BY 700% means the views become 8 times as many. Then change hours to minutes.",
+"steps": [
+"Increase by 700% = 100% + 700% = 8 times as many, so 2<sup>x/3</sup> = 8 = 2³",
+"x/3 = 3, so x = 9 hours = 9 × 60 = 540 minutes"
+],
+"trap": "Two traps: \"increase BY 700%\" is × 8 (not × 7), and the answer must be in MINUTES.",
+"grid": [
+"540"
+],
+"show": "540",
+"find": {
+"opts": [
+"the time in minutes",
+"the time in hours",
+"the number of views"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-40",
+"skill": "lat",
+"diff": "H",
+"q": "Triangles PQR and STU are graphed in the xy-plane. Triangle PQR has vertices P, Q, and R at (0, 0), (0, 6), and (6, 0), respectively. Triangle STU has vertices S, T, and U at (0, 0), (0, 6 + k), and (6 + k, 0), respectively, where k is a positive constant. If the measure of ∠Q is x°, what is the measure of ∠U?",
+"tool": "By hand: both triangles have a right angle at the origin and two equal legs, so they have the same angles.",
+"steps": [
+"Both are right triangles with equal legs (6 and 6, then 6 + k and 6 + k), so they are similar",
+"∠U matches ∠R, and ∠R = 90 − x (the two small angles of a right triangle add to 90)"
+],
+"trap": "Adding k to BOTH legs does not change the angles. k is not in the answer.",
+"ch": [
+"(90 − x)°",
+"(90 + k)°",
+"(x − k)°",
+"(90 − (x + k))°"
+],
+"ans": 0,
+"find": {
+"opts": [
+"the measure of ∠U",
+"the length of TU",
+"the measure of ∠Q"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-41",
+"skill": "nlf",
+"diff": "H",
+"q": "Which of the following is true about the values of 3<sup>x</sup> and 5x + 3 for x &gt; 0?",
+"tool": "Desmos: graph y = 3^x and y = 5x + 3 and look at where they cross.",
+"steps": [
+"At x = 1: 3 < 8, so the line is higher first",
+"At x = 3: 27 > 18, so the exponential passes it after they cross at some x = g"
+],
+"trap": "An exponential starts lower but always overtakes a line. Check a small x AND a big x.",
+"ch": [
+"For all x &gt; 0, it is true that 3<sup>x</sup> &lt; 5x + 3.",
+"For all x &gt; 0, it is true that 3<sup>x</sup> &gt; 5x + 3.",
+"There is a constant g such that if 0 &lt; x &lt; g, then 3<sup>x</sup> &lt; 5x + 3, but if x &gt; g, then 3<sup>x</sup> &gt; 5x + 3.",
+"There is a constant g such that if 0 &lt; x &lt; g, then 3<sup>x</sup> &gt; 5x + 3, but if x &gt; g, then 3<sup>x</sup> &lt; 5x + 3."
+],
+"ans": 2,
+"find": {
+"opts": [
+"which graph is higher before and after they cross",
+"the y-intercepts",
+"the slope of the line"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-42",
+"skill": "area",
+"diff": "M",
+"q": "A square has a diagonal of length 12 units. What is the area, in square units, of the square?",
+"tool": "By hand: area of a square = diagonal² ÷ 2.",
+"steps": [
+"Area = diagonal² ÷ 2",
+"12² ÷ 2 = 144 ÷ 2 = 72"
+],
+"trap": "The diagonal is NOT a side. 144 treats it like a side.",
+"ch": [
+"36",
+"72",
+"85",
+"144"
+],
+"ans": 1,
+"find": {
+"opts": [
+"the area of the square",
+"the length of one side",
+"the perimeter"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-43",
+"skill": "ineq",
+"diff": "M",
+"q": "C = 65h + 40<br>The formula above gives the total cost C, in dollars, of renting a rehearsal room for h hours. The cost includes a one-time booking fee and an hourly charge. A band plans to rent the room for at least 3 hours but no more than 6 hours. Which inequality describes the possible total cost, in dollars?",
+"tool": "By hand: plug in the smallest and largest hours. Keep the + 40 fee both times.",
+"steps": [
+"h = 3: 65(3) + 40 = 235",
+"h = 6: 65(6) + 40 = 430, so 235 ≤ C ≤ 430"
+],
+"trap": "Do not drop the one-time fee. 195 and 390 forgot the + 40.",
+"ch": [
+"195 ≤ C ≤ 390",
+"235 ≤ C ≤ 430",
+"40 ≤ C ≤ 430",
+"105 ≤ C ≤ 390"
+],
+"ans": 1,
+"find": {
+"opts": [
+"the lowest and highest total cost",
+"the hourly charge",
+"the number of hours"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-44",
+"skill": "data1",
+"diff": "M",
+"q": "Data set R has 15 values. Data set S is created by adding 6 to each of the values in data set R. Which of the following correctly compares the ranges and the means of data sets R and S?",
+"tool": "Rule: adding the same number to every value moves the mean by that number; the range stays the same.",
+"steps": [
+"Range = biggest − smallest. Both go up 6, so the difference is the same",
+"Every value goes up 6, so the mean goes up 6"
+],
+"trap": "Shifting every value changes the mean, but NOT the range (the spread).",
+"ch": [
+"The range of data set S is greater than the range of data set R, and the mean of data set S is equal to the mean of data set R.",
+"The range of data set S is greater than the range of data set R, and the mean of data set S is greater than the mean of data set R.",
+"The range of data set S is equal to the range of data set R, and the mean of data set S is equal to the mean of data set R.",
+"The range of data set S is equal to the range of data set R, and the mean of data set S is greater than the mean of data set R."
+],
+"ans": 3,
+"find": {
+"opts": [
+"how the range and mean change",
+"the median only",
+"how many values there are"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-45",
+"skill": "lin2",
+"diff": "M",
+"q": "For the linear function g, k is a constant and g(x) = 9x + k. If g(0) = 84, what is the value of k?",
+"tool": "By hand: plug in 0. 9 × 0 = 0, so g(0) is just k.",
+"steps": [
+"g(0) = 9(0) + k = k",
+"So k = 84"
+],
+"trap": "Don't overthink it. When x = 0 the x-term disappears.",
+"grid": [
+"84"
+],
+"show": "84",
+"find": {
+"opts": [
+"the value of k",
+"the slope",
+"g(84)"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-46",
+"skill": "equiv",
+"diff": "H",
+"q": "<sup>3</sup>√(20n) · (<sup>6</sup>√(20n))<sup>3</sup><br>For what value of x is the given expression equivalent to (20n)<sup>15x</sup>, where n &gt; 1?",
+"tool": "By hand: a root is a fraction exponent. Add the exponents, then set them equal to 15x.",
+"steps": [
+"Cube root = exponent 1/3; (sixth root)³ = exponent 3/6 = 1/2",
+"1/3 + 1/2 = 5/6 = 15x, so x = 5/90 = 1/18"
+],
+"trap": "Multiplying same bases means ADD the exponents. Then solve 15x = 5/6 for x.",
+"grid": [
+"1/18",
+".0555",
+".0556",
+"0.0555",
+"0.0556"
+],
+"show": "1/18",
+"find": {
+"opts": [
+"the value of x",
+"the value of n",
+"the exponent 15x"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-47",
+"skill": "sys",
+"diff": "M",
+"q": "4(x + k) = 4y − 4k<br>One of the equations in a system of two linear equations is given, where k is a positive constant. The system has no solution. Which equation could be the second equation in this system?",
+"tool": "By hand: simplify the given equation to x − y = −2k. No solution = same left side, DIFFERENT right side.",
+"steps": [
+"Divide by 4: x + k = y − k, so x − y = −2k",
+"No solution needs x − y = (anything but −2k). 8x − 8y = −8k is x − y = −k: same slope, different line"
+],
+"trap": "8x − 8y = −16k is the SAME line (infinitely many solutions), not no solution.",
+"ch": [
+"8x − 8y = −16k",
+"8x − 8y = −8k",
+"8x + 8y = −16k",
+"8x + 8y = 8k"
+],
+"ans": 1,
+"find": {
+"opts": [
+"a parallel line that is not the same line",
+"the same line",
+"a line that crosses it once"
+],
+"ok": 0
+},
+"src": "helm"
+},
+{
+"id": "bpx-48",
+"skill": "lin1",
+"diff": "H",
+"q": "A driver travels an average of 120 miles each week. Her car averages 30 miles per gallon of gasoline. She wants to reduce her weekly gasoline spending by $9. If gasoline costs $3 per gallon, which equation can she use to find how many fewer miles, m, she should drive each week?",
+"tool": "By hand: dollars per mile = price ÷ miles per gallon = 3/30. Dollars saved = (3/30)m.",
+"steps": [
+"Each mile uses 1/30 gallon, which costs 3/30 dollars",
+"Saving $9: (3/30)m = 9"
+],
+"trap": "The equation is about the $9 saved, not the 120 miles. 120 is extra information.",
+"ch": [
+"(30/3)m = 9",
+"(3/30)m = 9",
+"(3/30)m = 120",
+"(30/3)m = 120"
+],
+"ans": 1,
+"find": {
+"opts": [
+"an equation for the dollars saved",
+"the total miles driven",
+"the gallons used"
+],
+"ok": 0
+},
+"src": "helm"
 }
 ]
 }

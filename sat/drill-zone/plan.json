@@ -31,7 +31,8 @@
   "Linear functions moved to 2026-12-03 (not practised on its day)",
   "15 unfinished questions from 2026-12-01 moved to 2026-12-02",
   "15 missed questions to redo today (133 missed in all)",
-  "21 unfinished Blueprint look-alikes moved to 2026-12-02"
+  "21 unfinished Blueprint look-alikes moved to 2026-12-02",
+  "16 look-alikes of his Practice Test 8 Math misses added first to 2026-12-02 (Allie, Dec 2 8:30 PM)"
  ],
  "skills": [
   {
@@ -5280,7 +5281,7 @@
    "date": "2026-12-02",
    "kind": "weak",
    "learn": [],
-   "note": "90% Math / 10% English (Allie, Dec 2). Blueprint full practice SAT today (in Blueprint). THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context). Upload the Blueprint score report: his misses come back as look-alikes. \u00b7 21 look-alikes of his Blueprint misses first",
+   "note": "90% Math / 10% English (Allie, Dec 2). Blueprint full practice SAT today (in Blueprint). THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context). Upload the Blueprint score report: his misses come back as look-alikes. \u00b7 37 look-alikes of his Blueprint misses first (16 new from tonight's Practice Test 8 Math misses, Allie Dec 2)",
    "mix_override": [
     [
      "nlf",
@@ -5736,7 +5737,7 @@
     "Nonlinear functions",
     "Boundaries (punctuation)"
    ],
-   "n_questions": 45,
+   "n_questions": 61,
    "mix": [
     [
      "nlf",
@@ -5830,6 +5831,22 @@
    ],
    "redo": [],
    "fix": [
+    "bpx-33",
+    "bpx-34",
+    "bpx-35",
+    "bpx-36",
+    "bpx-37",
+    "bpx-38",
+    "bpx-39",
+    "bpx-40",
+    "bpx-41",
+    "bpx-42",
+    "bpx-43",
+    "bpx-44",
+    "bpx-45",
+    "bpx-46",
+    "bpx-47",
+    "bpx-48",
     "bpx-22",
     "bpx-23",
     "linf-108",
