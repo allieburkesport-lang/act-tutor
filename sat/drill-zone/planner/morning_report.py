@@ -424,11 +424,12 @@ if n or bn or R:
         to = (f"{w['today']}% yesterday on {'HELM + Blueprint' if w['tbp'] else 'HELM'} ({w['tn']} question{'' if w['tn'] == 1 else 's'})" if w['bp'] is not None and w['today'] > w['bp']
               else f"{w['pu']}% on the follow-ups")
         lines.append(f"<b>{amp(nm(w['k']))}</b>: from {frm} to <b>{to}</b>.")
-    tot = sum(w['gain'] for w in WINS)
+    # Dec 3 fix: the total must add up only the categories named in the sentence (it used to add every category, e.g. +396)
     gw = [w for w in WINS if w['gain']]
+    tot = sum(w['gain'] for w in gw[:3])
     if gw:
         lines.append("Keep going and your score will lift: " + '; '.join(f"getting {amp(nm(w['k']))} to the 1300 level ({w['goal_r']} of {w['nq']} on the test) is worth about <b>+{w['gain']} points</b>" for w in gw[:3])
-                     + (f" — about <b>+{tot} points</b> together toward your 1300 goal." if len(gw) > 1 else " toward your 1300 goal."))
+                     + (f" — about <b>+{tot} points</b> from {'these two' if len(gw[:3]) == 2 else 'these three'} together toward your 1300 goal." if len(gw) > 1 else " toward your 1300 goal."))
     coach = (f"<div style='margin:12px 0 0;border-radius:14px;padding:13px 14px;background:#E7F5ED;border-left:6px solid #0C8E40'>"
              f"<div style='font-size:17px;font-weight:800;color:#087638;margin-bottom:4px'>💪 Patrick, great work</div>"
              f"<div style='font-size:15px;line-height:22px;color:#101C34'>{'<br>'.join(lines)}</div></div>")
@@ -477,4 +478,9 @@ foot = f"<div style='text-align:center;color:#66778B;font-size:12px;padding:10px
 H = (f"<div style='{FA};color:#101C34;max-width:600px;margin:0 auto;-webkit-text-size-adjust:100%'>{banner}{hero}"
      f"<div style='padding:12px 10px 0'>{day_html}{takeaway}{btn}{foot}</div></div>")
 import emailsafe
-print(emailsafe.fix(H))
+# Dec 3 fix: declare UTF-8 and write every non-ASCII character as an HTML entity, so emojis, dots and dashes
+# show correctly whether the report is sent inline or as an attached .html file (no more "Ã‚Â·" / "ðŸ" garble)
+OUT = ("<!DOCTYPE html><html><head><meta charset='utf-8'><meta http-equiv='Content-Type' content='text/html; charset=utf-8'>"
+       "<meta name='viewport' content='width=device-width,initial-scale=1'><title>Patrick's SAT HELM Report</title></head>"
+       "<body style='margin:0;padding:0;background:#ffffff'>" + emailsafe.fix(H) + "</body></html>")
+sys.stdout.write(OUT.encode('ascii', 'xmlcharrefreplace').decode('ascii') + "\n")
