@@ -718,8 +718,9 @@ function m1Run(sec,date,used){const S=seenIds(),out=[],near={E:['E','M','H'],M:[
     if(!q)q=pickOne(BANK.qs.filter(x=>SK2[x.skill]&&SK2[x.skill].sec===sec&&x.diff===df&&ok(x)),sk+k);if(q)out.push(q)});
   return out}
 const EMP=['M','E','M','M','E','M'];   // Easy/Medium days (Allie, Dec 1): drills that build Module 1 accuracy, no Hard
-// Even days (Allie, Dec 3): drills split evenly Easy / Medium / Hard like a real SAT Module 1 (replaces Easy/Medium-only days).
-const EVENP=['M','H','E','M','H','E'];
+// Module 1 mix days (Allie, Dec 3): drills match his two real Math Module 1s (Nov 29 + Dec 2): about 40% Easy, 40% Medium,
+// 20% Hard, so practice trains the hard-module route (replaces Easy/Medium-only days). plan.json flag: 'even'.
+const EVENP=['M','E','H','M','E'];
 function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):(qs=>order(qs,d.even?EVENP:d.em?EMP:null));const used=new Set(),qs=[],secs=[];const add=(list,label)=>list.forEach(q=>{if(q&&!used.has(q.id)){used.add(q.id);qs.push(q);secs.push(label)}});
   // Reopened past day (Allie, Nov 29): the questions he already answered that day count toward it; only the rest are new.
   // Only the answers from BEFORE the reopen count as 'Done earlier' (plan.json done_earlier = how many); answers he gives after the

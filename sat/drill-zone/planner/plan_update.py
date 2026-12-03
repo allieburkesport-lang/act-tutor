@@ -42,7 +42,7 @@ BASE = [
  ('2026-12-01','weak',[],"Focus skills he is weakest in right now · Also: download the exam in Bluebook and charge the laptop"),
  ('2026-12-02','weak',[],"Bluebook Practice Test 4: full test, timed, in the Bluebook app (the one official test he has never seen). Upload the score report and a follow-up set is added the same day."),  # Allie, Dec 1
  ('2026-12-03','weak',[],"Focus skills + mixed set at SAT pace"),
- ('2026-12-04','light',[],"Taper (Allie, Dec 3): under 1 hour, even Easy/Medium/Hard split · pack the bag, early bed"),
+ ('2026-12-04','light',[],"R&W Module 1 run, then taper in his Module 1 mix (Allie, Dec 3) · pack the bag, early bed"),
  ('2026-12-05','sat',[],"SAT · check in by 7:45 AM"),
 ]
 FOCUS = ['nlf', 'linf', 'nleq', 'lin2', 'bound', 'fss', 'trans', 'syn', 'wic']   # + Words in context (Allie, Nov 23)   # 4 Math + 4 Reading & Writing (Allie, Nov 23)
