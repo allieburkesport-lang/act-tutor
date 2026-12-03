@@ -718,7 +718,9 @@ function m1Run(sec,date,used){const S=seenIds(),out=[],near={E:['E','M','H'],M:[
     if(!q)q=pickOne(BANK.qs.filter(x=>SK2[x.skill]&&SK2[x.skill].sec===sec&&x.diff===df&&ok(x)),sk+k);if(q)out.push(q)});
   return out}
 const EMP=['M','E','M','M','E','M'];   // Easy/Medium days (Allie, Dec 1): drills that build Module 1 accuracy, no Hard
-function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):(qs=>order(qs,d.em?EMP:null));const used=new Set(),qs=[],secs=[];const add=(list,label)=>list.forEach(q=>{if(q&&!used.has(q.id)){used.add(q.id);qs.push(q);secs.push(label)}});
+// Even days (Allie, Dec 3): drills split evenly Easy / Medium / Hard like a real SAT Module 1 (replaces Easy/Medium-only days).
+const EVENP=['M','H','E','M','H','E'];
+function buildDay(d,all){tfAdd();const ord=all?(qs=>qs):(qs=>order(qs,d.even?EVENP:d.em?EMP:null));const used=new Set(),qs=[],secs=[];const add=(list,label)=>list.forEach(q=>{if(q&&!used.has(q.id)){used.add(q.id);qs.push(q);secs.push(label)}});
   // Reopened past day (Allie, Nov 29): the questions he already answered that day count toward it; only the rest are new.
   // Only the answers from BEFORE the reopen count as 'Done earlier' (plan.json done_earlier = how many); answers he gives after the
   // reopen are part of the reopened set, so the day's total stays at the planned size (fix Nov 30: Sat showed 111 of 152).
@@ -787,6 +789,14 @@ function startDay(date){const d=PLAN&&PLAN.days.find(x=>x.date===date);if(!d)ret
   {const S=seenIds(),T=new Set(dayLog(date).map(x=>x.id)),inRun=new Set(qs.map(q=>q.id));
    qs.forEach((q,k)=>{if(st[k].tried.length||!S.has(q.id)||T.has(q.id))return;const nx=order(BANK.qs.filter(x=>x.skill===q.skill&&!inRun.has(x.id)&&!S.has(x.id)))[0];
      if(nx){inRun.add(nx.id);qs[k]=nx;if(secs&&/^Redo/.test(secs[k]||''))secs[k]='Same kind as one you missed before'}})}
+  // Even-split switch (Allie, Dec 3): a day he already started keeps every answered question and the one he is on; only the drill
+  // questions he hasn't reached yet are swapped, once, for new unseen ones in the Easy/Medium/Hard split. Module 1 run and look-alikes stay.
+  if(d.even&&run&&!run.done&&qs.length&&!store.get('even_'+date+'_'+d.even,null)){const S=seenIds(),cur=at||(qs[st.findIndex(t=>!t.tried.length)]||{}).id,taken=new Set(qs.map(q=>q.id)),
+    isDrill=l=>!/^(Module 1 run|Targeted|Same kind|Done earlier|From your tutor)/.test(l||''),blocks={};
+    qs.forEach((q,k)=>{if(st[k].tried.length||q.id===cur||!isDrill(secs[k]))return;(blocks[q.skill]=blocks[q.skill]||[]).push(k)});
+    Object.entries(blocks).forEach(([sk,ks])=>{const mine=new Set(ks.map(k=>qs[k].id)),pool=order(BANK.qs.filter(x=>x.skill===sk&&(mine.has(x.id)||!taken.has(x.id))&&!S.has(x.id)),EVENP).slice(0,ks.length);
+      ks.forEach((k,j)=>{if(pool[j]){taken.add(pool[j].id);qs[k]=pool[j]}})});
+    store.set('even_'+date+'_'+d.even,1)}
   i=at&&qs.findIndex(q=>q.id===at)>=0?qs.findIndex(q=>q.id===at):st.findIndex(t=>!t.ok);if(i<0)i=qs.length-1;
   if(!qs.length){app().innerHTML=topbar('')+`<div class="end"><h1 class="hd">${esc(KIND[d.kind]||'')}</h1><p>${esc(d.note||'Nothing to drill today.')}</p><button class="btn" data-go="#/">Home</button></div>`;return}
   const lab=new Date(date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});

@@ -42,7 +42,7 @@ BASE = [
  ('2026-12-01','weak',[],"Focus skills he is weakest in right now · Also: download the exam in Bluebook and charge the laptop"),
  ('2026-12-02','weak',[],"Bluebook Practice Test 4: full test, timed, in the Bluebook app (the one official test he has never seen). Upload the score report and a follow-up set is added the same day."),  # Allie, Dec 1
  ('2026-12-03','weak',[],"Focus skills + mixed set at SAT pace"),
- ('2026-12-04','light',[],"Taper (Allie, Dec 1): under 1 hour, Easy and Medium only · pack the bag, early bed"),
+ ('2026-12-04','light',[],"Taper (Allie, Dec 3): under 1 hour, even Easy/Medium/Hard split · pack the bag, early bed"),
  ('2026-12-05','sat',[],"SAT · check in by 7:45 AM"),
 ]
 FOCUS = ['nlf', 'linf', 'nleq', 'lin2', 'bound', 'fss', 'trans', 'syn', 'wic']   # + Words in context (Allie, Nov 23)   # 4 Math + 4 Reading & Writing (Allie, Nov 23)
@@ -140,7 +140,7 @@ def main():
     # first attempts per skill (dashboard drills, review, official warm-up)
     dz = collections.defaultdict(lambda: [0, 0]); byday = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
     # Restarted days (Allie, Nov 21): keep reset_at/hold from the current plan; answers before the restart stay in skill totals but not in that day's result
-    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold', 'reopen', 'done_earlier', 'pt', 'fix', 'fix_rw', 'mix_override', 'override_note', 'm1', 'em', 'no_redo', 'math_share_set') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
+    try: KEEP = {d['date']: {k: d[k] for k in ('reset_at', 'hold', 'reopen', 'done_earlier', 'pt', 'fix', 'fix_rw', 'mix_override', 'override_note', 'm1', 'em', 'even', 'no_redo', 'math_share_set') if k in d} for d in json.load(open(os.path.join(DZ, 'plan.json')))['days']}
     except Exception: KEEP = {}
     # SAT rules (Allie, Nov 23): only the FIRST time he ever answers a question counts, and only if he opened no help before answering.
     seen_q = set(); HELM_COUNT_FROM = '2026-11-22'
