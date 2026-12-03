@@ -13,26 +13,21 @@
   ],
   "start": "2026-11-24"
  },
- "updated": "Wed Dec 2, 12:08 AM ET",
+ "updated": "Thu Dec 3, 12:08 AM ET",
  "online": true,
- "today": "2026-12-02",
+ "today": "2026-12-03",
  "test": "2026-12-05",
  "total_concepts": 29,
  "math": 19,
  "english": 10,
  "changes": [
-  "Transitions moved to 2026-12-02 (not practised on its day)",
-  "Nonlinear equations and systems moved to 2026-12-02 (not practised on its day)",
-  "Linear functions moved to 2026-12-02 (not practised on its day)",
-  "Linear equations in two variables moved to 2026-12-02 (not practised on its day)",
-  "Words in context moved to 2026-12-03 (not practised on its day)",
-  "Boundaries (punctuation) moved to 2026-12-03 (not practised on its day)",
-  "Rhetorical synthesis (notes) moved to 2026-12-03 (not practised on its day)",
+  "Transitions moved to 2026-12-03 (not practised on its day)",
+  "Nonlinear equations and systems moved to 2026-12-03 (not practised on its day)",
   "Linear functions moved to 2026-12-03 (not practised on its day)",
-  "15 unfinished questions from 2026-12-01 moved to 2026-12-02",
-  "15 missed questions to redo today (133 missed in all)",
-  "21 unfinished Blueprint look-alikes moved to 2026-12-02",
-  "16 look-alikes of his Practice Test 8 Math misses added first to 2026-12-02 (Allie, Dec 2 8:30 PM)"
+  "Linear equations in two variables moved to 2026-12-03 (not practised on its day)",
+  "13 unfinished questions from 2026-12-02 moved to 2026-12-03",
+  "15 missed questions to redo today (157 missed in all)",
+  "16 unfinished Blueprint look-alikes moved to 2026-12-03"
  ],
  "skills": [
   {
@@ -40,8 +35,8 @@
    "name": "Words in context",
    "sec": "English",
    "share": 15.7,
-   "acc": 60,
-   "tried": 87
+   "acc": 59,
+   "tried": 97
   },
   {
    "skill": "tsp",
@@ -49,23 +44,23 @@
    "sec": "English",
    "share": 8.7,
    "acc": 52,
-   "tried": 18
+   "tried": 20
   },
   {
    "skill": "cross",
    "name": "Cross-text connections",
    "sec": "English",
    "share": 2.0,
-   "acc": 43,
-   "tried": 7
+   "acc": 50,
+   "tried": 8
   },
   {
    "skill": "cid",
    "name": "Central ideas and details",
    "sec": "English",
    "share": 4.3,
-   "acc": 64,
-   "tried": 25
+   "acc": 62,
+   "tried": 29
   },
   {
    "skill": "coe",
@@ -73,143 +68,143 @@
    "sec": "English",
    "share": 13.5,
    "acc": 60,
-   "tried": 86
+   "tried": 95
   },
   {
    "skill": "inf",
    "name": "Inferences",
    "sec": "English",
    "share": 10.2,
-   "acc": 58,
-   "tried": 56
+   "acc": 59,
+   "tried": 60
   },
   {
    "skill": "bound",
    "name": "Boundaries (punctuation)",
    "sec": "English",
    "share": 12.4,
-   "acc": 45,
-   "tried": 95
+   "acc": 47,
+   "tried": 101
   },
   {
    "skill": "fss",
    "name": "Form, structure and sense",
    "sec": "English",
    "share": 9.4,
-   "acc": 51,
-   "tried": 79
+   "acc": 50,
+   "tried": 87
   },
   {
    "skill": "syn",
    "name": "Rhetorical synthesis (notes)",
    "sec": "English",
    "share": 13.1,
-   "acc": 69,
-   "tried": 33
+   "acc": 67,
+   "tried": 36
   },
   {
    "skill": "trans",
    "name": "Transitions",
    "sec": "English",
    "share": 10.7,
-   "acc": 57,
-   "tried": 80
+   "acc": 55,
+   "tried": 87
   },
   {
    "skill": "lin1",
    "name": "Linear equations in one variable",
    "sec": "Math",
    "share": 6.1,
-   "acc": 61,
-   "tried": 96
+   "acc": 62,
+   "tried": 101
   },
   {
    "skill": "lin2",
    "name": "Linear equations in two variables",
    "sec": "Math",
    "share": 7.0,
-   "acc": 69,
-   "tried": 54
+   "acc": 64,
+   "tried": 62
   },
   {
    "skill": "linf",
    "name": "Linear functions",
    "sec": "Math",
    "share": 10.5,
-   "acc": 56,
-   "tried": 109
+   "acc": 58,
+   "tried": 125
   },
   {
    "skill": "sys",
    "name": "Systems of two linear equations",
    "sec": "Math",
    "share": 7.0,
-   "acc": 70,
-   "tried": 41
+   "acc": 72,
+   "tried": 46
   },
   {
    "skill": "ineq",
    "name": "Linear inequalities",
    "sec": "Math",
    "share": 4.1,
-   "acc": 50,
-   "tried": 18
+   "acc": 47,
+   "tried": 23
   },
   {
    "skill": "equiv",
    "name": "Equivalent expressions",
    "sec": "Math",
    "share": 5.5,
-   "acc": 67,
-   "tried": 47
+   "acc": 66,
+   "tried": 53
   },
   {
    "skill": "nleq",
    "name": "Nonlinear equations and systems",
    "sec": "Math",
    "share": 10.0,
-   "acc": 62,
-   "tried": 100
+   "acc": 63,
+   "tried": 102
   },
   {
    "skill": "nlf",
    "name": "Nonlinear functions",
    "sec": "Math",
    "share": 16.8,
-   "acc": 59,
-   "tried": 208
+   "acc": 60,
+   "tried": 231
   },
   {
    "skill": "ratio",
    "name": "Ratios, rates, proportions and units",
    "sec": "Math",
    "share": 3.6,
-   "acc": 55,
-   "tried": 26
+   "acc": 57,
+   "tried": 33
   },
   {
    "skill": "pct",
    "name": "Percentages",
    "sec": "Math",
    "share": 3.6,
-   "acc": 69,
-   "tried": 35
+   "acc": 70,
+   "tried": 37
   },
   {
    "skill": "data1",
    "name": "One-variable data: center and spread",
    "sec": "Math",
    "share": 4.1,
-   "acc": 88,
-   "tried": 6
+   "acc": 62,
+   "tried": 11
   },
   {
    "skill": "data2",
    "name": "Two-variable data: models and scatterplots",
    "sec": "Math",
    "share": 3.6,
-   "acc": 39,
-   "tried": 22
+   "acc": 41,
+   "tried": 23
   },
   {
    "skill": "prob",
@@ -217,7 +212,7 @@
    "sec": "Math",
    "share": 1.8,
    "acc": 100,
-   "tried": 5
+   "tried": 6
   },
   {
    "skill": "infer",
@@ -240,32 +235,32 @@
    "name": "Area and volume",
    "sec": "Math",
    "share": 4.1,
-   "acc": 50,
-   "tried": 16
+   "acc": 42,
+   "tried": 25
   },
   {
    "skill": "lat",
    "name": "Lines, angles and triangles",
    "sec": "Math",
    "share": 5.0,
-   "acc": 59,
-   "tried": 22
+   "acc": 52,
+   "tried": 26
   },
   {
    "skill": "trig",
    "name": "Right triangles and trigonometry",
    "sec": "Math",
    "share": 3.4,
-   "acc": 70,
-   "tried": 12
+   "acc": 71,
+   "tried": 13
   },
   {
    "skill": "circ",
    "name": "Circles",
    "sec": "Math",
    "share": 3.4,
-   "acc": 64,
-   "tried": 15
+   "acc": 65,
+   "tried": 16
   }
  ],
  "days": [
@@ -281,8 +276,8 @@
    "status": "done",
    "focus": [
     "linf",
-    "data2",
     "lat",
+    "area",
     "bound"
    ],
    "math_share": 67,
@@ -292,11 +287,11 @@
      3
     ],
     [
-     "data2",
+     "lat",
      3
     ],
     [
-     "lat",
+     "area",
      3
     ],
     [
@@ -311,8 +306,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -337,8 +332,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -358,8 +353,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -390,7 +385,7 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/fss"
     }
    ],
-   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:linf.3,data2.3,lat.3,bound.3",
+   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:linf.3,lat.3,area.3,bound.3",
    "day_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/day/2026-11-19",
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-19",
    "review_names": [
@@ -399,11 +394,11 @@
      3
     ],
     [
-     "Two-variable data: models and scatterplots",
+     "Lines, angles and triangles",
      3
     ],
     [
-     "Lines, angles and triangles",
+     "Area and volume",
      3
     ],
     [
@@ -413,8 +408,8 @@
    ],
    "focus_names": [
     "Linear functions",
-    "Two-variable data: models and scatterplots",
     "Lines, angles and triangles",
+    "Area and volume",
     "Boundaries (punctuation)"
    ],
    "n_questions": 42,
@@ -437,12 +432,12 @@
    "note": "",
    "status": "not done",
    "focus": [
-    "nlf",
     "linf",
-    "data2",
+    "lat",
+    "area",
     "bound"
    ],
-   "math_share": 66,
+   "math_share": 67,
    "review": [
     [
      "fss",
@@ -450,7 +445,7 @@
     ],
     [
      "nlf",
-     3
+     2
     ],
     [
      "nleq",
@@ -461,7 +456,11 @@
      3
     ],
     [
-     "data2",
+     "lat",
+     3
+    ],
+    [
+     "area",
      3
     ],
     [
@@ -476,8 +475,8 @@
      "name": "Right triangles and trigonometry",
      "sec": "Math",
      "share": 3.4,
-     "acc": 70,
-     "tried": 12,
+     "acc": 71,
+     "tried": 13,
      "lessons": [
       {
        "id": "t3",
@@ -492,8 +491,8 @@
      "name": "Circles",
      "sec": "Math",
      "share": 3.4,
-     "acc": 64,
-     "tried": 15,
+     "acc": 65,
+     "tried": 16,
      "lessons": [
       {
        "id": "t3",
@@ -508,8 +507,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -520,7 +519,7 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/trans"
     }
    ],
-   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:fss.2,nlf.3,nleq.2,linf.3,data2.3,bound.3",
+   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:fss.2,nlf.2,nleq.2,linf.3,lat.3,area.3,bound.3",
    "day_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/day/2026-11-20",
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-20",
    "review_names": [
@@ -530,7 +529,7 @@
     ],
     [
      "Nonlinear functions",
-     3
+     2
     ],
     [
      "Nonlinear equations and systems",
@@ -541,7 +540,11 @@
      3
     ],
     [
-     "Two-variable data: models and scatterplots",
+     "Lines, angles and triangles",
+     3
+    ],
+    [
+     "Area and volume",
      3
     ],
     [
@@ -550,12 +553,12 @@
     ]
    ],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
-    "Two-variable data: models and scatterplots",
+    "Lines, angles and triangles",
+    "Area and volume",
     "Boundaries (punctuation)"
    ],
-   "n_questions": 46,
+   "n_questions": 48,
    "result": {
     "questions": 0,
     "first_try": 0,
@@ -589,12 +592,12 @@
    "reset_at": 1795281483496,
    "status": "not done",
    "focus": [
-    "nlf",
     "linf",
-    "data2",
+    "lat",
+    "area",
     "bound"
    ],
-   "math_share": 65,
+   "math_share": 66,
    "review": [
     [
      "fss",
@@ -606,7 +609,7 @@
     ],
     [
      "nlf",
-     3
+     2
     ],
     [
      "circ",
@@ -621,7 +624,11 @@
      3
     ],
     [
-     "data2",
+     "lat",
+     3
+    ],
+    [
+     "area",
      3
     ],
     [
@@ -636,8 +643,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -658,7 +665,7 @@
      "sec": "Math",
      "share": 1.8,
      "acc": 100,
-     "tried": 5,
+     "tried": 6,
      "lessons": [
       {
        "id": "d2",
@@ -673,8 +680,8 @@
      "name": "Central ideas and details",
      "sec": "English",
      "share": 4.3,
-     "acc": 64,
-     "tried": 25,
+     "acc": 62,
+     "tried": 29,
      "lessons": [
       {
        "id": "r2",
@@ -685,7 +692,7 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/cid"
     }
    ],
-   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:fss.2,trans.2,nlf.3,circ.2,trig.2,linf.3,data2.3,bound.3",
+   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:fss.2,trans.2,nlf.2,circ.2,trig.2,linf.3,lat.3,area.3,bound.3",
    "day_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/day/2026-11-21",
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-21",
    "review_names": [
@@ -699,7 +706,7 @@
     ],
     [
      "Nonlinear functions",
-     3
+     2
     ],
     [
      "Circles",
@@ -714,7 +721,11 @@
      3
     ],
     [
-     "Two-variable data: models and scatterplots",
+     "Lines, angles and triangles",
+     3
+    ],
+    [
+     "Area and volume",
      3
     ],
     [
@@ -723,12 +734,12 @@
     ]
    ],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
-    "Two-variable data: models and scatterplots",
+    "Lines, angles and triangles",
+    "Area and volume",
     "Boundaries (punctuation)"
    ],
-   "n_questions": 50,
+   "n_questions": 52,
    "result": {
     "questions": 0,
     "first_try": 0,
@@ -761,16 +772,16 @@
    "note": "",
    "status": "partly",
    "focus": [
-    "nlf",
     "linf",
-    "data2",
-    "fss"
+    "lat",
+    "area",
+    "wic"
    ],
-   "math_share": 68,
+   "math_share": 67,
    "review": [
     [
      "fss",
-     3
+     2
     ],
     [
      "trans",
@@ -778,7 +789,11 @@
     ],
     [
      "nlf",
-     3
+     2
+    ],
+    [
+     "cid",
+     1
     ],
     [
      "nleq",
@@ -789,23 +804,27 @@
      2
     ],
     [
-     "cid",
-     1
-    ],
-    [
      "trig",
      2
     ],
     [
      "prob",
-     2
+     1
     ],
     [
      "linf",
      3
     ],
     [
-     "data2",
+     "lat",
+     3
+    ],
+    [
+     "area",
+     3
+    ],
+    [
+     "wic",
      3
     ]
    ],
@@ -816,8 +835,8 @@
      "name": "Ratios, rates, proportions and units",
      "sec": "Math",
      "share": 3.6,
-     "acc": 55,
-     "tried": 26,
+     "acc": 57,
+     "tried": 33,
      "lessons": [
       {
        "id": "a6",
@@ -832,8 +851,8 @@
      "name": "Percentages",
      "sec": "Math",
      "share": 3.6,
-     "acc": 69,
-     "tried": 35,
+     "acc": 70,
+     "tried": 37,
      "lessons": [
       {
        "id": "m2",
@@ -848,8 +867,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -870,13 +889,13 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/bound"
     }
    ],
-   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:fss.3,trans.2,nlf.3,nleq.2,circ.2,cid.1,trig.2,prob.2,linf.3,data2.3",
+   "review_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/review:fss.2,trans.2,nlf.2,cid.1,nleq.2,circ.2,trig.2,prob.1,linf.3,lat.3,area.3,wic.3",
    "day_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/day/2026-11-22",
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-22",
    "review_names": [
     [
      "Form, structure and sense",
-     3
+     2
     ],
     [
      "Transitions",
@@ -884,7 +903,11 @@
     ],
     [
      "Nonlinear functions",
-     3
+     2
+    ],
+    [
+     "Central ideas and details",
+     1
     ],
     [
      "Nonlinear equations and systems",
@@ -895,33 +918,37 @@
      2
     ],
     [
-     "Central ideas and details",
-     1
-    ],
-    [
      "Right triangles and trigonometry",
      2
     ],
     [
      "Probability and conditional probability",
-     2
+     1
     ],
     [
      "Linear functions",
      3
     ],
     [
-     "Two-variable data: models and scatterplots",
+     "Lines, angles and triangles",
+     3
+    ],
+    [
+     "Area and volume",
+     3
+    ],
+    [
+     "Words in context",
      3
     ]
    ],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
-    "Two-variable data: models and scatterplots",
-    "Form, structure and sense"
+    "Lines, angles and triangles",
+    "Area and volume",
+    "Words in context"
    ],
-   "n_questions": 53,
+   "n_questions": 56,
    "result": {
     "questions": 84,
     "first_try": 39,
@@ -1035,9 +1062,9 @@
    "reset_at": 1795458543595,
    "status": "not done",
    "focus": [
-    "nlf",
-    "data2",
     "lat",
+    "area",
+    "ineq",
     "bound"
    ],
    "math_share": 67,
@@ -1049,8 +1076,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -1075,8 +1102,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -1096,8 +1123,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -1117,8 +1144,8 @@
      "name": "Linear equations in two variables",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 64,
+     "tried": 62,
      "lessons": [
       {
        "id": "t1",
@@ -1133,8 +1160,8 @@
      "name": "Lines, angles and triangles",
      "sec": "Math",
      "share": 5.0,
-     "acc": 59,
-     "tried": 22,
+     "acc": 52,
+     "tried": 26,
      "lessons": [
       {
        "id": "e2",
@@ -1149,8 +1176,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -1170,8 +1197,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -1196,8 +1223,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -1212,8 +1239,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -1228,8 +1255,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -1264,8 +1291,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -1280,8 +1307,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -1297,9 +1324,9 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-23",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
-    "Two-variable data: models and scatterplots",
     "Lines, angles and triangles",
+    "Area and volume",
+    "Linear inequalities",
     "Boundaries (punctuation)"
    ],
    "n_questions": 50,
@@ -1512,7 +1539,7 @@
    "status": "partly",
    "focus": [
     "linf",
-    "fss"
+    "wic"
    ],
    "math_share": 45,
    "review": [],
@@ -1523,8 +1550,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -1549,8 +1576,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -1570,8 +1597,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -1591,8 +1618,8 @@
      "name": "Lines, angles and triangles",
      "sec": "Math",
      "share": 5.0,
-     "acc": 59,
-     "tried": 22,
+     "acc": 52,
+     "tried": 26,
      "lessons": [
       {
        "id": "e2",
@@ -1607,8 +1634,8 @@
      "name": "Linear equations in two variables",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 64,
+     "tried": 62,
      "lessons": [
       {
        "id": "t1",
@@ -1623,8 +1650,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -1644,8 +1671,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -1660,8 +1687,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -1686,8 +1713,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -1702,8 +1729,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -1738,8 +1765,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -1754,8 +1781,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -1772,7 +1799,7 @@
    "review_names": [],
    "focus_names": [
     "Linear functions",
-    "Form, structure and sense"
+    "Words in context"
    ],
    "n_questions": 50,
    "mix": [
@@ -1987,10 +2014,9 @@
    "note": "Focus set: biggest point-losers first, each category in a row",
    "status": "not done",
    "focus": [
-    "nlf",
     "bound"
    ],
-   "math_share": 45,
+   "math_share": 47,
    "review": [],
    "label": "Wed Nov 25",
    "concepts": [
@@ -1999,8 +2025,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -2025,8 +2051,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -2046,8 +2072,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -2067,8 +2093,8 @@
      "name": "Lines, angles and triangles",
      "sec": "Math",
      "share": 5.0,
-     "acc": 59,
-     "tried": 22,
+     "acc": 52,
+     "tried": 26,
      "lessons": [
       {
        "id": "e2",
@@ -2083,8 +2109,8 @@
      "name": "Linear equations in two variables",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 64,
+     "tried": 62,
      "lessons": [
       {
        "id": "t1",
@@ -2099,8 +2125,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -2120,8 +2146,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -2136,8 +2162,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -2162,8 +2188,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -2178,8 +2204,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -2214,8 +2240,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -2230,8 +2256,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -2247,7 +2273,6 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-25",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
     "Boundaries (punctuation)"
    ],
    "n_questions": 50,
@@ -2463,11 +2488,10 @@
    "note": "Focus set: biggest point-losers first, each category in a row",
    "status": "done",
    "focus": [
-    "nlf",
     "linf",
     "bound"
    ],
-   "math_share": 62,
+   "math_share": 60,
    "review": [],
    "label": "Thu Nov 26",
    "concepts": [
@@ -2476,8 +2500,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -2502,8 +2526,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -2523,8 +2547,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -2544,8 +2568,8 @@
      "name": "Linear equations in two variables",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 64,
+     "tried": 62,
      "lessons": [
       {
        "id": "t1",
@@ -2560,8 +2584,8 @@
      "name": "Lines, angles and triangles",
      "sec": "Math",
      "share": 5.0,
-     "acc": 59,
-     "tried": 22,
+     "acc": 52,
+     "tried": 26,
      "lessons": [
       {
        "id": "e2",
@@ -2576,8 +2600,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -2597,8 +2621,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -2613,8 +2637,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -2639,8 +2663,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -2655,8 +2679,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -2691,8 +2715,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -2707,8 +2731,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -2724,7 +2748,6 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-26",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
     "Boundaries (punctuation)"
    ],
@@ -2933,11 +2956,10 @@
    "note": "Focus set: biggest point-losers first, each category in a row",
    "status": "done",
    "focus": [
-    "nlf",
     "linf",
     "bound"
    ],
-   "math_share": 62,
+   "math_share": 60,
    "review": [],
    "label": "Fri Nov 27",
    "concepts": [
@@ -2946,8 +2968,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -2972,8 +2994,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -2993,8 +3015,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -3014,8 +3036,8 @@
      "name": "Linear equations in two variables",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 64,
+     "tried": 62,
      "lessons": [
       {
        "id": "t1",
@@ -3030,8 +3052,8 @@
      "name": "Lines, angles and triangles",
      "sec": "Math",
      "share": 5.0,
-     "acc": 59,
-     "tried": 22,
+     "acc": 52,
+     "tried": 26,
      "lessons": [
       {
        "id": "e2",
@@ -3046,8 +3068,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -3067,8 +3089,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -3083,8 +3105,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -3119,8 +3141,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -3136,7 +3158,6 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-27",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
     "Boundaries (punctuation)"
    ],
@@ -3350,11 +3371,10 @@
    "done_earlier": 34,
    "status": "done",
    "focus": [
-    "nlf",
     "linf",
     "bound"
    ],
-   "math_share": 62,
+   "math_share": 60,
    "review": [],
    "label": "Sat Nov 28",
    "concepts": [
@@ -3363,8 +3383,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -3389,8 +3409,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -3410,8 +3430,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -3431,8 +3451,8 @@
      "name": "Systems of two linear equations",
      "sec": "Math",
      "share": 7.0,
-     "acc": 70,
-     "tried": 41,
+     "acc": 72,
+     "tried": 46,
      "lessons": [
       {
        "id": "a2",
@@ -3447,8 +3467,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -3468,8 +3488,8 @@
      "name": "Linear equations in two variables",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 64,
+     "tried": 62,
      "lessons": [
       {
        "id": "t1",
@@ -3484,8 +3504,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -3500,8 +3520,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -3526,8 +3546,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -3542,8 +3562,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -3558,8 +3578,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -3595,7 +3615,6 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-28",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
     "Boundaries (punctuation)"
    ],
@@ -3831,9 +3850,8 @@
    },
    "status": "done",
    "focus": [
-    "nlf",
     "linf",
-    "fss"
+    "wic"
    ],
    "math_share": 53,
    "review": [],
@@ -3844,8 +3862,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -3870,8 +3888,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -3891,8 +3909,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -3912,8 +3930,8 @@
      "name": "Systems of two linear equations",
      "sec": "Math",
      "share": 7.0,
-     "acc": 70,
-     "tried": 41,
+     "acc": 72,
+     "tried": 46,
      "lessons": [
       {
        "id": "a2",
@@ -3928,8 +3946,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -3949,8 +3967,8 @@
      "name": "Linear equations in two variables",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 64,
+     "tried": 62,
      "lessons": [
       {
        "id": "t1",
@@ -3965,8 +3983,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -3981,8 +3999,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -4007,8 +4025,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -4023,8 +4041,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -4039,8 +4057,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -4075,8 +4093,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -4092,7 +4110,7 @@
      "sec": "English",
      "share": 13.5,
      "acc": 60,
-     "tried": 86,
+     "tried": 95,
      "lessons": [
       {
        "id": "r4",
@@ -4108,7 +4126,7 @@
      "sec": "English",
      "share": 8.7,
      "acc": 52,
-     "tried": 18,
+     "tried": 20,
      "lessons": [
       {
        "id": "r5",
@@ -4123,8 +4141,8 @@
      "name": "Cross-text connections",
      "sec": "English",
      "share": 2.0,
-     "acc": 43,
-     "tried": 7,
+     "acc": 50,
+     "tried": 8,
      "lessons": [
       {
        "id": "r5",
@@ -4140,9 +4158,8 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-11-29",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
-    "Form, structure and sense"
+    "Words in context"
    ],
    "n_questions": 104,
    "mix": [
@@ -4457,8 +4474,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -4483,8 +4500,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -4504,8 +4521,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -4525,8 +4542,8 @@
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -4546,8 +4563,8 @@
      "name": "Systems of two linear equations",
      "sec": "Math",
      "share": 7.0,
-     "acc": 70,
-     "tried": 41,
+     "acc": 72,
+     "tried": 46,
      "lessons": [
       {
        "id": "a2",
@@ -4562,8 +4579,8 @@
      "name": "Lines, angles and triangles",
      "sec": "Math",
      "share": 5.0,
-     "acc": 59,
-     "tried": 22,
+     "acc": 52,
+     "tried": 26,
      "lessons": [
       {
        "id": "e2",
@@ -4578,8 +4595,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -4594,8 +4611,8 @@
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -4610,8 +4627,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -4627,7 +4644,7 @@
      "sec": "English",
      "share": 13.5,
      "acc": 60,
-     "tried": 86,
+     "tried": 95,
      "lessons": [
       {
        "id": "r4",
@@ -4642,8 +4659,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -4679,7 +4696,7 @@
      "sec": "English",
      "share": 8.7,
      "acc": 52,
-     "tried": 18,
+     "tried": 20,
      "lessons": [
       {
        "id": "r5",
@@ -4694,8 +4711,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -4720,8 +4737,8 @@
      "name": "Rhetorical synthesis (notes)",
      "sec": "English",
      "share": 13.1,
-     "acc": 69,
-     "tried": 33,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
        "id": "r6",
@@ -5052,11 +5069,10 @@
    "no_redo": true,
    "status": "done",
    "focus": [
-    "nlf",
     "linf",
     "bound"
    ],
-   "math_share": 62,
+   "math_share": 60,
    "review": [],
    "label": "Tue Dec 1",
    "concepts": [
@@ -5065,8 +5081,8 @@
      "name": "Lines, angles and triangles",
      "sec": "Math",
      "share": 5.0,
-     "acc": 59,
-     "tried": 22,
+     "acc": 52,
+     "tried": 26,
      "lessons": [
       {
        "id": "e2",
@@ -5081,8 +5097,8 @@
      "name": "Two-variable data: models and scatterplots",
      "sec": "Math",
      "share": 3.6,
-     "acc": 39,
-     "tried": 22,
+     "acc": 41,
+     "tried": 23,
      "lessons": [
       {
        "id": "d3",
@@ -5097,8 +5113,8 @@
      "name": "Area and volume",
      "sec": "Math",
      "share": 4.1,
-     "acc": 50,
-     "tried": 16,
+     "acc": 42,
+     "tried": 25,
      "lessons": [
       {
        "id": "t3",
@@ -5118,8 +5134,8 @@
      "name": "Circles",
      "sec": "Math",
      "share": 3.4,
-     "acc": 64,
-     "tried": 15,
+     "acc": 65,
+     "tried": 16,
      "lessons": [
       {
        "id": "t3",
@@ -5135,7 +5151,7 @@
      "sec": "English",
      "share": 13.5,
      "acc": 60,
-     "tried": 86,
+     "tried": 95,
      "lessons": [
       {
        "id": "r4",
@@ -5150,8 +5166,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -5166,8 +5182,8 @@
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -5183,7 +5199,6 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-12-01",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
     "Boundaries (punctuation)"
    ],
@@ -5281,7 +5296,46 @@
    "date": "2026-12-02",
    "kind": "weak",
    "learn": [],
-   "note": "90% Math / 10% English (Allie, Dec 2). Blueprint full practice SAT today (in Blueprint). THEN 24 Easy/Medium questions: 20 Math on his biggest point-losers + 4 English (punctuation, words in context). Upload the Blueprint score report: his misses come back as look-alikes. \u00b7 37 look-alikes of his Blueprint misses first (16 new from tonight's Practice Test 8 Math misses, Allie Dec 2)",
+   "note": "Focus set: biggest point-losers first, each category in a row \u00b7 37 look-alikes of his Blueprint misses first",
+   "fix": [
+    "bpx-33",
+    "bpx-34",
+    "bpx-35",
+    "bpx-36",
+    "bpx-37",
+    "bpx-38",
+    "bpx-39",
+    "bpx-40",
+    "bpx-41",
+    "bpx-42",
+    "bpx-43",
+    "bpx-44",
+    "bpx-45",
+    "bpx-46",
+    "bpx-47",
+    "bpx-48",
+    "bpx-22",
+    "bpx-23",
+    "linf-108",
+    "linf-114",
+    "bpx-19",
+    "bpx-20",
+    "bpx-21",
+    "bpx-24",
+    "bpx-25",
+    "bpx-30",
+    "nlf-21",
+    "bpx-28",
+    "bpx-29",
+    "bpx-26",
+    "bpx-27",
+    "ratio-19",
+    "ratio-41",
+    "ineq-11",
+    "ineq-27",
+    "bpx-31",
+    "bpx-32"
+   ],
    "mix_override": [
     [
      "nlf",
@@ -5323,17 +5377,13 @@
    "m1": [],
    "em": true,
    "no_redo": true,
-   "carried": [
-    "trans",
-    "nleq",
-    "linf",
-    "lin2"
-   ],
+   "math_share_set": 91,
+   "status": "done",
    "focus": [
-    "nlf",
+    "linf",
     "bound"
    ],
-   "math_share": 91,
+   "math_share": 60,
    "review": [],
    "label": "Wed Dec 2",
    "concepts": [
@@ -5342,8 +5392,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -5368,8 +5418,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -5389,8 +5439,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -5406,97 +5456,12 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/nleq"
     },
     {
-     "skill": "lin1",
-     "name": "Linear equations in one variable",
-     "sec": "Math",
-     "share": 6.1,
-     "acc": 61,
-     "tried": 96,
-     "lessons": [
-      {
-       "id": "m1",
-       "title": "Define FIND",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin1"
-      },
-      {
-       "id": "m4",
-       "title": "Verify",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin1"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin1"
-    },
-    {
-     "skill": "lat",
-     "name": "Lines, angles and triangles",
-     "sec": "Math",
-     "share": 5.0,
-     "acc": 59,
-     "tried": 22,
-     "lessons": [
-      {
-       "id": "e2",
-       "title": "Angles",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lat"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lat"
-    },
-    {
-     "skill": "lin2",
-     "name": "Linear equations in two variables",
-     "sec": "Math",
-     "share": 7.0,
-     "acc": 69,
-     "tried": 54,
-     "lessons": [
-      {
-       "id": "t1",
-       "title": "Lines and slope",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin2"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin2"
-    },
-    {
-     "skill": "data2",
-     "name": "Two-variable data: models and scatterplots",
-     "sec": "Math",
-     "share": 3.6,
-     "acc": 39,
-     "tried": 22,
-     "lessons": [
-      {
-       "id": "d3",
-       "title": "Scatterplots",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/data2"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/data2"
-    },
-    {
-     "skill": "circ",
-     "name": "Circles",
-     "sec": "Math",
-     "share": 3.4,
-     "acc": 64,
-     "tried": 15,
-     "lessons": [
-      {
-       "id": "t3",
-       "title": "Circles, volume, trig",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/circ"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/circ"
-    },
-    {
      "skill": "sys",
      "name": "Systems of two linear equations",
      "sec": "Math",
      "share": 7.0,
-     "acc": 70,
-     "tried": 41,
+     "acc": 72,
+     "tried": 46,
      "lessons": [
       {
        "id": "a2",
@@ -5507,76 +5472,28 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/sys"
     },
     {
-     "skill": "ineq",
-     "name": "Linear inequalities",
-     "sec": "Math",
-     "share": 4.1,
-     "acc": 50,
-     "tried": 18,
-     "lessons": [
-      {
-       "id": "a5",
-       "title": "Inequalities",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/ineq"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/ineq"
-    },
-    {
-     "skill": "pct",
-     "name": "Percentages",
+     "skill": "data2",
+     "name": "Two-variable data: models and scatterplots",
      "sec": "Math",
      "share": 3.6,
-     "acc": 69,
-     "tried": 35,
+     "acc": 41,
+     "tried": 23,
      "lessons": [
       {
-       "id": "m2",
-       "title": "Trap words",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/pct"
+       "id": "d3",
+       "title": "Scatterplots",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/data2"
       }
      ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/pct"
-    },
-    {
-     "skill": "trig",
-     "name": "Right triangles and trigonometry",
-     "sec": "Math",
-     "share": 3.4,
-     "acc": 70,
-     "tried": 12,
-     "lessons": [
-      {
-       "id": "t3",
-       "title": "Circles, volume, trig",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/trig"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/trig"
-    },
-    {
-     "skill": "wic",
-     "name": "Words in context",
-     "sec": "English",
-     "share": 15.7,
-     "acc": 60,
-     "tried": 87,
-     "lessons": [
-      {
-       "id": "r1",
-       "title": "Words in context",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/wic"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/wic"
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/data2"
     },
     {
      "skill": "bound",
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -5597,136 +5514,20 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/bound"
     },
     {
-     "skill": "coe",
-     "name": "Command of evidence (text and data)",
+     "skill": "wic",
+     "name": "Words in context",
      "sec": "English",
-     "share": 13.5,
-     "acc": 60,
-     "tried": 86,
+     "share": 15.7,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
-       "id": "r4",
-       "title": "Evidence",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/coe"
+       "id": "r1",
+       "title": "Words in context",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/wic"
       }
      ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/coe"
-    },
-    {
-     "skill": "syn",
-     "name": "Rhetorical synthesis (notes)",
-     "sec": "English",
-     "share": 13.1,
-     "acc": 69,
-     "tried": 33,
-     "lessons": [
-      {
-       "id": "r6",
-       "title": "Notes questions",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/syn"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
-    },
-    {
-     "skill": "fss",
-     "name": "Form, structure and sense",
-     "sec": "English",
-     "share": 9.4,
-     "acc": 51,
-     "tried": 79,
-     "lessons": [
-      {
-       "id": "s3",
-       "title": "Apostrophes",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
-      },
-      {
-       "id": "s5",
-       "title": "Subject X-ray",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
-      },
-      {
-       "id": "g1",
-       "title": "Modifiers",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
-      },
-      {
-       "id": "g2",
-       "title": "Lists",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
-      },
-      {
-       "id": "g3",
-       "title": "Verb tense",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/fss"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/fss"
-    },
-    {
-     "skill": "trans",
-     "name": "Transitions",
-     "sec": "English",
-     "share": 10.7,
-     "acc": 57,
-     "tried": 80,
-     "lessons": [
-      {
-       "id": "s6",
-       "title": "CARE transitions",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/trans"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/trans"
-    },
-    {
-     "skill": "tsp",
-     "name": "Text structure and purpose",
-     "sec": "English",
-     "share": 8.7,
-     "acc": 52,
-     "tried": 18,
-     "lessons": [
-      {
-       "id": "r5",
-       "title": "Purpose + two texts",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/tsp"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/tsp"
-    },
-    {
-     "skill": "cross",
-     "name": "Cross-text connections",
-     "sec": "English",
-     "share": 2.0,
-     "acc": 43,
-     "tried": 7,
-     "lessons": [
-      {
-       "id": "r5",
-       "title": "Purpose + two texts",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/cross"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/cross"
-    },
-    {
-     "skill": "cid",
-     "name": "Central ideas and details",
-     "sec": "English",
-     "share": 4.3,
-     "acc": 64,
-     "tried": 25,
-     "lessons": [
-      {
-       "id": "r2",
-       "title": "Main idea",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/cid"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/cid"
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/wic"
     }
    ],
    "review_url": "",
@@ -5734,7 +5535,7 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-12-02",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
+    "Linear functions",
     "Boundaries (punctuation)"
    ],
    "n_questions": 61,
@@ -5775,16 +5576,6 @@
      "core"
     ]
    ],
-   "carried_q": {
-    "lat": 1,
-    "data2": 1,
-    "area": 1,
-    "circ": 1,
-    "coe": 4,
-    "wic": 4,
-    "inf": 3
-   },
-   "carried_from": "2026-12-01",
    "mix_names": [
     [
      "Nonlinear functions",
@@ -5829,54 +5620,64 @@
      "core"
     ]
    ],
-   "redo": [],
-   "fix": [
-    "bpx-33",
-    "bpx-34",
-    "bpx-35",
-    "bpx-36",
-    "bpx-37",
-    "bpx-38",
-    "bpx-39",
-    "bpx-40",
-    "bpx-41",
-    "bpx-42",
-    "bpx-43",
-    "bpx-44",
-    "bpx-45",
-    "bpx-46",
-    "bpx-47",
-    "bpx-48",
-    "bpx-22",
-    "bpx-23",
-    "linf-108",
-    "linf-114",
-    "bpx-19",
-    "bpx-20",
-    "bpx-21",
-    "bpx-24",
-    "bpx-25",
-    "bpx-30",
-    "nlf-21",
-    "bpx-28",
-    "bpx-29",
-    "bpx-26",
-    "bpx-27",
-    "ratio-19",
-    "ratio-41",
-    "ineq-11",
-    "ineq-27",
-    "bpx-31",
-    "bpx-32"
-   ],
-   "result": null,
-   "math_share_set": 91
+   "result": {
+    "questions": 53,
+    "first_try": 30,
+    "pct": 57,
+    "lessons": 0,
+    "by_skill": {
+     "Ratios, rates, proportions and units": [
+      4,
+      3
+     ],
+     "Area and volume": [
+      6,
+      2
+     ],
+     "Linear equations in two variables": [
+      5,
+      2
+     ],
+     "Linear functions": [
+      13,
+      10
+     ],
+     "Nonlinear functions": [
+      14,
+      9
+     ],
+     "Lines, angles and triangles": [
+      2,
+      0
+     ],
+     "Linear inequalities": [
+      3,
+      1
+     ],
+     "One-variable data: center and spread": [
+      3,
+      1
+     ],
+     "Equivalent expressions": [
+      1,
+      0
+     ],
+     "Systems of two linear equations": [
+      1,
+      1
+     ],
+     "Linear equations in one variable": [
+      1,
+      1
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-03",
    "kind": "weak",
    "learn": [],
-   "note": "90% Math / 10% English (Allie, Dec 2): a Math Module 1 run (22), then 56 Easy/Medium drills: 48 Math on his biggest point-losers + 8 English (punctuation, words in context, transitions). The R&W Module 1 run is dropped.",
+   "note": "90% Math / 10% English (Allie, Dec 2): a Math Module 1 run (22), then 56 Easy/Medium drills: 48 Math on his biggest point-losers + 8 English (punctuation, words in context, transitions). The R&W Module 1 run is dropped. \u00b7 8 look-alikes of his Blueprint misses first",
    "mix_override": [
     [
      "nlf",
@@ -5968,14 +5769,15 @@
    ],
    "em": true,
    "no_redo": true,
+   "math_share_set": 90,
    "carried": [
-    "wic",
-    "bound",
-    "syn",
-    "linf"
+    "trans",
+    "nleq",
+    "linf",
+    "lin2"
    ],
    "focus": [
-    "fss"
+    "wic"
    ],
    "math_share": 90,
    "review": [],
@@ -5986,8 +5788,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -6012,8 +5814,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -6033,8 +5835,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -6050,12 +5852,44 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/nleq"
     },
     {
+     "skill": "lin2",
+     "name": "Linear equations in two variables",
+     "sec": "Math",
+     "share": 7.0,
+     "acc": 64,
+     "tried": 62,
+     "lessons": [
+      {
+       "id": "t1",
+       "title": "Lines and slope",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin2"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin2"
+    },
+    {
+     "skill": "lat",
+     "name": "Lines, angles and triangles",
+     "sec": "Math",
+     "share": 5.0,
+     "acc": 52,
+     "tried": 26,
+     "lessons": [
+      {
+       "id": "e2",
+       "title": "Angles",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lat"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lat"
+    },
+    {
      "skill": "lin1",
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -6071,60 +5905,28 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin1"
     },
     {
-     "skill": "lat",
-     "name": "Lines, angles and triangles",
-     "sec": "Math",
-     "share": 5.0,
-     "acc": 59,
-     "tried": 22,
-     "lessons": [
-      {
-       "id": "e2",
-       "title": "Angles",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lat"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lat"
-    },
-    {
-     "skill": "lin2",
-     "name": "Linear equations in two variables",
+     "skill": "sys",
+     "name": "Systems of two linear equations",
      "sec": "Math",
      "share": 7.0,
-     "acc": 69,
-     "tried": 54,
+     "acc": 72,
+     "tried": 46,
      "lessons": [
       {
-       "id": "t1",
-       "title": "Lines and slope",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin2"
+       "id": "a2",
+       "title": "Systems",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/sys"
       }
      ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin2"
-    },
-    {
-     "skill": "equiv",
-     "name": "Equivalent expressions",
-     "sec": "Math",
-     "share": 5.5,
-     "acc": 67,
-     "tried": 47,
-     "lessons": [
-      {
-       "id": "t2",
-       "title": "Exponents",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/equiv"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/equiv"
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/sys"
     },
     {
      "skill": "ratio",
      "name": "Ratios, rates, proportions and units",
      "sec": "Math",
      "share": 3.6,
-     "acc": 55,
-     "tried": 26,
+     "acc": 57,
+     "tried": 33,
      "lessons": [
       {
        "id": "a6",
@@ -6139,8 +5941,8 @@
      "name": "Percentages",
      "sec": "Math",
      "share": 3.6,
-     "acc": 69,
-     "tried": 35,
+     "acc": 70,
+     "tried": 37,
      "lessons": [
       {
        "id": "m2",
@@ -6151,12 +5953,28 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/pct"
     },
     {
+     "skill": "data1",
+     "name": "One-variable data: center and spread",
+     "sec": "Math",
+     "share": 4.1,
+     "acc": 62,
+     "tried": 11,
+     "lessons": [
+      {
+       "id": "d1",
+       "title": "Mean and median",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/data1"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/data1"
+    },
+    {
      "skill": "area",
      "name": "Area and volume",
      "sec": "Math",
      "share": 4.1,
-     "acc": 50,
-     "tried": 16,
+     "acc": 42,
+     "tried": 25,
      "lessons": [
       {
        "id": "t3",
@@ -6176,8 +5994,8 @@
      "name": "Right triangles and trigonometry",
      "sec": "Math",
      "share": 3.4,
-     "acc": 70,
-     "tried": 12,
+     "acc": 71,
+     "tried": 13,
      "lessons": [
       {
        "id": "t3",
@@ -6192,8 +6010,8 @@
      "name": "Circles",
      "sec": "Math",
      "share": 3.4,
-     "acc": 64,
-     "tried": 15,
+     "acc": 65,
+     "tried": 16,
      "lessons": [
       {
        "id": "t3",
@@ -6208,8 +6026,8 @@
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -6224,8 +6042,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -6251,7 +6069,7 @@
      "sec": "English",
      "share": 13.5,
      "acc": 60,
-     "tried": 86,
+     "tried": 95,
      "lessons": [
       {
        "id": "r4",
@@ -6262,28 +6080,28 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/coe"
     },
     {
-     "skill": "trans",
-     "name": "Transitions",
+     "skill": "syn",
+     "name": "Rhetorical synthesis (notes)",
      "sec": "English",
-     "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "share": 13.1,
+     "acc": 67,
+     "tried": 36,
      "lessons": [
       {
-       "id": "s6",
-       "title": "CARE transitions",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/trans"
+       "id": "r6",
+       "title": "Notes questions",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/syn"
       }
      ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/trans"
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
     },
     {
      "skill": "fss",
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -6314,28 +6132,12 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/fss"
     },
     {
-     "skill": "syn",
-     "name": "Rhetorical synthesis (notes)",
-     "sec": "English",
-     "share": 13.1,
-     "acc": 69,
-     "tried": 33,
-     "lessons": [
-      {
-       "id": "r6",
-       "title": "Notes questions",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/syn"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
-    },
-    {
      "skill": "inf",
      "name": "Inferences",
      "sec": "English",
      "share": 10.2,
-     "acc": 58,
-     "tried": 56,
+     "acc": 59,
+     "tried": 60,
      "lessons": [
       {
        "id": "r3",
@@ -6346,12 +6148,28 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/inf"
     },
     {
+     "skill": "trans",
+     "name": "Transitions",
+     "sec": "English",
+     "share": 10.7,
+     "acc": 55,
+     "tried": 87,
+     "lessons": [
+      {
+       "id": "s6",
+       "title": "CARE transitions",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/trans"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/trans"
+    },
+    {
      "skill": "tsp",
      "name": "Text structure and purpose",
      "sec": "English",
      "share": 8.7,
      "acc": 52,
-     "tried": 18,
+     "tried": 20,
      "lessons": [
       {
        "id": "r5",
@@ -6366,8 +6184,8 @@
      "name": "Cross-text connections",
      "sec": "English",
      "share": 2.0,
-     "acc": 43,
-     "tried": 7,
+     "acc": 50,
+     "tried": 8,
      "lessons": [
       {
        "id": "r5",
@@ -6376,6 +6194,22 @@
       }
      ],
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/cross"
+    },
+    {
+     "skill": "cid",
+     "name": "Central ideas and details",
+     "sec": "English",
+     "share": 4.3,
+     "acc": 62,
+     "tried": 29,
+     "lessons": [
+      {
+       "id": "r2",
+       "title": "Main idea",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/cid"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/cid"
     }
    ],
    "review_url": "",
@@ -6383,9 +6217,9 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-12-03",
    "review_names": [],
    "focus_names": [
-    "Form, structure and sense"
+    "Words in context"
    ],
-   "n_questions": 78,
+   "n_questions": 86,
    "mix": [
     [
      "nlf",
@@ -6468,6 +6302,14 @@
      "core"
     ]
    ],
+   "carried_q": {
+    "nleq": 4,
+    "sys": 3,
+    "data2": 2,
+    "bound": 2,
+    "wic": 2
+   },
+   "carried_from": "2026-12-02",
    "mix_names": [
     [
      "Nonlinear functions",
@@ -6567,8 +6409,17 @@
     ]
    ],
    "redo": [],
-   "result": null,
-   "math_share_set": 90
+   "fix": [
+    "bpx-26",
+    "bpx-27",
+    "ratio-19",
+    "ratio-41",
+    "ineq-11",
+    "ineq-27",
+    "bpx-31",
+    "bpx-32"
+   ],
+   "result": null
   },
   {
    "date": "2026-12-04",
@@ -6610,8 +6461,8 @@
    "override_note": "Taper, 90% Math / 10% English (Allie, Dec 2): under 1 hour, Easy and Medium only, 14 Math + 2 English to go in confident. Then logistics: Bluebook updated, laptop + charger, admission ticket, photo ID, TI-84 with fresh batteries, pencils, water, snack. Early bed.",
    "em": true,
    "no_redo": true,
+   "math_share_set": 88,
    "focus": [
-    "nlf",
     "linf",
     "bound"
    ],
@@ -6624,8 +6475,8 @@
      "name": "Nonlinear functions",
      "sec": "Math",
      "share": 16.8,
-     "acc": 59,
-     "tried": 208,
+     "acc": 60,
+     "tried": 231,
      "lessons": [
       {
        "id": "t2",
@@ -6650,8 +6501,8 @@
      "name": "Linear functions",
      "sec": "Math",
      "share": 10.5,
-     "acc": 56,
-     "tried": 109,
+     "acc": 58,
+     "tried": 125,
      "lessons": [
       {
        "id": "t1",
@@ -6671,8 +6522,8 @@
      "name": "Nonlinear equations and systems",
      "sec": "Math",
      "share": 10.0,
-     "acc": 62,
-     "tried": 100,
+     "acc": 63,
+     "tried": 102,
      "lessons": [
       {
        "id": "a1",
@@ -6688,12 +6539,44 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/nleq"
     },
     {
+     "skill": "lin2",
+     "name": "Linear equations in two variables",
+     "sec": "Math",
+     "share": 7.0,
+     "acc": 64,
+     "tried": 62,
+     "lessons": [
+      {
+       "id": "t1",
+       "title": "Lines and slope",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin2"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin2"
+    },
+    {
+     "skill": "lat",
+     "name": "Lines, angles and triangles",
+     "sec": "Math",
+     "share": 5.0,
+     "acc": 52,
+     "tried": 26,
+     "lessons": [
+      {
+       "id": "e2",
+       "title": "Angles",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lat"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lat"
+    },
+    {
      "skill": "lin1",
      "name": "Linear equations in one variable",
      "sec": "Math",
      "share": 6.1,
-     "acc": 61,
-     "tried": 96,
+     "acc": 62,
+     "tried": 101,
      "lessons": [
       {
        "id": "m1",
@@ -6709,44 +6592,12 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin1"
     },
     {
-     "skill": "lat",
-     "name": "Lines, angles and triangles",
-     "sec": "Math",
-     "share": 5.0,
-     "acc": 59,
-     "tried": 22,
-     "lessons": [
-      {
-       "id": "e2",
-       "title": "Angles",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lat"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lat"
-    },
-    {
-     "skill": "lin2",
-     "name": "Linear equations in two variables",
-     "sec": "Math",
-     "share": 7.0,
-     "acc": 69,
-     "tried": 54,
-     "lessons": [
-      {
-       "id": "t1",
-       "title": "Lines and slope",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/lin2"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/lin2"
-    },
-    {
      "skill": "wic",
      "name": "Words in context",
      "sec": "English",
      "share": 15.7,
-     "acc": 60,
-     "tried": 87,
+     "acc": 59,
+     "tried": 97,
      "lessons": [
       {
        "id": "r1",
@@ -6761,8 +6612,8 @@
      "name": "Boundaries (punctuation)",
      "sec": "English",
      "share": 12.4,
-     "acc": 45,
-     "tried": 95,
+     "acc": 47,
+     "tried": 101,
      "lessons": [
       {
        "id": "s1",
@@ -6788,7 +6639,7 @@
      "sec": "English",
      "share": 13.5,
      "acc": 60,
-     "tried": 86,
+     "tried": 95,
      "lessons": [
       {
        "id": "r4",
@@ -6799,12 +6650,28 @@
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/coe"
     },
     {
+     "skill": "syn",
+     "name": "Rhetorical synthesis (notes)",
+     "sec": "English",
+     "share": 13.1,
+     "acc": 67,
+     "tried": 36,
+     "lessons": [
+      {
+       "id": "r6",
+       "title": "Notes questions",
+       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/syn"
+      }
+     ],
+     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
+    },
+    {
      "skill": "trans",
      "name": "Transitions",
      "sec": "English",
      "share": 10.7,
-     "acc": 57,
-     "tried": 80,
+     "acc": 55,
+     "tried": 87,
      "lessons": [
       {
        "id": "s6",
@@ -6819,8 +6686,8 @@
      "name": "Form, structure and sense",
      "sec": "English",
      "share": 9.4,
-     "acc": 51,
-     "tried": 79,
+     "acc": 50,
+     "tried": 87,
      "lessons": [
       {
        "id": "s3",
@@ -6849,22 +6716,6 @@
       }
      ],
      "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/fss"
-    },
-    {
-     "skill": "syn",
-     "name": "Rhetorical synthesis (notes)",
-     "sec": "English",
-     "share": 13.1,
-     "acc": 69,
-     "tried": 33,
-     "lessons": [
-      {
-       "id": "r6",
-       "title": "Notes questions",
-       "url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/learn/syn"
-      }
-     ],
-     "drill": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/drill/syn"
     }
    ],
    "review_url": "",
@@ -6872,7 +6723,6 @@
    "report_url": "https://allieburkesport-lang.github.io/act-tutor/sat/prep/#/report/2026-12-04",
    "review_names": [],
    "focus_names": [
-    "Nonlinear functions",
     "Linear functions",
     "Boundaries (punctuation)"
    ],
@@ -6948,8 +6798,7 @@
     ]
    ],
    "redo": [],
-   "result": null,
-   "math_share_set": 88
+   "result": null
   },
   {
    "date": "2026-12-05",
