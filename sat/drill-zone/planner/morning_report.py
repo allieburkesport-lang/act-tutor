@@ -495,4 +495,5 @@ CSS, BODY = compact(emailsafe.fix(H))
 OUT = ("<!DOCTYPE html><html><head><meta charset='utf-8'><meta http-equiv='Content-Type' content='text/html; charset=utf-8'>"
        "<meta name='viewport' content='width=device-width,initial-scale=1'><title>Patrick's SAT HELM Report</title><style>" + CSS + "</style></head>"
        "<body style='margin:0;padding:0;background:#ffffff'>" + BODY + "</body></html>")
+OUT = OUT.replace('</tr>', '</tr>\n').replace('</style>', '</style>\n')  # short lines so the sender can read the whole file; no visual change
 sys.stdout.write(OUT.encode('ascii', 'xmlcharrefreplace').decode('ascii') + "\n")
