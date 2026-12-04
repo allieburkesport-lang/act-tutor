@@ -548,11 +548,11 @@ async function dayCheckCompute(date,box,pool){let qs,allq;
   const math=allq.filter(q=>SK2[q.skill]&&SK2[q.skill].sec==='Math');
   await dsLoad();const c=Desmos.GraphingCalculator(box,{keypad:false});const res={};
   for(const q of math){let h='';try{h=desmosSol(q,QH[q.id]||{d:[],c:[]})}catch(e){res[q.id]={bad:['render: '+e.message]};continue}
-    if(DSET[q.id]&&DSET[q.id].byhand&&!(DSET[q.id].ex||[]).length){res[q.id]={bad:[],byhand:true};continue}   // audited "faster by hand" rule: done
+    if(DSET[q.id]&&DSET[q.id].byhand&&!(DSET[q.id].ex||[]).length){res[q.id]={bad:['by-hand rule: needs a real Desmos setup (Allie, Dec 3: no math by hand)'],byhand:true};continue}
     const m=h.match(/data-spec='([^']*)'/);if(!m){res[q.id]={bad:[],none:true};continue}
     const tx=document.createElement('textarea');tx.innerHTML=m[1];const sp=JSON.parse(tx.value);c.setBlank();
     sp.ex.forEach((e,k)=>{const {note,solve,...x}=e;c.setExpression(Object.assign({id:'e'+k},x))});await new Promise(r=>setTimeout(r,90));
-    const an=c.expressionAnalysis||{};res[q.id]={bad:Object.entries(an).filter(([k,v])=>v.isError).map(([k,v])=>(v.errorMessage||'')+' | '+((sp.ex[+k.slice(1)]||{}).latex||'')),list:!!sp.list,n:sp.ex.length}}
+    const an=c.expressionAnalysis||{};res[q.id]={bad:Object.entries(an).filter(([k,v])=>v.isError).map(([k,v])=>(v.errorMessage||'')+' | '+((sp.ex[+k.slice(1)]||{}).latex||'')).concat(sp.ex.some(e=>e.latex)?[]:['no Desmos method yet: needs a hand setup (Allie, Dec 4)']),list:!!sp.list,n:sp.ex.length}}
   c.destroy();
   const det=q=>({id:q.id,skill:q.skill,q:plain(q.q||'').slice(0,1500),fig:/cbfig|<img|<svg/.test(q.q||''),ch:(q.ch||[]).slice(0,4).map(plain),ans:q.ch?q.ans:null,grid:q.grid||null,show:q.show||null,steps:(q.steps||[]).map(plain).slice(0,8)});
   const sum={when:new Date().toISOString(),date,total:qs.length,math:math.length,
@@ -1134,7 +1134,10 @@ const kCache={};function kFeat(x){if(kCache[x.id])return kCache[x.id];const t=pl
   const words=new Set((t.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!/^(what|which|that|with|this|from|given|value|following|function|defined|equation|where|have|there|their|each|than|when|then|they)$/.test(w)));return kCache[x.id]={tags,words}}
 function kSim(a,b){const A=kFeat(a),B=kFeat(b);let t=0,u=new Set([...A.tags,...B.tags]).size||1;A.tags.forEach(k=>{if(B.tags.has(k))t++});let w=0;A.words.forEach(k=>{if(B.words.has(k))w++});
   const wu=(A.words.size+B.words.size-w)||1;return 3*t/u+w/wu-0.5*[...A.tags].filter(k=>!B.tags.has(k)).length/u}
-function checkPick(q){const S=seenIds(),inRun=new Set(D.qs.map(x=>x.id));const c=BANK.qs.filter(x=>x.skill===q.skill&&!S.has(x.id)&&!inRun.has(x.id));if(!c.length)return null;
+const HDS={};function hasDesmos(x){if(HDS[x.id]!=null)return HDS[x.id];let ok=false;try{const S=DSET[x.id];ok=!!(S&&(S.ex||[]).length)||/\\sim|"latex":"[^"]/.test((desmosSol(x,QH[x.id]||{d:[],c:[]})||'').replace(/&quot;/g,'"'))}catch(e){}return HDS[x.id]=ok}
+function checkPick(q){const S=seenIds(),inRun=new Set(D.qs.map(x=>x.id));let c=BANK.qs.filter(x=>x.skill===q.skill&&!S.has(x.id)&&!inRun.has(x.id));if(!c.length)return null;
+  // Allie, Dec 4: a Prove-it question must come with a real Desmos way (math only); keep the rest only if none has one
+  if(SK2[q.skill]&&SK2[q.skill].sec==='Math'){const cd=c.filter(hasDesmos);if(cd.length)c=cd}
   const same=x=>QT[x.id]!=null&&QT[x.id]===QT[q.id];const st=c.filter(same);if(st.length)return st.find(x=>x.diff===q.diff)||st[0];
   let best=null,bs=-1e9;c.forEach(x=>{const v=kSim(q,x)+(x.diff===q.diff?0.15:0);if(v>bs){bs=v;best=x}});return best}
 function checkInsert(q,chk){const nx=checkPick(q);if(!nx)return false;const at=D.i+1;D.qs.splice(at,0,nx);D.st.splice(at,0,{tried:[],ok:false,shown:0,t0:0,coached:false,chk});
@@ -1437,7 +1440,7 @@ function dwLatex(t){let s=dwExp(dwClean(dwTxt(String(t)))).replace(/%\s*of\s*/g,
   s=s.replace(/√\s*\(/g,'√(');{let o='',i=0;while(i<s.length){if(s[i]==='√'&&s[i+1]==='('){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'){d--;if(!d)break}}if(j<s.length){o+='\\sqrt{'+s.slice(i+2,j)+'}';i=j+1;continue}}o+=s[i];i++}s=o}s=s.replace(/√\s*(\d+)/g,'\\sqrt{$1}').replace(/√\s*([A-Za-z])/g,'\\sqrt{$1}').replace(/\|([^|]+)\|/g,'\\left|$1\\right|').replace(/\(/g,'\\left(').replace(/\)/g,'\\right)').replace(/\[/g,'\\left[').replace(/\]/g,'\\right]');
   s=s.replace(/§RT(\d)§\\left\(([^]*?)\\right\)/g,'\\sqrt[$1]{$2}');return s.replace(/\s+/g,'').replace(/\\(sim|cdot|pi)(?=[A-Za-z0-9])/g,'\\$1 ').replace(/§LE§/g,'\\le ').replace(/§GE§/g,'\\ge ').replace(/§PCT§/g,'\\%\\operatorname{of}')}
 /* Turn one human Desmos instruction ("Type x + y = 55", "Click the crossing", "y = x > 7 (choice A)") into Desmos-ready items */
-function dwLine(raw){let t=dwTxt(raw).replace(/^(?:then\s+)?type\s+/i,'').trim();if(!t)return [];
+function dwLine(raw){let t=dwTxt(raw).replace(/^(?:then\s+)?type\s+/i,'').replace(/\s*→.*$/,'').trim();if(!t)return [];  // "0.75(40) + m = 50 → m = 20": the arrow part is a note, not Desmos
   const ROOT={square:2,cube:3,fourth:4,fifth:5,sixth:6};t=t.replace(/the (square|cube|fourth|fifth|sixth) root of\s+([^,;]+)/gi,(m,k,x)=>{const n=ROOT[k.toLowerCase()];return (n===2?'':'²³⁴⁵⁶'[n-2])+'√('+x.trim()+')'});
   t=t.replace(/,?\s*(?:where|for)\s+[a-z]\s*[<>≤≥]\s*0\s*$/i,'').trim();
   let label='';t=t.replace(/\s*\((choice\s+[A-D])\)\s*$/i,(m,c)=>{label=c.replace(/^c/,'C');return ''}).trim();
@@ -1645,10 +1648,44 @@ function dsCard(spec){const ex=(spec.ex||[]).map(e=>Object.assign({},e));const L
     return /(^|[^a-zA-Z])[xy]([^a-zA-Z]|$)/.test(t)&&!/\\sim/.test(e.latex)||/^\s*\(.*,.*\)\s*$/.test(t)||/[<>≤≥]|\\le(?![a-z])|\\ge(?![a-z])|\\leq|\\geq/.test(e.latex)};
   // Allie, Nov 26: always list + graph, and the answer is marked on the graph (see dsMark)
   return {ex:out,b:spec.b||null,list:false,mark:true,nm:spec.nm,fit:spec.fit}}
+/* Desmos from the steps (Allie, Dec 4: "this still does not show Desmos"). Patrick does NO math by hand (Dec 3), so a question with
+   no hand setup never falls back to a by-hand box. Each equation in the solution that has one unknown letter is typed into Desmos
+   with ~ instead of = and Desmos solves for the letter; a number-crunching step (slope, percent...) is typed as is and Desmos shows
+   the value. The paragraph says what every line is. Returns null only when the steps hold no math at all. */
+function dwFromSteps(sentences){
+  const MC=/^[0-9A-Za-z\s+\-−×·÷*/().,²³^√%π<>≤≥]+$/;const out=[],seen=new Set();let why=[];
+  const fix=x=>x.replace(/\s+/g,' ').replace(/[.,;:\s]+$/,'').replace(/^[.,;:\s]+/,'').trim();
+  const words=x=>(x.replace(/\b(sqrt|mean|median)\b/g,'').match(/[A-Za-z]{2,}/g)||[]).length>0;
+  const letters=x=>[...new Set((x.replace(/\b(sqrt|mean|median)\b/g,'').match(/[A-Za-z]/g)||[]))];
+  const ops=x=>/[+\-−×·÷*/^²³√]/.test(x.replace(/^\s*[−-]/,''));
+  sentences.forEach(sen0=>{const sen=dwTxt(sen0);if(out.length>=4)return;const n0=out.length;
+    // pieces between words: "So k − 5 = 0, which gives k = 5" → "k − 5 = 0", "k = 5"
+    // an inequality with one letter: "w + 9 > 26" → Desmos shades where it is true
+    {const iq=(sen.match(/[0-9A-Za-z(][0-9A-Za-z\s+\-−×·÷*/().²³^π]*[<>≤≥][\s0-9A-Za-z+\-−×·÷*/().²³^π]*[0-9A-Za-z)]/)||[])[0];
+      if(iq&&!words(iq)&&letters(iq).length===1&&!seen.has('<'+iq)){seen.add('<'+iq);const z=dwLine(iq)[0];if(z&&z.latex){out.push({latex:z.latex,note:iq+'  → Desmos shades every value that works'});why.push({t:z.disp||iq,s:fix(sen),ineq:true});return}}}
+    const parts=sen.split(/,\s|;\s|:\s|\.\s|\bso\b|\bwhich gives\b|\bgives\b|\bthen\b|\band\b|\bthat is\b|→/i).map(fix).filter(x=>/=/.test(x));
+    parts.forEach(pc=>{if(out.length>=4)return;
+      // strip a leading word label: "Slope = (−15 − 13)/(12 − 5) = −4" → keep the math after the label
+      let chain=pc.split('=').map(fix);while(chain.length&&words(chain[0]))chain.shift();
+      chain=chain.filter(c=>c&&MC.test(c)&&!words(c));if(chain.length<1)return;
+      const L=chain.map(letters);
+      // one unknown letter (not x, y or e) on a side with math: "k − 5 = 0", "13 = −4(5) + b"
+      if(chain.length>=2){const all=[...new Set(L[0].concat(L[1]))];
+        if(all.length===1&&!/[xye]/.test(all[0])&&!seen.has(all[0])&&(ops(chain[0])||ops(chain[1]))&&!(L[0].length&&!ops(chain[0])&&/^-?[\d.]+$/.test(chain[1].replace('−','-')))){
+          const v=all[0];seen.add(v);const t=chain[0]+' ~ '+chain[1];
+          out.push({latex:dwLatex(t),note:chain[0]+' = '+chain[1]+'  → type ~ for =, Desmos shows '+v});why.push({t:chain[0]+' ~ '+chain[1],s:fix(sen),v});return}}
+      // a number step: "(−15 − 13)/(12 − 5)" → Desmos shows the value
+      const num=chain.find(c=>!letters(c).length&&ops(c)&&/\d/.test(c));
+      if(num&&!seen.has('#'+num)&&!out.some(o=>o.num)){seen.add('#'+num);out.push({latex:dwLatex(num),note:num+'  → Desmos shows the value',num:true});why.push({t:num,s:fix(sen)})}});
+    // no "=" in the sentence: a plain calculation like "50 × 1.36" or "162 ÷ 3"
+    if(out.length===n0&&out.length<4){const run=(sen.match(/[\d(π][\d\s.+\-−×·÷*/()²³^π]*[\d)²³π]/g)||[]).map(fix).find(r=>ops(r)&&/\d/.test(r)&&r.length>=3&&!/^\d+\s*\/\s*\d+$/.test(r)&&!seen.has('#'+r));
+      if(run){seen.add('#'+run);out.push({latex:dwLatex(run),note:run+'  → Desmos shows the value'});why.push({t:run,s:fix(sen)})}}});
+  if(!out.length)return null;
+  const how='Type the math straight into Desmos. When an equation has one letter you need, type <b>~</b> instead of <b>=</b> and Desmos solves for that letter. '+
+    why.map((w,i)=>`Line ${i+1}: ${esc(w.s.replace(/[.!?]?$/,'.'))} Type <b>${esc(w.t)}</b>${w.v?` and Desmos shows <b>${esc(w.v)}</b>`:w.ineq?' and Desmos shades the values that work':' and Desmos shows the value'}.`).join(' ');
+  return {ex:out.map(({num,...e})=>e),how}}
 function desmosSol(q,h){
-  // a hand setup can be a by-hand rule (nightly audit: "N/A - faster by hand"): {byhand: "one or two plain sentences"}
-  {const S=DSET[q.id];if(S&&S.byhand&&!(S.ex||[]).length){const fin=q.ch&&q.ch.length?`Therefore the final answer is option ${'ABCD'[q.ans]}, ${q.ch[q.ans]}.`:`Therefore the final answer is ${q.show||(q.grid||[''])[0]}.`;
-    return `<div class="dw-bp"><div class="dw-bp-h">✓ The fastest way · by hand</div><p data-frac>${esc(S.byhand)}</p><p class="dw-bp-fin" data-frac>${esc(fin)}</p></div>`}}
+  // Dec 4 (Allie): no by-hand box here, ever. An old by-hand rule from the audit becomes Desmos lines from its own sentences.
   let html='';try{html=desmosWay(q,h)}catch(e){return ''}
   const m=html.match(/data-spec='([^']*)'/);let spec={ex:[]};if(m){const tx=document.createElement('textarea');tx.innerHTML=m[1];try{spec=JSON.parse(tx.value)}catch(e){}}
   let how=(html.match(/<div class="dw-how-h">✓ How to do it<\/div>([\s\S]*?)<\/div>/)||[])[1]||'';const ans=(html.match(/<div class="dw-ans" data-frac>([\s\S]*?)<\/div>/)||[])[1]||'';
@@ -1656,13 +1693,18 @@ function desmosSol(q,h){
   /* Dec 1 (Allie: "why do you keep doing this"): a Desmos screen is shown ONLY when the paragraph explains every line on it.
      No real Desmos method for this question yet (no hand setup, nothing the code could read): show the short by-hand way,
      never a generic "type the equation and click the point" box or lines guessed out of the sentence. */
-  if(!DSET[q.id]&&(!DW_HOW||/dw-weak/.test(html)||!(spec.ex||[]).some(e=>e.latex))){
+  {const S=DSET[q.id];if(S&&S.byhand&&!(S.ex||[]).length)h={n:S.byhand,d:[]}}
+  if((!DSET[q.id]||DSET[q.id].byhand&&!(DSET[q.id].ex||[]).length)&&(!DW_HOW||/dw-weak/.test(html)||!(spec.ex||[]).some(e=>e.latex))){
     const ansT=plain(String(q.ch&&q.ch.length?q.ch[q.ans]:(q.show||(q.grid||[''])[0])));
     let st=(h&&h.n&&!(h.d||[]).length?[h.n]:QH[q.id]&&QH[q.id].n&&!(QH[q.id].d||[]).length?[QH[q.id].n]:fewSteps(q.steps||[])).map(x=>dwTxt(x)).filter(Boolean);
     // drop a last step that only repeats the answer ("C) 1.36", "Answer: 410"): the Therefore line says it
     if(st.length>1){const z=plain(st[st.length-1]);if(z.length<45&&(z.includes(ansT)||/^(answer|so the answer)/i.test(z)))st.pop()}
     st=st.map(x=>x.replace(/\s*(?:So the answer is|Answer:)\s*[^.]*\.?\s*$/i,'').replace(/\s*\(?[A-D]\)\s*[^.]{0,40}\.?\s*$/,'').replace(/(\S+?)\.?\s+\1\.?\s*$/,'$1').trim()).filter(Boolean);
-    return `<div class="dw-bp"><div class="dw-bp-h">✓ The fastest way · by hand</div><p data-frac>${st.map(x=>esc(/[.!?]$/.test(x)?x:x+'.')).join(' ')}</p><p class="dw-bp-fin" data-frac>${esc(fin)}</p></div>`}
+    const D2=dwFromSteps(st);
+    if(D2)return `<div class="dw-bp"><div class="dw-bp-h">✓ The Desmos way</div><p data-frac>${D2.how}</p>${dwLive0({ex:D2.ex,b:null,list:false,mark:true},' ')}<p class="dw-bp-fin" data-frac>${esc(fin)}</p></div>`;
+    // no math to type at all (a rule or reading question: vertical angles, random sample...): say so plainly, never "by hand";
+    // his Desmos stays open with the question's equations. The day check flags it so the nightly audit can add a real setup.
+    return `<div class="dw-bp"><div class="dw-bp-h">✓ The quick way · nothing to type</div><p data-frac>${st.map(x=>esc(/[.!?]$/.test(x)?x:x+'.')).join(' ')}</p>${dwLive0({ex:(spec.ex||[]).filter(e=>e.latex),b:spec.b||null,list:false,mark:true},' ')}<p class="dw-bp-fin" data-frac>${esc(fin)}</p></div>`}
   const card=dsCard(spec);card.how=how.replace(/<[^>]+>/g,'');const sv=card.ex.find(e=>e.solve);
   // Blueprint format (Allie approved, Nov 26): one short paragraph, the Desmos screen, then "Therefore the final answer is option D, 3."
   how=(/^\s*1\.\s/.test(how)?how.replace(/(?:^|(?<=[.!?])\s)\d\.\s/g,' '):how).replace(/\s*Answer:\s*[^.]*\.?\s*$/,'').replace(/\s*(?:So the answer is\s*)?[A-D]\.\s*$/,'').trim();if(how&&!/[.!?]$/.test(how))how+='.';

@@ -1,0 +1,4 @@
+[{"id": "fx-k-intercept", "skill": "linf", "diff": "Hard",
+  "q": "<table><tr><th>x</th><th>y</th></tr><tr><td>k</td><td>13</td></tr><tr><td>k + 7</td><td>−15</td></tr></table> The table gives the coordinates of two points on a line in the xy-plane. The y-intercept of the line is (k − 5, b), where k and b are constants. What is the value of b?",
+  "grid": ["33"], "show": "33",
+  "steps": ["The y-intercept has x = 0. So k − 5 = 0, which gives k = 5.", "Put k = 5 in the table. The points are (5, 13) and (12, −15).", "Slope = (−15 − 13)/(12 − 5) = −28/7 = −4.", "Use y = −4x + b with the point (5, 13): 13 = −4(5) + b.", "13 = −20 + b, so b = 33."]}]
