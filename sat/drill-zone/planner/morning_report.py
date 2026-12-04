@@ -359,7 +359,8 @@ if n or bn or R:
     cats = [k for k in list(mix) + [e['sk'] for e in qrows.values()] if any(e['sk'] == k for e in qrows.values())]
     cats = list(dict.fromkeys(cats + [k for k in mix if k in BPK] + list(BPK)))
     def pct(a, b): return round(100 * a / b) if b else None
-    def ln(lab, val): return f"<tr><td style='padding:6px 0;border-top:1px solid #DCE3EB;font-size:13px;color:#34435A'>{lab}</td><td align='right' style='padding:6px 0;border-top:1px solid #DCE3EB;font-size:14px;color:#101C34'>{val}</td></tr>"
+    # Dec 4: the row line sits on the <tr> (table uses border-collapse) so each of the ~9 rows x 15 cards carries far less inline CSS
+    def ln(lab, val): return f"<tr style='border-top:1px solid #DCE3EB'><td style='padding:6px 0'>{lab}</td><td align='right' style='padding:6px 0;font-size:14px;color:#101C34'>{val}</td></tr>"
     def chg(d): return '—' if d is None else (f"<b style='color:{GRN}'>▲ +{d} pts</b>" if d > 0 else f"<b style='color:#C21D1D'>▼ {d} pts</b>" if d < 0 else '<b>no change</b>')
     cards = ''
     for k in cats:
@@ -396,12 +397,12 @@ if n or bn or R:
         cards += (f"<div style='margin-top:12px;border:1px solid #D9E1EE;border-radius:14px;padding:11px 12px;background:#FFFFFF'>"
                   f"<div style='font-size:16px;font-weight:800;color:#101C34'>{amp(nm(k))}</div>"
                   f"<div style='font-size:12px;color:{MUT};margin:2px 0 6px'>{html.escape(dom)} · about <b>{share:g}%</b> of the {'Math' if N == 44 else 'Reading &amp; Writing'} section ≈ <b>{nq} of {N}</b> questions on the test</div>"
-                  f"{TB}>"
+                  f"{TB} style='border-collapse:collapse;font-size:13px;color:#34435A'>"
                   + ln('Planned', f"<b>{mix.get(k, 0)}</b>")
                   + ln('First pass (did / right first try)', f"<b>{len(fp)}</b> · {fpr} right" + (f" (<b>{pf}%</b>)" if pf is not None else ''))
                   + ln('Follow-ups added (right first try)', f"<b>{len(fu_)}</b> · {fur} right" + (f" (<b>{pu}%</b>)" if pu is not None else ''))
                   + ln('Change: follow-ups vs. first pass', chg(pu - pf) if pf is not None and pu is not None else '—')
-                  + ln('1500 Blueprint that day (right first try)', f"<b>{bpt[0]}</b> · {bpt[1]} right (<b>{pct(bpt[1], bpt[0])}%</b>)" if bpt else '—')
+                  + (ln('1500 Blueprint that day (right first try)', f"<b>{bpt[0]}</b> · {bpt[1]} right (<b>{pct(bpt[1], bpt[0])}%</b>)" if bpt else '—') if bn else '')  # Dec 4: row left out on days with no Blueprint work (it was only dashes)
                   + ln('Overall that day, HELM + Blueprint (first try)', f"<b>{today}%</b>" if today is not None else '—')
                   + ln('HELM before that day', f"{hb}% ({len(before)} q)" if hb is not None else '—')
                   + ln('Blueprint before that day', f"{bpp}% ({bp[0]} q)" if bp else '—')
@@ -488,19 +489,16 @@ import emailsafe
 # Dec 3 fix: declare UTF-8 and write every non-ASCII character as an HTML entity, so emojis, dots and dashes
 # show correctly whether the report is sent inline or as an attached .html file (no more "Ã‚Â·" / "ðŸ" garble)
 def compact(h):
-    """Dec 3: keep the email small enough to send INSIDE the email (not as an attachment) and under Gmail's ~100 KB clip.
-    Every inline style used 3+ times becomes a short class in one <style> block (Gmail, Apple Mail and iOS support this)."""
-    cnt = collections.Counter(re.findall(r"style='([^']*)'", h))
-    keep = [st for st, n in cnt.most_common() if n >= 2 and len(st) >= 12]
-    names = {st: 'c%d' % i for i, st in enumerate(keep)}
-    h = re.sub(r"style='([^']*)'", lambda m: f"class='{names[m.group(1)]}'" if m.group(1) in names else m.group(0), h)
-    h = re.sub(r"(class='c\d+') (class='(c\d+)')", lambda m: m.group(1)[:-1] + ' ' + m.group(3) + "'", h)
-    css = ''.join('.%s{%s}' % (names[st], st.strip(';').replace(';;', ';')) for st in keep)
+    """Dec 4: Gmail's sender STRIPS the <head> <style> block and every class attribute, so styles must stay inline
+    (the Dec 3 class version arrived unstyled). Keep the email small instead by dropping attributes and CSS that change nothing."""
     h = h.replace(" role='presentation'", '').replace(" border='0'", '')
-    return css, h
+    h = re.sub(r"border-collapse:separate;?", '', h)          # the default for tables
+    h = re.sub(r"style='([^']*)'", lambda m: (lambda st: f"style='{st}'" if st else '')(re.sub(r';{2,}', ';', m.group(1)).strip(';')), h)
+    h = h.replace(" style=''", '').replace(' >', '>')
+    return '', h
 CSS, BODY = compact(emailsafe.fix(H))
 OUT = ("<!DOCTYPE html><html><head><meta charset='utf-8'><meta http-equiv='Content-Type' content='text/html; charset=utf-8'>"
-       "<meta name='viewport' content='width=device-width,initial-scale=1'><title>Patrick's SAT HELM Report</title><style>" + CSS + "</style></head>"
+       "<meta name='viewport' content='width=device-width,initial-scale=1'><title>Patrick's SAT HELM Report</title></head>"
        "<body style='margin:0;padding:0;background:#ffffff'>" + BODY + "</body></html>")
 OUT = OUT.replace('</tr>', '</tr>\n').replace('</style>', '</style>\n')  # short lines so the sender can read the whole file; no visual change
 sys.stdout.write(OUT.encode('ascii', 'xmlcharrefreplace').decode('ascii') + "\n")
