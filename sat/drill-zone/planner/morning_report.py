@@ -9,7 +9,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); DZ = os.path.join(HERE, '..')
 TOK = os.environ.get('HELM_PLANNER_TOKEN') or open(os.path.expanduser('~/.helm_planner_token')).read().strip()
 URL = 'https://wsoevgmculmcnxymivbp.supabase.co/rest/v1/rpc/'
 HDR = {'apikey': 'sb_publishable_ncTnyRItcb1Ww_FUSpMlew_uv-7gPg_', 'Content-Type': 'application/json'}
-def rpc(name): return json.loads(urllib.request.urlopen(urllib.request.Request(URL + name, json.dumps({'tok': TOK}).encode(), HDR)).read())
+def _rpc1(name, q=''): return json.loads(urllib.request.urlopen(urllib.request.Request(URL + name + q, json.dumps({'tok': TOK}).encode(), HDR)).read())
+def rpc(name):  # Supabase returns at most 1000 rows per call: page through lists until a short page
+    r = _rpc1(name)
+    if not isinstance(r, list) or len(r) < 1000: return r
+    out, o = list(r), 1000
+    while True:
+        b = _rpc1(name, f'?offset={o}&limit=1000'); out += b; o += 1000
+        if len(b) < 1000: return out
 
 ET = datetime.timezone(datetime.timedelta(hours=-5))
 et = lambda s: datetime.datetime.fromisoformat(s).astimezone(ET)
