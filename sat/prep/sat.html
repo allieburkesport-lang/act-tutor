@@ -482,7 +482,12 @@ async function unlockCBM(code){if(!window.crypto||!crypto.subtle)return false;co
 let CBQ=[];
 // Official questions unlock after sign-in. Answers to them that came down before they unlocked were skipped, so pull again (fresh device / admin view, Nov 29).
 function rePull(){clearTimeout(window._rpT);window._rpT=setTimeout(()=>{try{pullOnline()}catch(e){}},1200)}
-async function pullOnline(){try{const r=await fetch(SB+'?select=question,part,correct,first_try,attempt,seconds,created_at,picked&kind=eq.bank&student=eq.'+WHO+'&order=created_at.asc&limit=10000',{headers:H});const rows=await r.json();if(!Array.isArray(rows))return;
+// Fix Dec 4 (repeats): the server sends at most 1,000 rows per request. The old single request (oldest first) stopped at
+// Nov 29, so every answer since then never came back down: those questions looked unseen (HELM gave them again) and looked
+// "missing online" (resyncAns re-sent them on every load, making thousands of copies). Now: page through ALL rows, newest first.
+async function pullAll(){const out=[];for(let off=0;off<50000;off+=1000){const r=await fetch(SB+'?select=question,part,correct,first_try,attempt,seconds,created_at,picked&kind=eq.bank&student=eq.'+WHO+'&order=created_at.desc,id.desc&limit=1000&offset='+off,{headers:H});const rows=await r.json();if(!Array.isArray(rows))return null;out.push(...rows);if(rows.length<1000)break}
+  const k=new Set();return out.reverse().filter(w=>{const x=w.question.split(' ')[0]+'|'+(w.attempt||1)+'|'+w.created_at;if(k.has(x))return false;k.add(x);return true})}
+async function pullOnline(){try{const rows=await pullAll();if(!rows)return;
   const near=(id,t,a,pk)=>{const x=LOG.find(x=>x.id===id&&(x.attempt||1)===(a||1)&&Math.abs(x.ts-t)<120000);if(x&&!x.picked&&pk)x.picked=pk;return !!x};let add=0;// near = same question AND same attempt, so quick retries are kept
 
   rows.forEach(w=>{const id=(w.question||'').split(' ')[0];if(!QBY[id])return;const t=Date.parse(w.created_at);if(near(id,t,w.attempt,w.picked))return;add++;const pm=/plan (\d{4}-\d\d-\d\d)/.exec(w.part||''),hm=/help ([a-z+]+)/.exec(w.part||'');LOG.push({id,ts:t,day:new Date(t).toLocaleDateString('en-CA'),ok:w.correct,first:w.first_try,attempt:w.attempt,sec:w.seconds==null?null:+w.seconds,picked:w.picked||'',plan:pm?pm[1]:undefined,help:hm?hm[1].split('+'):(/coached/.test(w.part||'')?['show']:[]),helpFirst:(w.attempt||1)===1?(hm?hm[1].split('+'):(/coached/.test(w.part||'')?['show']:[])):undefined});});
@@ -504,7 +509,7 @@ function postAns(row,at){if(window.HELM_ADMIN)return Promise.resolve(false);cons
   return fetch(SB,{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify(body)}).then(r=>r.ok).catch(()=>false)}
 async function resyncAns(rows){if(window.HELM_ADMIN)return;const on=rows.map(w=>({id:(w.question||'').split(' ')[0],a:w.attempt||1,t:Date.parse(w.created_at)}));
   const miss=LOG.filter(x=>x.ts>=Date.parse('2026-11-22T05:00:00Z')&&QBY[x.id]&&!on.some(o=>o.id===x.id&&o.a===(x.attempt||1)&&Math.abs(o.t-x.ts)<120000));
-  for(const x of miss.slice(0,300))await postAns(x,x.ts)}
+  const sent=new Set(store.get('resent_ans',[]));for(const x of miss.slice(0,300)){const k=x.id+'|'+(x.attempt||1)+'|'+x.ts;if(sent.has(k))continue;sent.add(k);await postAns(x,x.ts)}store.set('resent_ans',[...sent].slice(-3000))}
 function stats(skill){// same blend as the nightly plan: earlier practice (Blueprint) + Drill Zone first tries counted double
   const firsts=LOG.filter(x=>isScored(x)&&QBY[x.id]&&QBY[x.id].skill===skill);const dn=firsts.length,dok=firsts.filter(x=>x.ok).length;const b=BPS[skill]||{n:0,ok:0};
   const n=b.n+2*dn,ok=b.ok+2*dok;return {n:b.n+dn,dn,dok,acc:n?Math.round(100*ok/n):null}}
