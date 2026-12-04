@@ -581,7 +581,7 @@ async function dayCheckAuto(){try{if(window.DCKAUTO)return;window.DCKAUTO=1;
   if(!PLAN)return;const t=today(),dts=window.HELM_ADMIN?PLAN.days.filter(x=>(x.date>=t||(x.reopen&&!dayDone(x)))&&x.date<TEST&&hasDrill(x)).map(x=>x.date).sort():[t,PLAN.days.map(x=>x.date).filter(x=>x>t).sort()[0]].filter(Boolean);
   const sb=window.HELM_SB;await window.HELM_AUTH;
   for(const dt of dts){let fresh=false;try{const {data}=await sb.from('helm_progress').select('updated_at').eq('key','day_check:'+dt).limit(1);
-      fresh=data&&data[0]&&(Date.now()-new Date(data[0].updated_at))<6*3600e3&&new Date(data[0].updated_at)>new Date((PLAN.updated||'2000-01-01')+'T00:00:00')}catch(e){}
+      const dd=PLAN.days.find(x=>x.date===dt)||{};fresh=data&&data[0]&&(Date.now()-new Date(data[0].updated_at))<6*3600e3&&new Date(data[0].updated_at)>new Date((PLAN.updated||'2000-01-01')+'T00:00:00')&&new Date(data[0].updated_at).getTime()>(dd.reset_at||0)}catch(e){}// Dec 4: a day whose questions were changed (reset_at) is checked again right away, so new questions never go unchecked
     await figSave(dayQs(dt));
     if(fresh)continue;const box=document.createElement('div');box.style.cssText='width:900px;height:500px;position:fixed;left:-9999px;top:0';document.body.appendChild(box);
     await new Promise(r=>setTimeout(r,4000));await dayCheckCompute(dt,box);box.remove()}
