@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../auth.js?v=3"></script>
+<script src="../../progress.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELM · AP Gov Ch. 5 Part 1 Study Guide</title>
+<link rel="icon" href="../../helm-logo.png">
+<style>
+body{margin:0}
+.helm{--bg:#F6F7F9;--panel:#FFFFFF;--panel2:#F1F3F6;--line:#E3E6EB;--text:#0B1220;--muted:#566070;--accent:#0B2545;--onaccent:#FFFFFF;--gold:#2563EB;--gov:#3B6FB6;--ok:#15803D;--okbg:#E6F5EC;--warn:#B45309;--warnbg:#FDF0E1;--bad:#B91C1C;--badbg:#FCE8E8;--focus:#2563EB;--scrim:rgba(11,18,32,.42);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.helm.dark{--bg:#060B14;--panel:#0B1422;--panel2:#111C2E;--line:#1C2940;--text:#E8EDF5;--muted:#9BA7B9;--accent:#60A5FA;--onaccent:#0B2545;--gov:#8DB3E8;--ok:#4ADE80;--okbg:#0E2A1B;--warn:#FBBF24;--warnbg:#2B2110;--bad:#F87171;--badbg:#2E1416;--focus:#93C5FD;--scrim:rgba(0,0,0,.6)}
+.helm *{box-sizing:border-box}
+.helm button{font:inherit;color:inherit;cursor:pointer}
+.helm a{color:inherit}
+.helm :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tnum{font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.inner{border:1px solid var(--line);border-radius:8px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill-ok{color:var(--ok);background:var(--okbg)}.pill-warn{color:var(--warn);background:var(--warnbg)}.pill-bad{color:var(--bad);background:var(--badbg)}.pill-neutral{color:var(--muted);background:var(--panel2)}.pill-today{color:var(--text);background:var(--panel2)}
+.mod{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.mod::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--muted)}
+.mod-sat::before{background:var(--gold)}.mod-pre::before{background:#1F8A8A}.mod-gov::before{background:var(--gov)}
+.check{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;background:none;border:0;padding:0;margin:-11px}
+.check .box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--muted);display:grid;place-items:center;color:transparent;transition:all .15s}
+.check.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.helm.dark .check.on .box{color:#06210F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--panel2)}
+.btn-primary{background:var(--accent);color:var(--onaccent) !important;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.12)}
+.iconbtn{position:relative;width:40px;height:40px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);flex:0 0 auto}
+.iconbtn:hover{background:var(--panel2);color:var(--text)}
+.badge-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--warn);border:2px solid var(--panel)}
+.segwrap{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.seg{height:30px;padding:0 12px;border-radius:6px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px}
+.seg.on{background:var(--panel);color:var(--text);box-shadow:0 0 0 1px var(--line)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tab{height:40px;padding:0 12px;border:0;background:none;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:8px}
+.tab .n{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--panel2)}
+.tab.on{color:var(--text);border-bottom-color:var(--accent)}
+.shell{display:flex;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;width:240px;flex:0 0 240px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;padding:12px;transition:width .18s,flex-basis .18s;z-index:20;overflow:hidden}
+.collapsed .side{width:64px;flex-basis:64px;padding:12px 8px}
+.collapsed .side .lbl{display:none}
+.brand{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px;margin-bottom:6px}
+.brand .word{font-weight:700;letter-spacing:.14em;font-size:16px}
+.collapsed .brand{justify-content:center;padding:0}
+.nav{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;border:0;background:none;width:100%;text-align:left;white-space:nowrap}
+.nav svg{flex:0 0 auto}
+.nav:hover{background:var(--panel2);color:var(--text)}
+.nav.active{background:var(--panel2);color:var(--text)}
+.collapsed .nav{justify-content:center;padding:0}
+.nav .kbd{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}
+.navgroup{margin:14px 0 4px 12px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.soon{margin-left:auto;font-size:11px;color:var(--muted)}
+.side .spacer{flex:1}
+.ws{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;border:1px solid var(--line);background:none;width:100%;text-align:left}
+.collapsed .ws{justify-content:center;border-color:transparent}
+.avatar{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.main{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.crumbs{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.crumbs .sep{color:var(--muted)}
+.crumbs .root{color:var(--muted);font-weight:500}
+.top .grow{flex:1}
+.fresh{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+.fresh::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.canvas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:20px;align-content:start}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}.s3{grid-column:span 3}.s9{grid-column:span 9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kpi{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:132px}
+.kpi .top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi .label{font-size:13px;font-weight:600;color:var(--muted)}
+.kpi .metric{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .metric small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.delta{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.delta.warn{background:var(--warnbg);color:var(--warn)}.delta.ok{background:var(--okbg);color:var(--ok)}
+.meter{height:6px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.meter > i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+.bars{display:flex;align-items:flex-end;gap:6px;height:38px}
+.bars .bar{flex:1;background:var(--panel2);border-radius:3px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.bars .bar > i{display:block;width:100%;background:var(--ok);transition:height .3s}
+.bars .bar.today{outline:1.5px solid var(--accent);outline-offset:1px}
+.ticks{display:flex;gap:3px;align-items:flex-end;height:38px}
+.tick{flex:1;height:14px;border-radius:2px;background:var(--panel2)}
+.tick.now{background:var(--accent);height:22px}
+.tick.ptest{background:var(--muted);height:22px}
+.tick.test{background:var(--gold);height:38px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 0}
+.panel-h h2{margin:0;font-size:15px;font-weight:700}
+.tablewrap{overflow:auto;max-height:440px;border-top:1px solid var(--line)}
+table.data{width:100%;border-collapse:separate;border-spacing:0;min-width:720px}
+table.data th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:0;z-index:1}
+table.data th button{all:unset;cursor:pointer;display:flex;gap:6px;align-items:center;padding:10px 16px;width:100%;box-sizing:border-box}
+table.data th button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+table.data td{padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.trow{cursor:pointer}
+.trow:hover td{background:var(--panel2)}
+.trow.is-done .ttl{color:var(--muted);text-decoration:line-through}
+.linkbtn{all:unset;cursor:pointer;font-weight:600}
+.linkbtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skel{background:linear-gradient(90deg,var(--panel2) 0%,var(--line) 50%,var(--panel2) 100%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:8px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;border:0;padding:0;width:100%;cursor:default}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--panel);border-left:1px solid var(--line);z-index:41;display:flex;flex-direction:column;animation:slin .2s ease-out}
+@keyframes slin{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.drawer header{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 12px 0 20px;border-bottom:1px solid var(--line)}
+.drawer .body{padding:20px;display:flex;flex-direction:column;gap:18px;overflow:auto;flex:1}
+.drawer h3{margin:0;font-size:20px;line-height:1.3}
+.drawer footer{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:10px 12px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.mini{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.palette{position:fixed;top:12vh;left:50%;transform:translateX(-50%);width:min(560px,92vw);z-index:41;overflow:hidden;animation:slin .15s ease-out}
+.palette .inp{display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;border-bottom:1px solid var(--line)}
+.palette input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;color:var(--text);outline:none;height:100%}
+.palette .res{max-height:360px;overflow:auto;padding:6px}
+.res-item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left}
+.res-item:hover,.res-item:focus-visible{background:var(--panel2)}
+.popover{position:absolute;top:48px;right:0;width:300px;z-index:30;padding:6px}
+@media (max-width:1279px){
+.side{width:64px;flex-basis:64px;padding:12px 8px}.side .lbl{display:none}.side .nav,.side .brand,.side .ws{justify-content:center;padding-left:0;padding-right:0}.side .ws{border-color:transparent}
+.canvas{grid-template-columns:repeat(6,minmax(0,1fr))}
+.s12,.s8,.s4,.s9{grid-column:span 6}.s6,.s3{grid-column:span 3}
+.hide-md{display:none !important}}
+@media (max-width:767px){
+.shell{flex-direction:column}
+.side{position:fixed;top:auto;bottom:0;left:0;right:0;height:64px;width:auto;flex-direction:row;align-items:center;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:8px;overflow:visible}
+.side .nav{width:auto;min-width:48px;min-height:48px}
+.hide-sm{display:none !important}
+.canvas{grid-template-columns:minmax(0,1fr);padding:16px 16px 92px;gap:16px}
+.s12,.s8,.s4,.s6,.s3,.s9{grid-column:1/-1}
+.m1{order:-3}.m2{order:-2}.m3{order:-1}
+.drawer{width:100%}
+.top{padding:0 12px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{min-height:0}}
+
+/* ---------- AP Gov page in the HELM style ---------- */
+.helm{--navy:var(--accent);--mute:var(--muted);--ink:var(--text);--green:var(--ok);--greenBg:var(--okbg)}
+.page{padding:20px;display:flex;flex-direction:column;gap:20px}
+.helm .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);font-weight:600;text-decoration:none;white-space:nowrap}
+.helm .btn:hover{filter:brightness(1.12)}
+.helm .btn.o{background:var(--panel);color:var(--accent);border-color:var(--accent)}
+.helm .btn.g{background:var(--panel);color:var(--text);border-color:var(--line)}
+.helm .btn.g:hover,.helm .btn.o:hover{background:var(--panel2);filter:none}
+.helm .btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}
+.helm .btn:disabled{opacity:.45;cursor:not-allowed}
+.today{background:#0B2545;color:#F3F5F9;border:1px solid #0B2545;border-radius:12px;padding:24px 28px}
+.helm.dark .today{background:#0F2340;border-color:#1C2940}
+.today .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#60A5FA}
+.today .t{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+.today .s{font-size:15px;opacity:.85;margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin-top:14px;opacity:.9}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{display:inline-block;width:18px;height:10px;border-radius:3px}
+#days{display:flex;flex-direction:column;gap:20px}
+.daytabs{display:flex;gap:8px;flex-wrap:wrap}
+.dtab{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:76px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);font-size:12px;font-weight:600}
+.dtab b{font-size:18px;color:var(--text);line-height:1.2}
+.dtab i{font-style:normal;font-size:10.5px;font-weight:700}
+.dtab:hover{border-color:var(--accent)}
+.dtab.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--panel2);color:var(--text)}
+.dtab.done i{color:var(--ok)}.dtab.today i{color:var(--accent)}.dtab.late i{color:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.day .h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.day .h h2{margin:0;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.day .h .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.today{background:var(--panel2);color:var(--text)}.tag.tom{background:var(--panel2);color:var(--muted)}.tag.late{background:var(--badbg);color:var(--bad)}.tag.done{background:var(--okbg);color:var(--ok)}
+.step{display:grid;grid-template-columns:36px 1fr auto;gap:14px;padding:14px 20px;border-top:1px solid var(--line);align-items:center}
+.step:first-of-type{border-top:0}
+.chk{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--muted);background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;justify-self:center}
+.chk:disabled{cursor:default;border-style:dashed}
+.step.done .chk{background:var(--ok);border-color:var(--ok);border-style:solid}
+.helm.dark .step.done .chk{color:#06210F}
+.step.done .n{color:var(--muted);text-decoration:line-through}
+.step .n{font-weight:600;font-size:15px}
+.step .d{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
+.step .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips a{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;background:var(--panel)}
+.chips a:hover{border-color:var(--accent)}
+.chips a.done{background:var(--okbg);border-color:transparent;color:var(--ok)}
+.more{align-self:flex-start}
+.tprog{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin-top:16px;max-width:880px}
+.pbox .plab{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}.pbox .plab b{font-size:15px}
+.pbar{height:8px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden}.pbar i{display:block;height:100%;border-radius:999px;background:#60A5FA;transition:width .3s}
+.card .pbar{background:var(--panel2)}.card .pbar i{background:var(--ok)}
+.dpct{min-width:160px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}.dpct b{font-size:22px;font-weight:700}.dpct .pbar{width:160px}
+.dtab .mini-bar{display:block;width:100%;height:4px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:3px 0 2px}.dtab .mini-bar u{display:block;height:100%;background:var(--ok);text-decoration:none}
+.dtab{min-width:96px}.dtab b{font-size:17px}
+.need{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--muted)}.step.done .need{color:var(--ok)}
+.chk{pointer-events:none}
+.drop{display:flex;align-items:center;justify-content:center;min-height:64px;border:1.5px dashed var(--line);border-radius:8px;cursor:pointer;font-weight:600;background:var(--panel2)}
+.drop:hover{border-color:var(--accent)}.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:16px 20px}
+.res .r{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--panel)}
+.res .r b{display:block;font-size:15px}.res .r span{color:var(--muted);font-size:13px}
+.res .r .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+/* quiz */
+.qz{position:fixed;inset:0;background:var(--bg);z-index:60;display:none;flex-direction:column}
+.qz.on{display:flex}
+.qz .bar1{height:56px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.qz .prog{flex:1;max-width:420px;height:6px;background:var(--panel2);border-radius:999px;overflow:hidden}.qz .prog i{display:block;height:6px;background:var(--accent);border-radius:999px}
+.qz main{flex:1;overflow:auto;padding:28px 20px}
+.qcol{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.qhead{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:8px}
+.qnum{background:var(--accent);color:var(--onaccent);font-weight:700;padding:8px 14px;border-radius:8px 0 0 8px}
+.book{font-size:12px;font-weight:600;color:var(--gov);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.qtext{font-size:19px;line-height:1.55;font-weight:500}
+.ch{display:flex;flex-direction:column;gap:10px}
+.ch button{text-align:left;display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:56px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
+.ch button:hover{border-color:var(--accent)}
+.ch button .L{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--text);display:grid;place-items:center;font-weight:700;font-size:13px}
+.ch button .t{font-size:17px}
+.ch button:disabled{color:var(--text)}
+.ch button.right{border:2px solid var(--ok);background:var(--okbg)}.ch button.right .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ch button.wrong{border:2px solid var(--bad);background:var(--badbg);opacity:.75}.ch button.wrong .t{text-decoration:line-through}.ch button.wrong .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.5}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--warnbg);color:var(--warn)}.fb.m{background:var(--panel2);color:var(--text)}
+.helm textarea{width:100%;min-height:110px;font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel);color:var(--text)}
+.qz .foot{height:64px;background:var(--panel);border-top:1px solid var(--line);padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.score{font-size:56px;font-weight:800;letter-spacing:-.03em;color:var(--accent)}
+/* check-my-notes dialog */
+.dlg{position:fixed;inset:0;background:var(--scrim);z-index:70;display:none;place-items:center;padding:16px}
+.dlg.on{display:grid}
+.dlg .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:560px;width:100%;padding:24px}
+.dlg h3{margin:0 0 6px;font-size:20px;font-weight:700}
+.dlg ol{padding-left:20px;line-height:1.7;margin:10px 0 16px}
+.dlg .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:767px){.page{padding:16px 16px 92px}.step{grid-template-columns:32px 1fr}.step .acts{grid-column:1/-1;justify-content:flex-start}.today .t{font-size:24px}}
+
+
+/* ---------- study guide ---------- */
+.gwrap{padding:20px;display:flex;flex-direction:column;gap:20px;max-width:1100px}
+.g-head{background:#0B2545;color:#F3F5F9;border-radius:12px;padding:24px 28px}
+.helm.dark .g-head{background:#0F2340}
+.g-head .eyebrow{color:#60A5FA}
+.g-head h1{margin:6px 0 8px;font-size:28px;letter-spacing:-.02em}
+.g-head .sub{margin:0;font-size:13.5px;line-height:1.9;opacity:.92}
+.g-head .sub mark{color:#0B1220}
+.g-sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.g-sec h2{margin:0 0 14px;font-size:20px;display:flex;align-items:center;gap:10px}
+.g-sec h2 .num{width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-size:14px}
+.g-sec h3{margin:20px 0 10px;font-size:15px;color:#C2410C}
+.helm.dark .g-sec h3{color:#FDBA74}
+.t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.t th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.t tr:last-child td{border-bottom:0}
+.vocab td:first-child{font-weight:600}
+mark{padding:0 3px;border-radius:3px;color:inherit}
+mark.b{background:#BFE3FF}mark.g{background:#C8F2C2}mark.p{background:#E6D6FF}mark.y{background:#FFF1A8}mark.r{background:#FFD1E3;color:#B4232C}
+.helm.dark mark{color:#0B1220}.helm.dark mark.r{color:#9F1239}
+.tip{margin:12px 0 0;padding:10px 14px;border-radius:8px;background:var(--panel2);font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.idea{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.idea>b{font-size:14.5px}
+.idea p{margin:8px 0 0;font-size:14px;line-height:1.5}
+.idea .rem{font-size:13px;font-weight:700;color:var(--ok)}
+.small,.small-list{font-size:14px;line-height:1.5}
+.steps{margin:0;padding-left:22px;line-height:1.7;font-size:14px}
+.quiz{margin:0;padding-left:32px;line-height:1.8;font-size:14.5px}
+.answers{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.answers summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.cheat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cheat-grid>div{border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.cheat-grid h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cheat-grid ul{margin:0;padding-left:16px;font-size:13px;line-height:1.5}
+.gbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toc{display:flex;gap:6px;flex-wrap:wrap}
+.toc a{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--text);background:var(--panel)}
+.toc a:hover{border-color:var(--accent)}
+@media (max-width:900px){.cheat-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.gwrap{padding:16px 16px 92px}.cheat-grid{grid-template-columns:1fr}.t{font-size:13px}.g-sec{padding:16px}}
+@media print{
+  @page{size:letter;margin:.5in}
+  .side,.top,.gbar,.helm-who{display:none !important}
+  html,body,.helm{background:#fff !important}
+  .shell{display:block}.gwrap{padding:0;max-width:none;gap:12px}
+  .g-head{background:#fff !important;color:#0B2545;border:2px solid #0B2545;padding:14px 18px}
+  .g-head .eyebrow{color:#7A5F0B}.g-head h1{font-size:22px}
+  .g-sec{border:0;padding:0;break-inside:auto}
+  .g-sec h2{break-after:avoid}.t tr,.idea,.cheat-grid>div{break-inside:avoid}
+  #quiz{break-before:page}.answers{display:block}.answers summary{display:none}
+  .answers{break-before:page;border:0;padding:0}.answers::before{content:"Answer key";display:block;font-weight:800;font-size:18px;margin-bottom:8px}
+  #cheat{break-before:page}
+  .cheat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .ideas{grid-template-columns:1fr 1fr !important}
+  mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .t,.idea p,.small,.quiz{font-size:11.5pt}
+}
+
+</style>
+</head>
+<body>
+<div id="app" class="helm light">
+<div class="shell">
+<nav class="side" aria-label="Primary">
+<div class="brand hide-sm">
+<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="color: var(--accent); flex: 0 0 auto"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="16" y1="3" x2="16" y2="29"></line><line x1="3" y1="16" x2="29" y2="16"></line><line x1="6.8" y1="6.8" x2="25.2" y2="25.2"></line><line x1="25.2" y1="6.8" x2="6.8" y2="25.2"></line></g><circle cx="16" cy="16" r="8.5" fill="var(--panel)" stroke="currentColor" stroke-width="2.6"></circle><circle cx="16" cy="16" r="3.4" fill="#60A5FA"></circle></svg>
+<span class="word lbl">HELM</span>
+</div>
+<a class="nav hide-sm" href="../../" title="Search on HELM home">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+<span class="lbl">Search</span><span class="kbd lbl">⌘K</span>
+</a>
+<a class="nav" href="../../" title="Today">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+<span class="lbl">Today</span>
+</a>
+<a class="nav" href="../../sat.html" title="SAT Helm">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span class="lbl">SAT Helm</span>
+</a>
+<a class="nav active" href="../" aria-current="page" title="AP Gov">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5"></path><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"></path><path d="M3 20h18"></path></svg>
+<span class="lbl">AP Gov</span>
+</a>
+<a class="nav" href="../../precalc/" title="Precalc">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M4 20V4"></path><path d="M6 16c3-9 6-9 8-4s4 4 6-4"></path></svg>
+<span class="lbl">Precalc</span>
+</a>
+<a class="nav" href="../../#wk-h" title="This week">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+<span class="lbl">This week</span>
+</a>
+<a class="nav" href="../../sat.html#/videos" title="Videos">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>
+<span class="lbl">Videos</span>
+</a>
+<p class="navgroup lbl hide-sm">Other classes</p>
+<span class="nav lbl hide-sm" aria-disabled="true">Law<span class="soon">Soon</span></span>
+<span class="nav lbl hide-sm" aria-disabled="true">Stats<span class="soon">Soon</span></span>
+<span class="nav lbl hide-sm" aria-disabled="true">AP Business<span class="soon">Soon</span></span>
+<div class="spacer hide-sm"></div>
+<button class="nav hide-sm" id="side-btn" type="button" data-action="side" aria-label="Collapse sidebar">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg>
+<span class="lbl">Collapse</span>
+</button>
+<button class="ws hide-sm" type="button" aria-label="Switch workspace: Patrick's Helm">
+<span class="avatar">P</span>
+<span class="lbl" style="display: flex; flex-direction: column; line-height: 1.2; min-width: 0"><span style="font-weight: 600">Patrick's Helm</span><span class="muted" style="font-size: 12px">Fall 2026</span></span>
+</button>
+</nav>
+<div class="main">
+<header class="top">
+<div class="crumbs"><a class="root hide-sm" href="../../" style="text-decoration:none">Helm</a><span class="sep hide-sm">/</span><a class="root hide-sm" href="../" style="text-decoration:none">AP Gov</a><span class="sep hide-sm">/</span><span>Study guide</span></div>
+<div class="grow"></div>
+<a class="btn g sm" href="study-guide.pdf" download="AP_Gov_Ch5_Part1_Study_Guide.pdf">⬇ Download PDF</a>
+<button class="iconbtn" id="theme-btn" type="button" data-action="theme" aria-label="Switch theme"></button>
+</header>
+<div class="gwrap">
+<div class="gbar">
+<a class="btn sm" href="study-guide.pdf" download="AP_Gov_Ch5_Part1_Study_Guide.pdf">⬇ Download PDF to print</a>
+<a class="btn g sm" href="../">← Back to AP Gov</a>
+<nav class="toc" aria-label="Sections"><a href="#plan">Plan</a><a href="#vocab">Vocab</a><a href="#ideas">Big ideas</a><a href="#sections">Key facts</a><a href="#mix">Don’t mix up</a><a href="#quiz">Quiz</a><a href="#cheat">Cheat sheet</a></nav>
+</div>
+<header class="g-head">
+  <p class="eyebrow">AP Gov · Chapter 5: The Presidency (Part 1)</p>
+  <h1>Study Guide · Textbook pp. 182–202</h1>
+  <p class="sub">Every key term and main point from pp. 182–202, checked against the textbook pages. Color key: <mark class="b">blue = key term</mark> <mark class="g">green = dates, laws, numbers</mark> <mark class="p">purple = example</mark> <mark class="y">yellow = main point</mark> <mark class="r">pink = trap</mark></p>
+</header>
+<section class="g-sec" id="plan"><h2><span class="num">1</span>Cram Plan (30–40 min a night)</h2><table class="t"><tr><th>Day</th><th>Do this</th></tr><tr><td><b>Monday</b><br><span class="muted">pp. 182–187</span></td><td>Do the teacher read-along for pp. 182–187 on HELM. Read Vocab A out loud, cover the <i>Meaning</i> column and say each one. Read Big Ideas 1–4.</td></tr><tr><td><b>Tuesday</b><br><span class="muted">pp. 188–195</span></td><td>Re-test Vocab A from memory. Read-along pp. 188–195. Learn Vocab B and Big Ideas 5–9.</td></tr><tr><td><b>Wednesday</b><br><span class="muted">pp. 196–202</span></td><td>Read-along pp. 196–202. Learn Vocab C and Big Idea 10. <b>Vocab quiz is tomorrow:</b> cover the Meaning column for Vocab A, B and C and say every one.</td></tr><tr><td><b>Thursday</b><br><span class="muted">review</span></td><td>Vocab quiz in class. Tonight: Memory Quiz <b>without looking</b>, then “Don’t Mix These Up” and the Cheat Sheet. Reading quiz (open notebook) is Friday.</td></tr></table><p class="tip"><b>The rule:</b> cover it and say it out loud. Recognizing a word is not the same as remembering it.</p></section>
+<section class="g-sec" id="vocab"><h2><span class="num">2</span>Must-Know Vocabulary</h2><p class="small">Mr. Thomas’s vocab quiz uses the 22 words on textbook p. 219. The terms below are every key term in pp. 182–202; the p. 219 list will be matched here once we have it.</p><h3>Vocab A · pp. 182–187 (Monday)</h3><table class="t vocab"><tr><th style="width:24%">Term (page)</th><th>Meaning</th><th style="width:28%">Memory hook</th></tr><tr><td><mark class="b">Norms</mark> (182)</td><td>Unwritten rules and traditions of how presidents act.</td><td>The handshake after the game: not in the rulebook.</td></tr><tr><td><mark class="b">Monroe Doctrine (1823)</mark> (185)</td><td>U.S. stays neutral in European wars; European nations must stop colonizing the Americas.</td><td>“Stay off our field.”</td></tr><tr><td><mark class="b">League of Nations</mark> (186)</td><td>Wilson’s international group to prevent future wars. The Senate refused to let the U.S. join.</td><td>Wilson’s league, Senate said no.</td></tr><tr><td><mark class="b">Great Depression</mark> (186)</td><td>Worldwide economic collapse, late 1920s–1930s: high unemployment, stock drops, bank failures.</td><td>The whole league goes broke.</td></tr><tr><td><mark class="b">New Deal</mark> (186)</td><td>FDR’s reforms: many new federal agencies and corporate rules.</td><td>New Deal = new agencies.</td></tr></table><h3>Vocab B · pp. 188–195 (Tuesday)</h3><table class="t vocab"><tr><th style="width:24%">Term (page)</th><th>Meaning</th><th style="width:28%">Memory hook</th></tr><tr><td><mark class="b">Constitutional authority</mark> (188)</td><td>Powers from the provisions of the Constitution that outline the president’s role.</td><td>League constitution.</td></tr><tr><td><mark class="b">Statutory authority</mark> (188)</td><td>Powers from laws enacted by Congress that add to the president’s constitutional powers.</td><td>Statute = law Congress passed.</td></tr><tr><td><mark class="b">Vesting clause</mark> (188)</td><td>Article II, Section 1: “The executive Power shall be vested in a President…”; makes the president head of government and head of state.</td><td>Put on the vest = get the job.</td></tr><tr><td><mark class="b">Head of government</mark> (188)</td><td>The president’s role with authority over the executive branch.</td><td>The boss of the front office.</td></tr><tr><td><mark class="b">Head of state</mark> (188)</td><td>The president’s role representing the country symbolically and politically.</td><td>The face of the league.</td></tr><tr><td><mark class="b">Appointment power</mark> (190)</td><td>Naming ambassadors, senior bureaucrats and federal judges, some needing Senate confirmation.</td><td>About 8,000 hires; 1,200 need the Senate.</td></tr><tr><td><mark class="b">Recess appointment</mark> (190)</td><td>Filling an ambassador or department-head post while the Senate is away (over 3 days), no Senate vote; serves to the end of the congressional term unless approved.</td><td>Hiring while the owners are on vacation.</td></tr><tr><td><mark class="b">Executive orders</mark> (190)</td><td>Proclamations by the president that change government policy without congressional approval.</td><td>A league memo.</td></tr><tr><td><mark class="b">War Powers Resolution (1973)</mark> (191, 195)</td><td>Report to Congress; force ends in 60 days unless approved (90 to withdraw); consult first; fast-track votes.</td><td>Report, 60, 90.</td></tr><tr><td><mark class="b">Divided / unified government</mark> (194)</td><td>Divided: the president’s party lacks a branch of Congress. Unified: one party controls both.</td><td>Split team vs. same team.</td></tr></table><h3>Vocab C · pp. 195–202 (Wednesday)</h3><table class="t vocab"><tr><th style="width:24%">Term (page)</th><th>Meaning</th><th style="width:28%">Memory hook</th></tr><tr><td><mark class="b">Executive agreement</mark> (195)</td><td>An agreement between the executive branch and a foreign government that acts as a treaty but doesn’t need Senate approval.</td><td>A handshake deal, no Senate vote.</td></tr><tr><td><mark class="b">State of the Union</mark> (196)</td><td>Annual speech in which the president addresses Congress to report on the country and recommend policies.</td><td>The yearly “state of the team” talk.</td></tr><tr><td><mark class="b">Veto</mark> (196)</td><td>The president rejects a bill; Congress can override with 2/3 of both chambers.</td><td>Flag on the play; 2/3 overturns it.</td></tr><tr><td><mark class="b">Pocket veto</mark> (196)</td><td>A bill dies when the president doesn’t sign it in the last 10 days of a session (Congress adjourned). Can’t be overridden.</td><td>Bill stays in his pocket and dies.</td></tr><tr><td><mark class="b">Pardon / commute</mark> (199)</td><td>Pardon people convicted of federal crimes, or commute (reduce) their sentences. Only limit: impeachment convictions.</td><td>Erase the penalty / shorten it.</td></tr><tr><td><mark class="b">Executive privilege</mark> (199)</td><td>The president’s right to keep executive branch conversations and correspondence confidential from Congress and the courts.</td><td>Locker-room talk stays in the locker room… mostly.</td></tr><tr><td><mark class="b">United States v. Nixon (1974)</mark> (199)</td><td>Unanimous: executive privilege exists but is NOT absolute; Nixon had to release the Watergate tapes.</td><td>Privilege yes, absolute no.</td></tr><tr><td><mark class="b">Executive Office of the President (EOP)</mark> (202)</td><td>The group of policy-related offices that serve as support staff to the president.</td><td>The president’s front-office staff.</td></tr></table></section>
+<section class="g-sec" id="ideas"><h2><span class="num">3</span>Top 10 Big Ideas</h2><div class="ideas"><div class="idea"><b>1 · Limits on power (pp. 182–184)</b><p>Trump said his authority was <b>“total”</b> (Apr. 13, 2020), then let <b>governors</b> decide the next day: the Constitution leaves reopening to the <mark class="y">states</mark>. No wall, no Obamacare repeal, tariffs failed; impeached <mark class="g">twice</mark>, acquitted.</p><p class="rem">Remember: One actor in a complex system.</p></div><div class="idea"><b>2 · Four facts (p. 184)</b><p>Presidents <b>matter</b> · power from <b>many sources</b> · power <b>grew</b> · <b>sharp limits</b>. <mark class="r">Power grew without constitutional amendments</mark>: nation growth, world role, bigger federal government, new laws.</p><p class="rem">Remember: Matter · sources · grew · limited.</p></div><div class="idea"><b>3 · Early presidents (pp. 185–186)</b><p>Monroe Doctrine <mark class="g">1823</mark>; Lincoln in the Civil War; T. Roosevelt broke up Northern Securities; Wilson: Federal Reserve, income tax. <mark class="y">Government grew → presidential power grew.</mark> Wilson’s limit: Senate refused the League of Nations.</p><p class="rem">Remember: Government grew, president grew.</p></div><div class="idea"><b>4 · Crisis + world role (pp. 186–187)</b><p>FDR’s <b>New Deal</b>, WWII, the Cold War → <mark class="y">leader of the free world</mark>. Every later president had wins and limits; Obama shows presidents <mark class="y">need Congress</mark>.</p><p class="rem">Remember: Presidents usually need Congress.</p></div><div class="idea"><b>5 · Where power comes from (pp. 188–189)</b><p><mark class="b">Constitutional</mark> (Constitution) vs. <mark class="b">statutory</mark> (laws from Congress) vs. “other” (executive privilege). Neustadt: the power to <b>persuade</b>. The source decides how big the power is and whether it can be taken away.</p><p class="rem">Remember: Constitution vs. statute.</p></div><div class="idea"><b>6 · Head of the executive branch (pp. 188–189)</b><p><mark class="b">Vesting clause</mark> (Art. II, Sec. 1) → <b>head of government</b> + <b>head of state</b>. “Take Care that the Laws be faithfully executed”; vague laws = discretion.</p><p class="rem">Remember: One clause, two hats.</p></div><div class="idea"><b>7 · Appointments (pp. 189–190)</b><p>~<mark class="g">8,000</mark> jobs, ~<mark class="g">1,200</mark> confirmed by the Senate; serve at the president’s pleasure; judges for life. Recess appointment if the Senate is gone <mark class="g">3+ days</mark>.</p><p class="rem">Remember: Appoint 8,000, Senate confirms 1,200.</p></div><div class="idea"><b>8 · Executive orders (pp. 190–194)</b><p>Change policy <mark class="y">without Congress</mark>. Emancipation Proclamation; refugees 70,000 → 18,000. Congress needs <mark class="g">2/3</mark> of both houses to reverse over a veto. Obama did NOT issue the most (Clinton 364).</p><p class="rem">Remember: Orders skip Congress.</p></div><div class="idea"><b>9 · Military + treaties (pp. 191–195)</b><p>Commander in chief vs. Congress declares war (only <mark class="g">5</mark> times). War Powers Resolution <mark class="g">1973</mark>: report, 60 days, 90 to withdraw. Treaties need the Senate; <mark class="b">executive agreements</mark> don’t (Paris, Iran).</p><p class="rem">Remember: Report, 60, 90.</p></div><div class="idea"><b>10 · Vetoes, pardons, privilege, EOP (pp. 196–202)</b><p><mark class="b">State of the Union</mark>; veto + 2/3 override; <mark class="b">pocket veto</mark> can’t be overridden; vetoes rise under <b>divided</b> government. Pardons (44 by Trump). <mark class="b">Executive privilege</mark>: <i>U.S. v. Nixon</i> (1974). <mark class="b">EOP</mark>: OMB + Trade Rep.</p><p class="rem">Remember: Veto, pardon, privilege, EOP.</p></div></div></section>
+<section class="g-sec" id="sections"><h2><span class="num">4</span>Key Facts by Section</h2><h3>Presidents and what they did (pp. 185–187)</h3><table class="t"><tr><th>President</th><th>Win</th><th>Limit</th></tr><tr><td>Washington, Adams, Jefferson</td><td>Compromises: capital, federal courts, financing</td><td></td></tr><tr><td>Jackson, Van Buren</td><td>Formed the Democratic Party</td><td></td></tr><tr><td>Monroe</td><td><mark class="g">Monroe Doctrine (1823)</mark></td><td></td></tr><tr><td>Tyler, Polk</td><td>Texas; land for Oregon, Washington, Idaho</td><td></td></tr><tr><td>Fillmore / Pierce</td><td>Compromise of 1850 / Kansas-Nebraska Act</td><td></td></tr><tr><td>Lincoln</td><td>Republican Party; Civil War ended slavery</td><td></td></tr><tr><td>T. Roosevelt</td><td>Sherman Antitrust Act vs. Northern Securities; conservation; ICC</td><td></td></tr><tr><td>Wilson</td><td>Clayton Antitrust, Federal Reserve Act, 1st income tax, child-labor ban</td><td>Allies rejected peace plan; Senate refused League</td></tr><tr><td>F. Roosevelt</td><td>New Deal; WWII; United Nations</td><td></td></tr><tr><td>Eisenhower / Truman</td><td>New agencies + interstate highways / Cold War influence</td><td></td></tr><tr><td>L. Johnson</td><td>HUD, Medicare, Medicaid, school funding, civil + voting rights</td><td>Vietnam (58,000+ dead)</td></tr><tr><td>Nixon</td><td></td><td>Vietnam; North Vietnam won in 1975</td></tr><tr><td>Ford, Carter</td><td>Economic plans</td><td>Energy prices; lost reelection</td></tr><tr><td>Reagan</td><td>Arms control with the Soviet Union</td><td></td></tr><tr><td>G. H. W. Bush</td><td>Persian Gulf War: Iraq out of Kuwait</td><td></td></tr><tr><td>Clinton</td><td>NAFTA, welfare reform, balanced budgets</td><td></td></tr><tr><td>G. W. Bush</td><td>Tax cuts, education</td><td>9/11 response; Iraq + Afghanistan</td></tr><tr><td>Obama</td><td>Health care, stimulus, 2 justices</td><td>Immigration, gun control</td></tr><tr><td>Trump</td><td>Administrative actions; largest tax cut</td><td>Blocked after Democrats won the House (2019)</td></tr></table><h3>Nuts & Bolts 5.1: where each power comes from (p. 189)</h3><table class="t"><tr><th>Source</th><th>Powers</th></tr><tr><td>Constitution only</td><td>Head of government/state (vesting clause), administration of the executive branch, commander in chief, veto, pardons, ceremonial powers</td></tr><tr><td>Constitution + statute</td><td>Faithful execution of laws, executive orders, nominations and appointments, treaties and executive agreements</td></tr><tr><td>Other</td><td>Executive privilege, recommending spending levels and legislation</td></tr></table><h3>How presidents make policy outside the legislative process (p. 192)</h3><ol class="steps"><li>President + White House staff develop proposals.</li><li>President + Congress try to compromise; sometimes no majority.</li><li>Staff check whether an executive order can do it.</li><li>President issues orders and directives.</li><li>Congress decides whether to reverse (2/3 of both houses to beat a veto).</li><li>Appointees carry out the new policy.</li></ol><h3>War Powers Resolution of 1973 (Nuts & Bolts 5.2, p. 195)</h3><ol class="steps"><li>Report to Congress any troops sent into hostilities.</li><li>End within <mark class="g">60 days</mark> unless Congress approves; up to <mark class="g">90</mark> to withdraw safely.</li><li>Consult Congress first whenever possible.</li><li>Fast-track votes to continue a deployment.</li></ol><p class="small">Declared wars: 1812, Mexican-American (1846), Spanish-American (1898), WWI (1917), WWII (1941). Used formally once (Lebanon). Congress’s other tools: budget limits, prohibitions, public appeals, impeachment.</p><h3>Paris Agreement (p. 193)</h3><p class="small">196 nations; Kerry signed Nov. 2015; executive agreement, so no Senate vote; Trump announced withdrawal Aug. 2017; formal notice Nov. 4, 2019; took effect Nov. 4, 2020.</p><h3>Executive orders and vetoes by president (pp. 194, 197)</h3><table class="t"><tr><th>President</th><th>Executive orders (total)</th><th>Vetoes per Congress (overrides)</th></tr><tr><td>G. H. W. Bush</td><td>74, 92 (166)</td><td>19, 25 (1)</td></tr><tr><td>Clinton</td><td>111, 89, 76, 88 (364)</td><td>0, 17 (1), 8 (1), 12</td></tr><tr><td>G. W. Bush</td><td>85, 86, 53, 67 (291)</td><td>0, 0, 1, 11 (4)</td></tr><tr><td>Obama</td><td>74, 73, 51, 78 (276)</td><td>2, 0, 0, 10 (2)</td></tr><tr><td>Trump</td><td>92, 98 (190)</td><td>0, 8</td></tr></table><h3>The veto process (Nuts & Bolts 5.3, p. 198)</h3><ol class="steps"><li>Bill passes Congress, goes to the president, is reviewed (assistants, OMB, department head, party leaders, lobbyists, Justice Department).</li><li>No action 10 working days + Congress adjourned → bill dies (<mark class="b">pocket veto</mark>).</li><li>No action 10 working days + Congress in session → becomes law (e.g., PL-116-999).</li><li>Signed → law. Vetoed → Congress can override with <mark class="g">2/3 of both houses</mark>.</li></ol><h3>Pardons, privilege and the EOP (pp. 199–202)</h3><p class="small">Pardons: Obama (nonviolent drug offenders, Chelsea Manning); Trump (Arpaio, Milken, Manafort, Bannon, Stone; 44 by Election Day 2020). Executive privilege: <i>U.S. v. Nixon</i> (1974); Trump (Russia investigation, 2019 impeachment hearings); Obama (Justice Dept. sting, drone strikes). EOP: about a third of its staff in OMB and the U.S. Trade Representative; N&B 5.4 lists offices such as the National Security Council and the White House Office.</p></section>
+<section class="g-sec" id="mix"><h2><span class="num">5</span>Don’t Mix These Up</h2><table class="t"><tr><th></th><th>This one…</th><th>…vs. this one</th></tr><tr><td>Constitutional vs. statutory</td><td><b>Constitutional</b>: from the Constitution</td><td><b>Statutory</b>: from laws Congress passes</td></tr><tr><td>Head of government vs. head of state</td><td><b>Government</b>: runs the executive branch</td><td><b>State</b>: symbol of the country</td></tr><tr><td>8,000 vs. 1,200</td><td>About <b>8,000</b> appointments in all</td><td>About <b>1,200</b> need Senate confirmation</td></tr><tr><td>Executive order vs. executive agreement</td><td><b>Order</b>: changes government policy at home</td><td><b>Agreement</b>: deal with a foreign government, no Senate vote</td></tr><tr><td>Treaty vs. executive agreement</td><td><b>Treaty</b>: Senate approval (often 2/3)</td><td><b>Executive agreement</b>: no Senate approval</td></tr><tr><td>Veto vs. pocket veto</td><td><b>Veto</b>: goes back to Congress; 2/3 can override</td><td><b>Pocket veto</b>: Congress adjourned; can’t be overridden</td></tr><tr><td>60 vs. 90 days</td><td>Force must end in <b>60</b> days unless approved</td><td><b>90</b> = extension only to withdraw safely</td></tr><tr><td>Divided vs. unified government</td><td><b>Divided</b>: more vetoes</td><td><b>Unified</b>: few vetoes</td></tr><tr><td>Impeached vs. removed</td><td><b>Impeached</b>: charged by the House (Trump, twice)</td><td><b>Removed</b>: needs Senate conviction (Trump acquitted)</td></tr><tr><td>T. Roosevelt vs. F. Roosevelt</td><td><b>Theodore</b>: trust-buster, early 1900s</td><td><b>Franklin</b>: New Deal, WWII</td></tr></table></section>
+<section class="g-sec" id="quiz"><h2><span class="num">6</span>Memory Quiz (answer out loud, then check)</h2><ol class="quiz"><li>What did Trump say on April 13, 2020, and what did he do the next day?</li><li>Name the four facts about presidential power.</li><li>Why did presidential power grow over time?</li><li>What was the Monroe Doctrine?</li><li>How was Wilson limited after World War I?</li><li>What fundamental limit does Obama’s presidency show?</li><li>Constitutional vs. statutory authority?</li><li>What does the vesting clause make the president?</li><li>How many appointments, and how many need confirmation?</li><li>When can a president make a recess appointment?</li><li>Give two examples of executive orders.</li><li>Give the four rules of the War Powers Resolution.</li><li>What is an executive agreement? Give an example.</li><li>What is a pocket veto?</li><li>What did United States v. Nixon (1974) decide?</li><li>What is the EOP, and which two offices hold about a third of its staff?</li></ol><details class="answers" id="answers"><summary>Show the answers (only after you try)</summary><ol class="quiz"><li>“The authority is total.” The next day he let each governor decide when to reopen, because the Constitution leaves that to the states.</li><li>Presidents matter; power comes from many sources; power grew over time; there are sharp limits.</li><li>America’s growth, its world role, the expansion of the federal government, and laws giving new authority. Not constitutional amendments.</li><li>1823: the U.S. stays neutral in European wars, and Europe must stop colonizing the Americas.</li><li>Allies rejected most of his peace plan, and the Senate refused to join the League of Nations.</li><li>In many areas, presidents need congressional support to reach their goals.</li><li>Constitutional comes from the Constitution; statutory comes from laws Congress passes.</li><li>Head of government (runs the executive branch) and head of state (symbol of the country).</li><li>About 8,000; about 1,200 need Senate confirmation.</li><li>When the Senate is adjourned for more than 3 days; it lasts until the end of the congressional term unless approved.</li><li>Any two: Emancipation Proclamation; refugee cuts (70,000 to 18,000); April 2020 immigration limit; Defense Production Act for masks; early Christmas dismissal.</li><li>Report; end in 60 days unless approved (90 to withdraw); consult first; fast-track votes.</li><li>A deal with a foreign government that acts as a treaty without Senate approval. Paris Agreement or the Iran nuclear deal.</li><li>A bill dies because the president doesn’t sign it in the last 10 days of a session while Congress is adjourned. It can’t be overridden.</li><li>Unanimous: executive privilege exists but is not absolute. Nixon had to release the Watergate tapes.</li><li>The policy offices that support the president; the Office of Management and Budget and the U.S. Trade Representative.</li></ol></details></section>
+<section class="g-sec" id="cheat"><h2><span class="num">7</span>One-Page Cheat Sheet (last 5 minutes)</h2><div class="cheat-grid"><div><h4>The big question</h4><ul><li>“Total” power? No: reopening was the states’ call.</li><li>Trump: tax cut yes; wall, Obamacare, tariffs no.</li><li>Impeached twice, acquitted.</li><li>One actor in a complex system.</li></ul></div><div><h4>How power grew</h4><ul><li>Matter · sources · grew · limits.</li><li>Grew without amendments.</li><li>Monroe 1823; T. Roosevelt; Wilson.</li><li>FDR New Deal; WWII; Cold War.</li></ul></div><div><h4>Sources + roles</h4><ul><li>Constitutional vs. statutory vs. other.</li><li>Vesting clause: head of govt + state.</li><li>“Take Care” faithful execution.</li><li>Neustadt: power to persuade.</li></ul></div><div><h4>People + orders</h4><ul><li>~8,000 jobs, ~1,200 confirmed.</li><li>Judges for life; DeVos/Pence tie.</li><li>Recess = 3+ days away.</li><li>Orders skip Congress; 2/3 to reverse.</li></ul></div><div><h4>Military + treaties</h4><ul><li>5 declared wars.</li><li>War Powers 1973: report, 60, 90.</li><li>Used once (Lebanon).</li><li>Executive agreements: Paris, Iran.</li></ul></div><div><h4>Veto, pardon, privilege</h4><ul><li>Veto: 2/3 override. Pocket veto: no override.</li><li>More vetoes under divided government.</li><li>Pardons (44 by Trump); impeachment limit.</li><li>U.S. v. Nixon 1974; EOP = OMB + Trade Rep.</li></ul></div></div></section>
+
+</div>
+</div>
+</div>
+<script>
+/* HELM shell: theme + sidebar, shared with the HELM homepage */
+(function(){
+  const get=(k,d)=>{try{const v=localStorage.getItem('helm.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+  const set=(k,v)=>{try{localStorage.setItem('helm.'+k,JSON.stringify(v))}catch(e){}};
+  const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  const app=document.getElementById('app');
+  function paint(){const dark=get('theme','light')==='dark',col=get('collapsed',false);
+    app.className='helm '+(dark?'dark':'light')+(col?' collapsed':'');
+    const t=document.getElementById('theme-btn');t.innerHTML=dark?SUN:MOON;t.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+    const s=document.getElementById('side-btn');if(s)s.setAttribute('aria-label',col?'Expand sidebar':'Collapse sidebar')}
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-action]');if(!el)return;
+    if(el.dataset.action==='theme'){set('theme',get('theme','light')==='dark'?'light':'dark');paint()}
+    if(el.dataset.action==='side'){set('collapsed',!get('collapsed',false));paint()}});
+  paint();
+})();
+</script>
+</div>
+<script>addEventListener("beforeprint",()=>{const a=document.getElementById("answers");if(a)a.open=true});</script>
+</body>
+</html>
